@@ -1,0 +1,1359 @@
+[20:01:42.409] python train_fourierfuse_v18_revision.py --dataset fundus --lb_num 20 --lb_domain 3 --domain_num 4 --max_iterations 30000 --num_eval_iter 500 --base_lr 0.0005 --label_bs 4 --unlabel_bs 4 --swad_start_iter 10000 --swad_update_every 100 --swad_bn_recalib_batches 20 --warmup --warmup_period 150 --AdamW --amp 1 --ff_base_features 64 --ff_spec_consistency_weight 0.5 --ff_fda_beta 0.05 --consistency 1.0 --consistency_rampup 150.0 --ema_decay 0.995 --daep_alpha 1.0 --daep_beta 1.0 --daep_gamma 1.0 --proto_per_domain 2 --proto_ema 0.99 --evid_lambda_kl_max 0.02 --evid_anneal_iters 10000 --save_model --overwrite --method oracle_gate --val_split val_split_s46.json --log_accept 1 --resume off --seed 1337 --save_name v19B_fundus_oracle_lb3_s1337 --gpu 1
+[20:01:42.409] Namespace(dataset='fundus', save_name='v19B_fundus_oracle_lb3_s1337', overwrite=True, max_iterations=30000, num_eval_iter=500, deterministic=1, base_lr=0.0005, seed=1337, gpu='1', amp=1, label_bs=4, unlabel_bs=4, test_bs=1, domain_num=4, lb_domain=3, lb_num=20, lb_ratio=0, ema_decay=0.995, consistency=1.0, consistency_rampup=150.0, consistency_weight_cap=0.5, consistency_ramp_frac=-1.0, selftest_ramp=False, save_model=True, img_size=512, AdamW=True, warmup=True, warmup_period=150, ff_base_features=64, ff_bilinear=False, ff_spec_consistency_weight=0.5, ff_fda_beta=0.05, ff_fda_prob=0.5, ff_no_fda=False, ff_no_spec_consistency=False, swad_enable=True, swad_start_iter=10000, swad_update_every=100, swad_bn_recalib_batches=20, daep_alpha=1.0, daep_beta=1.0, daep_gamma=1.0, daep_no_ale=False, daep_no_epi=False, daep_no_dom=False, daep_threshold_baseline=False, method='oracle_gate', cadg_n_bins=20, cadg_refit_every=200, cadg_min_count=50000, cadg_recalibrate_ale=False, cadg_seed_split=True, cg_n_views=3, cg_agree_frac=1.0, cg_conf_floor=0.0, pg_keep_frac=0.8, proto_per_domain=2, proto_ema=0.99, evid_lambda_kl_max=0.02, evid_anneal_iters=10000, split_seed=-1, head='evidential', evid_activation='softplus', evid_loss='mse', evid_kl_schedule='linear', evid_prior_w=1.0, evid_temperature=1.0, evid_max_evidence=0.0, mc_dropout_p=0.0, mc_dropout_place='uamt', mc_target='teacher', mc_T=8, devis_beta0=0.01, devis_cup_weight=1.0, devis_gate='soft', devis_u_thr=0.2, devis_variant='published', devis_rel_epochs=99, devis_rel_lambda_epochs=50, medl_arch2='resunet', medl_xi=1.0, medl_rel_thr=0.5, medl_lambda_fisher=0.1, medl_lambda1=0.5, medl_report='net1', resume='off', resume_every_epochs=2, die_after_epoch=-1, grad_clip=5.0, conf_thresh=0.8, val_split='val_split_s46.json', log_accept=1, _resume_from=None)
+[20:01:42.461] [v16 DATASET] fundus: num_classes=2, K=3, num_channels=3, patch_size=256, min_v/max_v=0.5/1.5, fillcolor=255, lb_bs=4, ulb_bs=4
+[20:01:44.122] [v18 CFG] head=evidential act=softplus loss=mse kl=linear/0.02/10000 W=1.0 T=1.0 cap=0.0 dropout=0.0 place=uamt mc_target=teacher method=oracle_gate split_seed=-1
+[20:01:44.123] [v16 MODEL] trainable params = 31,037,763 (SynFoC foundation-backed ~ 6x this)
+[20:01:44.123] [v16 DAEP] alpha=1.0, beta=1.0, gamma=1.0 | ablations: no_ale=False, no_epi=False, no_dom=False, threshold_baseline=False
+[20:01:44.123] [v16 OPT] base_lr=0.0005, AdamW=True, warmup=True, warmup_period=150, amp=1, grad_clip=5.0
+[20:01:44.123] [v16 CW] consistency=1.0, rampup=150.0, cap=0.5, ramp_frac=-1.0 (v16 whole-run schedule (E-28))
+[20:01:44.123] [CADG] disabled (method=oracle_gate).
+[20:01:44.125] [v13_split] fundus/Domain3 split_sha256=29270686ae2af93e data_num=320 val=32 excluded=0 pool=288 lb_num=20 seed=1337 labeled_idxs=[9, 35, 58, 89, 110, 171, 174, 185, 195, 197, 201, 203, 204, 213, 220, 224, 226, 237, 283, 299]
+[20:01:44.163] [v13_split] checked: 32 validation images named as in the split, none labeled or unlabeled; 0 test-duplicate image(s) of other domains removed from the unlabeled pool; labeled 20, unlabeled 737
+[20:01:44.163] 500 iterations per epoch, 60 epochs total, max_iterations=30000
+[20:07:59.060] iter 500: loss=1.0373, sup=1.0238, unsup=1.1911, spec=0.0090, cw=0.007, w_mean=0.853, w_min=0.000, U_ale=0.099, U_epi=0.562, U_dom=0.036, S_mean=7.11
+[20:07:59.063] [accept] iter 500: d1:share=0.8259,prec=1.0000,px=7084852 d2:share=0.8347,prec=1.0000,px=13979297 d3:share=0.8865,prec=1.0000,px=38414660 d4:share=0.7460,prec=1.0000,px=44530435
+[20:07:59.063] Testing student...
+[20:08:03.109] domain1 epoch 1: val_cup_dice=0.7665 val_disc_dice=0.9105 hd=15.64 hd=11.36 asd=7.57 asd=4.67
+[20:08:08.806] domain2 epoch 1: val_cup_dice=0.5166 val_disc_dice=0.6095 hd=36.25 hd=37.79 asd=30.79 asd=24.70
+[20:08:16.096] domain3 epoch 1: val_cup_dice=0.8367 val_disc_dice=0.9426 hd=10.09 hd=10.87 asd=4.74 asd=3.64
+[20:08:23.508] domain4 epoch 1: val_cup_dice=0.2294 val_disc_dice=0.4742 hd=120.20 hd=102.04 asd=58.69 asd=45.35
+[20:08:23.509] epoch 1: avg val_cup_dice=0.5873 val_disc_dice=0.7342 DSDV=0.0473
+[20:08:23.510] Testing EMA teacher...
+[20:08:26.781] domain1 epoch 1: val_cup_dice=0.0004 val_disc_dice=0.0001 hd=100.00 hd=100.00 asd=100.00 asd=100.00
+[20:08:30.523] domain2 epoch 1: val_cup_dice=0.0008 val_disc_dice=0.0002 hd=100.00 hd=100.00 asd=100.00 asd=100.00
+[20:08:36.206] domain3 epoch 1: val_cup_dice=0.0736 val_disc_dice=0.0231 hd=71.02 hd=81.35 asd=66.36 asd=73.95
+[20:08:42.053] domain4 epoch 1: val_cup_dice=0.0638 val_disc_dice=0.1439 hd=44.81 hd=52.67 asd=34.02 asd=42.02
+[20:08:42.054] epoch 1: avg val_cup_dice=0.0346 val_disc_dice=0.0418 DSDV=0.0018
+[20:08:47.737] [val] epoch 1 iter 500 student mean_dice=0.8914 n=32 empty_gt=0 dice_cup=0.8433 hd95_cup=12.52 asd_cup=5.03 dice_disc=0.9395 hd95_disc=11.62 asd_disc=4.02 split_sha256=29270686ae2af93e
+[20:08:47.737] [val] epoch 1 iter 500 ema mean_dice=0.0254 n=32 empty_gt=0 dice_cup=0.0391 hd95_cup=81.26 asd_cup=78.46 dice_disc=0.0116 hd95_disc=88.47 asd_disc=83.34 split_sha256=29270686ae2af93e
+[20:08:48.503] [val] best_val=0.8914 @ iter 500 (epoch 1)
+[20:08:48.504] [epoch 1] student_avg=0.6607  ema_avg=0.0382  best_avg=0.6607 @ iter 500  swad_best=0.0000 @ iter -1  best_DSDV=0.0473
+[20:15:15.588] iter 1000: loss=0.5736, sup=0.5656, unsup=0.7784, spec=0.0020, cw=0.008, w_mean=0.970, w_min=0.000, U_ale=0.035, U_epi=0.309, U_dom=0.005, S_mean=13.50
+[20:15:15.590] [accept] iter 1000: d1:share=0.9390,prec=1.0000,px=6841705 d2:share=0.9309,prec=1.0000,px=13826641 d3:share=0.9744,prec=1.0000,px=37479291 d4:share=0.9660,prec=1.0000,px=45316279
+[20:15:15.590] Testing student...
+[20:15:19.737] domain1 epoch 2: val_cup_dice=0.6477 val_disc_dice=0.8074 hd=26.49 hd=23.12 asd=13.97 asd=9.68
+[20:15:24.528] domain2 epoch 2: val_cup_dice=0.4332 val_disc_dice=0.5183 hd=44.22 hd=55.52 asd=38.15 asd=27.10
+[20:15:31.866] domain3 epoch 2: val_cup_dice=0.8343 val_disc_dice=0.9457 hd=8.65 hd=8.81 asd=4.35 asd=3.36
+[20:15:38.949] domain4 epoch 2: val_cup_dice=0.5189 val_disc_dice=0.7904 hd=37.51 hd=28.17 asd=20.61 asd=12.06
+[20:15:38.950] epoch 2: avg val_cup_dice=0.6085 val_disc_dice=0.7654 DSDV=0.0221
+[20:15:38.952] Testing EMA teacher...
+[20:15:42.859] domain1 epoch 2: val_cup_dice=0.2152 val_disc_dice=0.4267 hd=66.03 hd=60.07 asd=52.66 asd=22.51
+[20:15:46.828] domain2 epoch 2: val_cup_dice=0.1686 val_disc_dice=0.3285 hd=79.55 hd=62.40 asd=77.92 asd=39.13
+[20:15:53.319] domain3 epoch 2: val_cup_dice=0.8293 val_disc_dice=0.9329 hd=8.96 hd=7.46 asd=4.20 asd=3.30
+[20:15:59.538] domain4 epoch 2: val_cup_dice=0.5639 val_disc_dice=0.6982 hd=28.47 hd=37.34 asd=17.84 asd=19.25
+[20:15:59.539] epoch 2: avg val_cup_dice=0.4442 val_disc_dice=0.5966 DSDV=0.0640
+[20:16:05.879] [val] epoch 2 iter 1000 student mean_dice=0.8919 n=32 empty_gt=0 dice_cup=0.8420 hd95_cup=8.53 asd_cup=3.78 dice_disc=0.9419 hd95_disc=6.91 asd_disc=3.04 split_sha256=29270686ae2af93e
+[20:16:05.879] [val] epoch 2 iter 1000 ema mean_dice=0.8704 n=32 empty_gt=0 dice_cup=0.8114 hd95_cup=8.84 asd_cup=4.14 dice_disc=0.9294 hd95_disc=7.92 asd_disc=3.56 split_sha256=29270686ae2af93e
+[20:16:06.831] [val] best_val=0.8919 @ iter 1000 (epoch 2)
+[20:16:06.832] [epoch 2] student_avg=0.6870  ema_avg=0.5204  best_avg=0.6870 @ iter 1000  swad_best=0.0000 @ iter -1  best_DSDV=0.0221
+[20:22:20.949] iter 1500: loss=0.4277, sup=0.4202, unsup=0.6525, spec=0.0014, cw=0.010, w_mean=0.975, w_min=0.000, U_ale=0.014, U_epi=0.184, U_dom=0.004, S_mean=20.78
+[20:22:21.028] [accept] iter 1500: d1:share=0.9333,prec=1.0000,px=7129031 d2:share=0.9295,prec=1.0000,px=13894539 d3:share=0.9779,prec=1.0000,px=37872930 d4:share=0.9770,prec=1.0000,px=45177507
+[20:22:21.028] Testing student...
+[20:22:25.769] domain1 epoch 3: val_cup_dice=0.7561 val_disc_dice=0.8935 hd=17.32 hd=13.12 asd=8.16 asd=5.70
+[20:22:31.583] domain2 epoch 3: val_cup_dice=0.5793 val_disc_dice=0.6328 hd=29.53 hd=30.56 asd=22.22 asd=18.49
+[20:22:38.755] domain3 epoch 3: val_cup_dice=0.8212 val_disc_dice=0.9439 hd=11.28 hd=10.13 asd=5.32 asd=3.90
+[20:22:46.266] domain4 epoch 3: val_cup_dice=0.6587 val_disc_dice=0.8384 hd=23.37 hd=23.26 asd=11.11 asd=9.84
+[20:22:46.267] epoch 3: avg val_cup_dice=0.7038 val_disc_dice=0.8272 DSDV=0.0107
+[20:22:46.269] Testing EMA teacher...
+[20:22:50.561] domain1 epoch 3: val_cup_dice=0.6094 val_disc_dice=0.8663 hd=25.48 hd=16.82 asd=14.34 asd=6.17
+[20:22:55.503] domain2 epoch 3: val_cup_dice=0.4926 val_disc_dice=0.5839 hd=36.45 hd=40.48 asd=31.29 asd=26.08
+[20:23:02.210] domain3 epoch 3: val_cup_dice=0.8167 val_disc_dice=0.9474 hd=10.49 hd=9.88 asd=5.03 asd=3.39
+[20:23:09.260] domain4 epoch 3: val_cup_dice=0.6057 val_disc_dice=0.8568 hd=34.44 hd=27.82 asd=18.04 asd=11.07
+[20:23:09.261] epoch 3: avg val_cup_dice=0.6311 val_disc_dice=0.8136 DSDV=0.0149
+[20:23:15.507] [val] epoch 3 iter 1500 student mean_dice=0.8916 n=32 empty_gt=0 dice_cup=0.8432 hd95_cup=8.82 asd_cup=4.31 dice_disc=0.9399 hd95_disc=10.71 asd_disc=4.32 split_sha256=29270686ae2af93e
+[20:23:15.507] [val] epoch 3 iter 1500 ema mean_dice=0.8642 n=32 empty_gt=0 dice_cup=0.7972 hd95_cup=10.87 asd_cup=4.91 dice_disc=0.9313 hd95_disc=13.91 asd_disc=4.75 split_sha256=29270686ae2af93e
+[20:23:15.507] [val] best_val=0.8919 @ iter 1000 (epoch 2)
+[20:23:15.508] [epoch 3] student_avg=0.7655  ema_avg=0.7223  best_avg=0.7655 @ iter 1500  swad_best=0.0000 @ iter -1  best_DSDV=0.0107
+[20:29:32.231] iter 2000: loss=0.3341, sup=0.3270, unsup=0.5565, spec=0.0008, cw=0.011, w_mean=0.977, w_min=0.000, U_ale=0.007, U_epi=0.126, U_dom=0.003, S_mean=28.92
+[20:29:32.235] [accept] iter 2000: d1:share=0.9437,prec=1.0000,px=7032415 d2:share=0.9370,prec=1.0000,px=13793872 d3:share=0.9794,prec=1.0000,px=37137353 d4:share=0.9799,prec=1.0000,px=45818904
+[20:29:32.235] Testing student...
+[20:29:38.073] domain1 epoch 4: val_cup_dice=0.7050 val_disc_dice=0.8567 hd=18.81 hd=17.89 asd=8.51 asd=7.07
+[20:29:43.468] domain2 epoch 4: val_cup_dice=0.5392 val_disc_dice=0.5678 hd=34.19 hd=42.72 asd=28.44 asd=24.68
+[20:29:51.098] domain3 epoch 4: val_cup_dice=0.8409 val_disc_dice=0.9497 hd=8.80 hd=13.39 asd=4.07 asd=4.53
+[20:29:58.472] domain4 epoch 4: val_cup_dice=0.7442 val_disc_dice=0.8715 hd=18.38 hd=20.63 asd=10.03 asd=8.45
+[20:29:58.473] epoch 4: avg val_cup_dice=0.7073 val_disc_dice=0.8114 DSDV=0.0159
+[20:29:58.475] Testing EMA teacher...
+[20:30:02.984] domain1 epoch 4: val_cup_dice=0.7124 val_disc_dice=0.8432 hd=19.15 hd=21.08 asd=8.99 asd=7.77
+[20:30:07.921] domain2 epoch 4: val_cup_dice=0.5514 val_disc_dice=0.5835 hd=32.74 hd=38.61 asd=26.20 asd=22.18
+[20:30:14.384] domain3 epoch 4: val_cup_dice=0.8541 val_disc_dice=0.9486 hd=7.79 hd=10.92 asd=3.79 asd=3.74
+[20:30:20.991] domain4 epoch 4: val_cup_dice=0.7223 val_disc_dice=0.8269 hd=16.95 hd=37.01 asd=9.68 asd=12.74
+[20:30:20.992] epoch 4: avg val_cup_dice=0.7101 val_disc_dice=0.8006 DSDV=0.0144
+[20:30:26.411] [val] epoch 4 iter 2000 student mean_dice=0.8938 n=32 empty_gt=0 dice_cup=0.8479 hd95_cup=7.67 asd_cup=3.70 dice_disc=0.9397 hd95_disc=9.97 asd_disc=3.89 split_sha256=29270686ae2af93e
+[20:30:26.411] [val] epoch 4 iter 2000 ema mean_dice=0.8946 n=32 empty_gt=0 dice_cup=0.8474 hd95_cup=7.13 asd_cup=3.60 dice_disc=0.9418 hd95_disc=8.49 asd_disc=3.19 split_sha256=29270686ae2af93e
+[20:30:27.282] [val] best_val=0.8938 @ iter 2000 (epoch 4)
+[20:30:27.282] [epoch 4] student_avg=0.7594  ema_avg=0.7553  best_avg=0.7655 @ iter 1500  swad_best=0.0000 @ iter -1  best_DSDV=0.0107
+[20:36:53.626] iter 2500: loss=0.2844, sup=0.2767, unsup=0.5015, spec=0.0012, cw=0.014, w_mean=0.979, w_min=0.000, U_ale=0.004, U_epi=0.091, U_dom=0.003, S_mean=38.67
+[20:36:53.630] [accept] iter 2500: d1:share=0.9450,prec=1.0000,px=7101105 d2:share=0.9424,prec=1.0000,px=14110731 d3:share=0.9794,prec=1.0000,px=37567431 d4:share=0.9823,prec=1.0000,px=44452731
+[20:36:53.630] Testing student...
+[20:36:58.703] domain1 epoch 5: val_cup_dice=0.7524 val_disc_dice=0.8777 hd=17.10 hd=18.74 asd=8.12 asd=8.33
+[20:37:04.513] domain2 epoch 5: val_cup_dice=0.5901 val_disc_dice=0.6336 hd=31.35 hd=35.15 asd=24.98 asd=21.28
+[20:37:12.456] domain3 epoch 5: val_cup_dice=0.8535 val_disc_dice=0.9487 hd=8.70 hd=6.29 asd=4.05 asd=2.61
+[20:37:20.250] domain4 epoch 5: val_cup_dice=0.6806 val_disc_dice=0.8632 hd=25.77 hd=29.62 asd=11.82 asd=10.23
+[20:37:20.251] epoch 5: avg val_cup_dice=0.7192 val_disc_dice=0.8308 DSDV=0.0110
+[20:37:20.253] Testing EMA teacher...
+[20:37:24.558] domain1 epoch 5: val_cup_dice=0.4210 val_disc_dice=0.7434 hd=40.23 hd=31.21 asd=25.46 asd=10.31
+[20:37:29.446] domain2 epoch 5: val_cup_dice=0.4422 val_disc_dice=0.5160 hd=44.23 hd=44.63 asd=40.40 asd=30.20
+[20:37:35.981] domain3 epoch 5: val_cup_dice=0.8461 val_disc_dice=0.9536 hd=7.92 hd=5.77 asd=3.89 asd=2.43
+[20:37:42.820] domain4 epoch 5: val_cup_dice=0.6780 val_disc_dice=0.8645 hd=20.62 hd=20.08 asd=10.80 asd=8.55
+[20:37:42.822] epoch 5: avg val_cup_dice=0.5968 val_disc_dice=0.7694 DSDV=0.0266
+[20:37:49.333] [val] epoch 5 iter 2500 student mean_dice=0.9022 n=32 empty_gt=0 dice_cup=0.8625 hd95_cup=6.90 asd_cup=3.29 dice_disc=0.9418 hd95_disc=7.17 asd_disc=2.92 split_sha256=29270686ae2af93e
+[20:37:49.334] [val] epoch 5 iter 2500 ema mean_dice=0.8899 n=32 empty_gt=0 dice_cup=0.8382 hd95_cup=7.18 asd_cup=3.69 dice_disc=0.9416 hd95_disc=7.97 asd_disc=3.25 split_sha256=29270686ae2af93e
+[20:37:50.265] [val] best_val=0.9022 @ iter 2500 (epoch 5)
+[20:37:50.266] [epoch 5] student_avg=0.7750  ema_avg=0.6831  best_avg=0.7750 @ iter 2500  swad_best=0.0000 @ iter -1  best_DSDV=0.0110
+[20:44:19.984] iter 3000: loss=0.2316, sup=0.2240, unsup=0.4432, spec=0.0007, cw=0.016, w_mean=0.979, w_min=0.000, U_ale=0.002, U_epi=0.070, U_dom=0.004, S_mean=49.05
+[20:44:19.987] [accept] iter 3000: d1:share=0.9502,prec=1.0000,px=6680151 d2:share=0.9374,prec=1.0000,px=13678082 d3:share=0.9791,prec=1.0000,px=38273262 d4:share=0.9844,prec=1.0000,px=45071364
+[20:44:19.988] Testing student...
+[20:44:25.014] domain1 epoch 6: val_cup_dice=0.7658 val_disc_dice=0.9152 hd=15.96 hd=13.40 asd=7.72 asd=5.56
+[20:44:30.327] domain2 epoch 6: val_cup_dice=0.5759 val_disc_dice=0.6309 hd=31.94 hd=35.18 asd=26.20 asd=23.31
+[20:44:38.354] domain3 epoch 6: val_cup_dice=0.8477 val_disc_dice=0.9458 hd=8.14 hd=6.65 asd=4.10 asd=2.91
+[20:44:45.338] domain4 epoch 6: val_cup_dice=0.7933 val_disc_dice=0.9152 hd=10.10 hd=10.27 asd=4.65 asd=4.06
+[20:44:45.339] epoch 6: avg val_cup_dice=0.7457 val_disc_dice=0.8518 DSDV=0.0131
+[20:44:45.340] Testing EMA teacher...
+[20:44:49.557] domain1 epoch 6: val_cup_dice=0.7095 val_disc_dice=0.9092 hd=18.14 hd=12.76 asd=9.22 asd=5.66
+[20:44:54.191] domain2 epoch 6: val_cup_dice=0.5629 val_disc_dice=0.6257 hd=31.98 hd=35.33 asd=27.55 asd=19.13
+[20:45:00.780] domain3 epoch 6: val_cup_dice=0.8456 val_disc_dice=0.9531 hd=8.13 hd=5.91 asd=3.95 asd=2.46
+[20:45:06.939] domain4 epoch 6: val_cup_dice=0.7528 val_disc_dice=0.8934 hd=12.84 hd=24.32 asd=7.87 asd=7.61
+[20:45:06.941] epoch 6: avg val_cup_dice=0.7177 val_disc_dice=0.8454 DSDV=0.0129
+[20:45:13.194] [val] epoch 6 iter 3000 student mean_dice=0.8957 n=32 empty_gt=0 dice_cup=0.8487 hd95_cup=7.47 asd_cup=3.79 dice_disc=0.9427 hd95_disc=6.42 asd_disc=2.87 split_sha256=29270686ae2af93e
+[20:45:13.195] [val] epoch 6 iter 3000 ema mean_dice=0.8920 n=32 empty_gt=0 dice_cup=0.8425 hd95_cup=7.90 asd_cup=3.79 dice_disc=0.9414 hd95_disc=8.33 asd_disc=3.18 split_sha256=29270686ae2af93e
+[20:45:13.195] [val] best_val=0.9022 @ iter 2500 (epoch 5)
+[20:45:13.195] [epoch 6] student_avg=0.7987  ema_avg=0.7815  best_avg=0.7987 @ iter 3000  swad_best=0.0000 @ iter -1  best_DSDV=0.0131
+[20:51:35.037] iter 3500: loss=0.2007, sup=0.1929, unsup=0.3915, spec=0.0005, cw=0.018, w_mean=0.980, w_min=0.000, U_ale=0.001, U_epi=0.056, U_dom=0.004, S_mean=60.47
+[20:51:35.039] [accept] iter 3500: d1:share=0.9401,prec=1.0000,px=7276891 d2:share=0.9454,prec=1.0000,px=13902217 d3:share=0.9811,prec=1.0000,px=37772073 d4:share=0.9852,prec=1.0000,px=44700619
+[20:51:35.039] Testing student...
+[20:51:40.574] domain1 epoch 7: val_cup_dice=0.7394 val_disc_dice=0.9040 hd=17.51 hd=14.53 asd=8.19 asd=5.69
+[20:51:46.292] domain2 epoch 7: val_cup_dice=0.5936 val_disc_dice=0.6268 hd=29.28 hd=32.70 asd=24.38 asd=21.64
+[20:51:53.950] domain3 epoch 7: val_cup_dice=0.8536 val_disc_dice=0.9502 hd=8.02 hd=6.93 asd=3.83 asd=2.62
+[20:52:01.364] domain4 epoch 7: val_cup_dice=0.7052 val_disc_dice=0.8477 hd=21.30 hd=20.72 asd=10.38 asd=8.23
+[20:52:01.365] epoch 7: avg val_cup_dice=0.7229 val_disc_dice=0.8322 DSDV=0.0114
+[20:52:01.366] Testing EMA teacher...
+[20:52:05.538] domain1 epoch 7: val_cup_dice=0.7353 val_disc_dice=0.9199 hd=17.64 hd=12.41 asd=8.45 asd=4.92
+[20:52:10.245] domain2 epoch 7: val_cup_dice=0.6080 val_disc_dice=0.6462 hd=27.94 hd=31.99 asd=22.72 asd=24.02
+[20:52:16.837] domain3 epoch 7: val_cup_dice=0.8537 val_disc_dice=0.9549 hd=7.86 hd=5.47 asd=3.83 asd=2.24
+[20:52:23.233] domain4 epoch 7: val_cup_dice=0.7479 val_disc_dice=0.9027 hd=13.25 hd=9.26 asd=7.69 asd=4.03
+[20:52:23.234] epoch 7: avg val_cup_dice=0.7363 val_disc_dice=0.8559 DSDV=0.0105
+[20:52:28.210] [val] epoch 7 iter 3500 student mean_dice=0.9038 n=32 empty_gt=0 dice_cup=0.8630 hd95_cup=7.18 asd_cup=3.35 dice_disc=0.9446 hd95_disc=6.50 asd_disc=2.75 split_sha256=29270686ae2af93e
+[20:52:28.210] [val] epoch 7 iter 3500 ema mean_dice=0.9023 n=32 empty_gt=0 dice_cup=0.8588 hd95_cup=7.20 asd_cup=3.41 dice_disc=0.9458 hd95_disc=6.06 asd_disc=2.62 split_sha256=29270686ae2af93e
+[20:52:29.152] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[20:52:29.153] [epoch 7] student_avg=0.7776  ema_avg=0.7961  best_avg=0.7987 @ iter 3000  swad_best=0.0000 @ iter -1  best_DSDV=0.0114
+[20:58:48.330] iter 4000: loss=0.1733, sup=0.1652, unsup=0.3589, spec=0.0005, cw=0.021, w_mean=0.981, w_min=0.000, U_ale=0.001, U_epi=0.046, U_dom=0.003, S_mean=72.79
+[20:58:48.334] [accept] iter 4000: d1:share=0.9456,prec=1.0000,px=7047055 d2:share=0.9456,prec=1.0000,px=13772330 d3:share=0.9808,prec=1.0000,px=37585230 d4:share=0.9855,prec=1.0000,px=44844829
+[20:58:48.334] Testing student...
+[20:58:53.624] domain1 epoch 8: val_cup_dice=0.7516 val_disc_dice=0.9119 hd=17.23 hd=11.53 asd=8.38 asd=5.48
+[20:58:58.802] domain2 epoch 8: val_cup_dice=0.6089 val_disc_dice=0.6358 hd=30.19 hd=32.20 asd=25.60 asd=23.97
+[20:59:06.832] domain3 epoch 8: val_cup_dice=0.8568 val_disc_dice=0.9518 hd=7.79 hd=7.06 asd=3.73 asd=2.72
+[20:59:13.635] domain4 epoch 8: val_cup_dice=0.8166 val_disc_dice=0.9043 hd=10.42 hd=14.56 asd=4.87 asd=5.35
+[20:59:13.636] epoch 8: avg val_cup_dice=0.7585 val_disc_dice=0.8509 DSDV=0.0118
+[20:59:13.637] Testing EMA teacher...
+[20:59:17.837] domain1 epoch 8: val_cup_dice=0.7895 val_disc_dice=0.9268 hd=16.23 hd=11.42 asd=7.28 asd=4.92
+[20:59:22.810] domain2 epoch 8: val_cup_dice=0.6672 val_disc_dice=0.6925 hd=24.51 hd=29.89 asd=19.24 asd=18.22
+[20:59:29.163] domain3 epoch 8: val_cup_dice=0.8515 val_disc_dice=0.9494 hd=9.94 hd=10.45 asd=4.47 asd=3.47
+[20:59:35.738] domain4 epoch 8: val_cup_dice=0.7856 val_disc_dice=0.8977 hd=13.15 hd=25.91 asd=5.30 asd=7.93
+[20:59:35.739] epoch 8: avg val_cup_dice=0.7735 val_disc_dice=0.8666 DSDV=0.0070
+[20:59:41.895] [val] epoch 8 iter 4000 student mean_dice=0.8974 n=32 empty_gt=0 dice_cup=0.8496 hd95_cup=7.49 asd_cup=3.64 dice_disc=0.9452 hd95_disc=8.14 asd_disc=3.19 split_sha256=29270686ae2af93e
+[20:59:41.895] [val] epoch 8 iter 4000 ema mean_dice=0.9002 n=32 empty_gt=0 dice_cup=0.8560 hd95_cup=8.27 asd_cup=3.76 dice_disc=0.9444 hd95_disc=6.04 asd_disc=2.96 split_sha256=29270686ae2af93e
+[20:59:41.895] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[20:59:41.895] [epoch 8] student_avg=0.8047  ema_avg=0.8200  best_avg=0.8047 @ iter 4000  swad_best=0.0000 @ iter -1  best_DSDV=0.0118
+[21:06:02.795] iter 4500: loss=0.1551, sup=0.1464, unsup=0.3338, spec=0.0005, cw=0.025, w_mean=0.981, w_min=0.000, U_ale=0.001, U_epi=0.038, U_dom=0.003, S_mean=86.29
+[21:06:02.797] [accept] iter 4500: d1:share=0.9456,prec=1.0000,px=7472338 d2:share=0.9457,prec=1.0000,px=13803321 d3:share=0.9804,prec=1.0000,px=37469007 d4:share=0.9863,prec=1.0000,px=45018921
+[21:06:02.797] Testing student...
+[21:06:07.872] domain1 epoch 9: val_cup_dice=0.7436 val_disc_dice=0.9133 hd=16.90 hd=12.13 asd=8.38 asd=5.30
+[21:06:13.027] domain2 epoch 9: val_cup_dice=0.6294 val_disc_dice=0.6480 hd=22.95 hd=30.04 asd=16.51 asd=18.24
+[21:06:20.789] domain3 epoch 9: val_cup_dice=0.8552 val_disc_dice=0.9524 hd=7.50 hd=5.49 asd=3.61 asd=2.35
+[21:06:28.361] domain4 epoch 9: val_cup_dice=0.7810 val_disc_dice=0.9063 hd=21.38 hd=12.07 asd=7.37 asd=5.21
+[21:06:28.362] epoch 9: avg val_cup_dice=0.7523 val_disc_dice=0.8550 DSDV=0.0099
+[21:06:28.363] Testing EMA teacher...
+[21:06:32.334] domain1 epoch 9: val_cup_dice=0.8008 val_disc_dice=0.9064 hd=13.73 hd=12.78 asd=6.54 asd=5.37
+[21:06:36.714] domain2 epoch 9: val_cup_dice=0.6507 val_disc_dice=0.6621 hd=25.40 hd=29.50 asd=19.69 asd=18.21
+[21:06:43.380] domain3 epoch 9: val_cup_dice=0.8613 val_disc_dice=0.9464 hd=7.43 hd=6.25 asd=3.54 asd=2.53
+[21:06:49.737] domain4 epoch 9: val_cup_dice=0.7791 val_disc_dice=0.9124 hd=10.67 hd=8.45 asd=5.44 asd=3.70
+[21:06:49.738] epoch 9: avg val_cup_dice=0.7730 val_disc_dice=0.8568 DSDV=0.0089
+[21:06:55.245] [val] epoch 9 iter 4500 student mean_dice=0.8978 n=32 empty_gt=0 dice_cup=0.8510 hd95_cup=6.78 asd_cup=3.38 dice_disc=0.9446 hd95_disc=8.23 asd_disc=3.14 split_sha256=29270686ae2af93e
+[21:06:55.246] [val] epoch 9 iter 4500 ema mean_dice=0.9040 n=32 empty_gt=0 dice_cup=0.8651 hd95_cup=6.54 asd_cup=3.15 dice_disc=0.9428 hd95_disc=6.81 asd_disc=2.80 split_sha256=29270686ae2af93e
+[21:06:55.246] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[21:06:55.246] [epoch 9] student_avg=0.8036  ema_avg=0.8149  best_avg=0.8047 @ iter 4000  swad_best=0.0000 @ iter -1  best_DSDV=0.0099
+[21:13:18.894] iter 5000: loss=0.1394, sup=0.1301, unsup=0.3109, spec=0.0004, cw=0.028, w_mean=0.981, w_min=0.000, U_ale=0.001, U_epi=0.032, U_dom=0.003, S_mean=100.76
+[21:13:18.899] [accept] iter 5000: d1:share=0.9480,prec=1.0000,px=6471694 d2:share=0.9478,prec=1.0000,px=14275393 d3:share=0.9813,prec=1.0000,px=38087975 d4:share=0.9852,prec=1.0000,px=44695992
+[21:13:18.899] Testing student...
+[21:13:23.799] domain1 epoch 10: val_cup_dice=0.7452 val_disc_dice=0.9079 hd=15.86 hd=12.89 asd=8.33 asd=5.21
+[21:13:30.207] domain2 epoch 10: val_cup_dice=0.5797 val_disc_dice=0.6081 hd=29.69 hd=33.05 asd=24.39 asd=24.73
+[21:13:37.936] domain3 epoch 10: val_cup_dice=0.8553 val_disc_dice=0.9493 hd=7.49 hd=5.98 asd=3.56 asd=2.49
+[21:13:45.570] domain4 epoch 10: val_cup_dice=0.8221 val_disc_dice=0.9303 hd=5.75 hd=6.82 asd=2.81 asd=2.77
+[21:13:45.571] epoch 10: avg val_cup_dice=0.7506 val_disc_dice=0.8489 DSDV=0.0149
+[21:13:45.572] Testing EMA teacher...
+[21:13:49.764] domain1 epoch 10: val_cup_dice=0.7715 val_disc_dice=0.9201 hd=15.59 hd=11.49 asd=7.63 asd=4.99
+[21:13:54.195] domain2 epoch 10: val_cup_dice=0.6191 val_disc_dice=0.6462 hd=27.79 hd=30.52 asd=22.41 asd=21.19
+[21:14:00.248] domain3 epoch 10: val_cup_dice=0.8567 val_disc_dice=0.9508 hd=7.52 hd=8.34 asd=3.55 asd=2.79
+[21:14:06.446] domain4 epoch 10: val_cup_dice=0.8137 val_disc_dice=0.9189 hd=7.80 hd=9.89 asd=4.00 asd=3.87
+[21:14:06.447] epoch 10: avg val_cup_dice=0.7652 val_disc_dice=0.8590 DSDV=0.0112
+[21:14:11.769] [val] epoch 10 iter 5000 student mean_dice=0.8996 n=32 empty_gt=0 dice_cup=0.8567 hd95_cup=6.76 asd_cup=3.37 dice_disc=0.9425 hd95_disc=6.12 asd_disc=2.72 split_sha256=29270686ae2af93e
+[21:14:11.769] [val] epoch 10 iter 5000 ema mean_dice=0.8993 n=32 empty_gt=0 dice_cup=0.8539 hd95_cup=6.89 asd_cup=3.35 dice_disc=0.9448 hd95_disc=6.17 asd_disc=2.74 split_sha256=29270686ae2af93e
+[21:14:11.769] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[21:14:11.769] [epoch 10] student_avg=0.7998  ema_avg=0.8121  best_avg=0.8047 @ iter 4000  swad_best=0.0000 @ iter -1  best_DSDV=0.0099
+[21:20:25.074] iter 5500: loss=0.1267, sup=0.1168, unsup=0.2904, spec=0.0003, cw=0.032, w_mean=0.982, w_min=0.000, U_ale=0.000, U_epi=0.028, U_dom=0.002, S_mean=115.97
+[21:20:25.077] [accept] iter 5500: d1:share=0.9549,prec=1.0000,px=7251762 d2:share=0.9498,prec=1.0000,px=13413401 d3:share=0.9819,prec=1.0000,px=37247179 d4:share=0.9865,prec=1.0000,px=45989676
+[21:20:25.077] Testing student...
+[21:20:29.600] domain1 epoch 11: val_cup_dice=0.7942 val_disc_dice=0.9287 hd=15.51 hd=9.90 asd=7.17 asd=4.40
+[21:20:34.666] domain2 epoch 11: val_cup_dice=0.6490 val_disc_dice=0.6792 hd=25.01 hd=28.36 asd=19.27 asd=21.41
+[21:20:41.422] domain3 epoch 11: val_cup_dice=0.8596 val_disc_dice=0.9476 hd=7.51 hd=6.91 asd=3.57 asd=2.63
+[21:20:48.435] domain4 epoch 11: val_cup_dice=0.8274 val_disc_dice=0.9334 hd=6.19 hd=7.88 asd=2.95 asd=2.86
+[21:20:48.436] epoch 11: avg val_cup_dice=0.7825 val_disc_dice=0.8722 DSDV=0.0091
+[21:20:48.438] Testing EMA teacher...
+[21:20:52.727] domain1 epoch 11: val_cup_dice=0.8029 val_disc_dice=0.9343 hd=14.96 hd=9.31 asd=6.75 asd=4.03
+[21:20:57.491] domain2 epoch 11: val_cup_dice=0.6610 val_disc_dice=0.6891 hd=23.75 hd=27.83 asd=17.93 asd=19.63
+[21:21:04.170] domain3 epoch 11: val_cup_dice=0.8560 val_disc_dice=0.9522 hd=7.88 hd=5.67 asd=3.78 asd=2.38
+[21:21:10.424] domain4 epoch 11: val_cup_dice=0.8188 val_disc_dice=0.9304 hd=9.43 hd=9.21 asd=4.56 asd=3.71
+[21:21:10.425] epoch 11: avg val_cup_dice=0.7847 val_disc_dice=0.8765 DSDV=0.0082
+[21:21:16.469] [val] epoch 11 iter 5500 student mean_dice=0.8963 n=32 empty_gt=0 dice_cup=0.8489 hd95_cup=7.55 asd_cup=3.53 dice_disc=0.9437 hd95_disc=6.38 asd_disc=2.90 split_sha256=29270686ae2af93e
+[21:21:16.469] [val] epoch 11 iter 5500 ema mean_dice=0.9018 n=32 empty_gt=0 dice_cup=0.8557 hd95_cup=7.79 asd_cup=3.54 dice_disc=0.9479 hd95_disc=5.66 asd_disc=2.51 split_sha256=29270686ae2af93e
+[21:21:16.470] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[21:21:16.470] [epoch 11] student_avg=0.8274  ema_avg=0.8306  best_avg=0.8274 @ iter 5500  swad_best=0.0000 @ iter -1  best_DSDV=0.0091
+[21:27:46.931] iter 6000: loss=0.1154, sup=0.1050, unsup=0.2672, spec=0.0003, cw=0.037, w_mean=0.982, w_min=0.000, U_ale=0.000, U_epi=0.024, U_dom=0.003, S_mean=132.41
+[21:27:46.934] [accept] iter 6000: d1:share=0.9541,prec=1.0000,px=7109742 d2:share=0.9502,prec=1.0000,px=14044694 d3:share=0.9808,prec=1.0000,px=37903191 d4:share=0.9867,prec=1.0000,px=45110662
+[21:27:46.934] Testing student...
+[21:27:52.115] domain1 epoch 12: val_cup_dice=0.7866 val_disc_dice=0.9343 hd=14.75 hd=10.21 asd=7.11 asd=4.58
+[21:27:57.437] domain2 epoch 12: val_cup_dice=0.6865 val_disc_dice=0.7050 hd=21.08 hd=26.96 asd=15.83 asd=19.48
+[21:28:04.828] domain3 epoch 12: val_cup_dice=0.8532 val_disc_dice=0.9509 hd=8.12 hd=6.08 asd=3.78 asd=2.56
+[21:28:12.356] domain4 epoch 12: val_cup_dice=0.8047 val_disc_dice=0.9243 hd=6.76 hd=7.91 asd=3.24 asd=3.36
+[21:28:12.357] epoch 12: avg val_cup_dice=0.7828 val_disc_dice=0.8786 DSDV=0.0063
+[21:28:12.358] Testing EMA teacher...
+[21:28:16.792] domain1 epoch 12: val_cup_dice=0.7425 val_disc_dice=0.9287 hd=16.66 hd=9.26 asd=8.30 asd=4.17
+[21:28:21.791] domain2 epoch 12: val_cup_dice=0.6543 val_disc_dice=0.6917 hd=22.62 hd=27.90 asd=17.46 asd=18.79
+[21:28:28.134] domain3 epoch 12: val_cup_dice=0.8567 val_disc_dice=0.9524 hd=6.72 hd=5.83 asd=3.37 asd=2.38
+[21:28:34.603] domain4 epoch 12: val_cup_dice=0.7995 val_disc_dice=0.9313 hd=7.22 hd=6.93 asd=4.20 asd=2.93
+[21:28:34.604] epoch 12: avg val_cup_dice=0.7633 val_disc_dice=0.8760 DSDV=0.0078
+[21:28:40.939] [val] epoch 12 iter 6000 student mean_dice=0.9017 n=32 empty_gt=0 dice_cup=0.8572 hd95_cup=7.21 asd_cup=3.34 dice_disc=0.9463 hd95_disc=6.18 asd_disc=2.96 split_sha256=29270686ae2af93e
+[21:28:40.939] [val] epoch 12 iter 6000 ema mean_dice=0.8966 n=32 empty_gt=0 dice_cup=0.8463 hd95_cup=7.18 asd_cup=3.46 dice_disc=0.9469 hd95_disc=6.34 asd_disc=2.83 split_sha256=29270686ae2af93e
+[21:28:40.939] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[21:28:40.939] [epoch 12] student_avg=0.8307  ema_avg=0.8196  best_avg=0.8307 @ iter 6000  swad_best=0.0000 @ iter -1  best_DSDV=0.0063
+[21:34:58.781] iter 6500: loss=0.1070, sup=0.0958, unsup=0.2525, spec=0.0003, cw=0.043, w_mean=0.983, w_min=0.000, U_ale=0.000, U_epi=0.021, U_dom=0.002, S_mean=150.42
+[21:34:58.855] [accept] iter 6500: d1:share=0.9529,prec=1.0000,px=6937328 d2:share=0.9525,prec=1.0000,px=13913951 d3:share=0.9816,prec=1.0000,px=37640354 d4:share=0.9875,prec=1.0000,px=45416856
+[21:34:58.856] Testing student...
+[21:35:04.163] domain1 epoch 13: val_cup_dice=0.7832 val_disc_dice=0.9350 hd=16.48 hd=17.94 asd=7.83 asd=6.08
+[21:35:09.819] domain2 epoch 13: val_cup_dice=0.7077 val_disc_dice=0.7327 hd=22.05 hd=25.32 asd=16.22 asd=18.74
+[21:35:17.292] domain3 epoch 13: val_cup_dice=0.8628 val_disc_dice=0.9539 hd=7.55 hd=5.68 asd=3.51 asd=2.31
+[21:35:24.664] domain4 epoch 13: val_cup_dice=0.8240 val_disc_dice=0.9276 hd=11.12 hd=10.77 asd=5.18 asd=4.06
+[21:35:24.666] epoch 13: avg val_cup_dice=0.7944 val_disc_dice=0.8873 DSDV=0.0052
+[21:35:24.667] Testing EMA teacher...
+[21:35:29.002] domain1 epoch 13: val_cup_dice=0.7880 val_disc_dice=0.9397 hd=15.16 hd=8.45 asd=7.10 asd=3.78
+[21:35:33.700] domain2 epoch 13: val_cup_dice=0.7020 val_disc_dice=0.7263 hd=21.04 hd=24.95 asd=15.91 asd=18.59
+[21:35:40.054] domain3 epoch 13: val_cup_dice=0.8645 val_disc_dice=0.9530 hd=7.19 hd=5.71 asd=3.31 asd=2.36
+[21:35:46.568] domain4 epoch 13: val_cup_dice=0.8245 val_disc_dice=0.9260 hd=7.32 hd=8.69 asd=3.73 asd=3.45
+[21:35:46.569] epoch 13: avg val_cup_dice=0.7947 val_disc_dice=0.8863 DSDV=0.0056
+[21:35:52.862] [val] epoch 13 iter 6500 student mean_dice=0.9016 n=32 empty_gt=0 dice_cup=0.8549 hd95_cup=7.15 asd_cup=3.32 dice_disc=0.9483 hd95_disc=5.74 asd_disc=2.58 split_sha256=29270686ae2af93e
+[21:35:52.862] [val] epoch 13 iter 6500 ema mean_dice=0.9040 n=32 empty_gt=0 dice_cup=0.8598 hd95_cup=6.77 asd_cup=3.22 dice_disc=0.9483 hd95_disc=5.76 asd_disc=2.61 split_sha256=29270686ae2af93e
+[21:35:52.862] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[21:35:52.862] [epoch 13] student_avg=0.8409  ema_avg=0.8405  best_avg=0.8409 @ iter 6500  swad_best=0.0000 @ iter -1  best_DSDV=0.0052
+[21:42:17.297] iter 7000: loss=0.1004, sup=0.0884, unsup=0.2394, spec=0.0002, cw=0.048, w_mean=0.983, w_min=0.000, U_ale=0.000, U_epi=0.019, U_dom=0.002, S_mean=168.32
+[21:42:17.300] [accept] iter 7000: d1:share=0.9595,prec=1.0000,px=6851556 d2:share=0.9539,prec=1.0000,px=14036405 d3:share=0.9821,prec=1.0000,px=38090626 d4:share=0.9871,prec=1.0000,px=44742185
+[21:42:17.300] Testing student...
+[21:42:23.267] domain1 epoch 14: val_cup_dice=0.7809 val_disc_dice=0.9387 hd=14.74 hd=8.82 asd=7.22 asd=3.73
+[21:42:29.017] domain2 epoch 14: val_cup_dice=0.6768 val_disc_dice=0.7152 hd=21.21 hd=24.09 asd=16.15 asd=18.44
+[21:42:36.173] domain3 epoch 14: val_cup_dice=0.8525 val_disc_dice=0.9547 hd=7.77 hd=5.54 asd=3.51 asd=2.29
+[21:42:43.562] domain4 epoch 14: val_cup_dice=0.8030 val_disc_dice=0.9402 hd=6.30 hd=5.71 asd=3.09 asd=2.44
+[21:42:43.564] epoch 14: avg val_cup_dice=0.7783 val_disc_dice=0.8872 DSDV=0.0065
+[21:42:43.565] Testing EMA teacher...
+[21:42:48.022] domain1 epoch 14: val_cup_dice=0.7773 val_disc_dice=0.9398 hd=14.93 hd=8.38 asd=7.24 asd=3.63
+[21:42:52.862] domain2 epoch 14: val_cup_dice=0.7169 val_disc_dice=0.7500 hd=20.30 hd=21.72 asd=15.58 asd=15.04
+[21:42:59.511] domain3 epoch 14: val_cup_dice=0.8629 val_disc_dice=0.9560 hd=7.47 hd=5.37 asd=3.28 asd=2.37
+[21:43:05.785] domain4 epoch 14: val_cup_dice=0.8172 val_disc_dice=0.9355 hd=5.73 hd=5.28 asd=2.91 asd=2.37
+[21:43:05.786] epoch 14: avg val_cup_dice=0.7936 val_disc_dice=0.8953 DSDV=0.0044
+[21:43:11.140] [val] epoch 14 iter 7000 student mean_dice=0.8984 n=32 empty_gt=0 dice_cup=0.8487 hd95_cup=7.14 asd_cup=3.40 dice_disc=0.9481 hd95_disc=5.87 asd_disc=2.59 split_sha256=29270686ae2af93e
+[21:43:11.140] [val] epoch 14 iter 7000 ema mean_dice=0.9001 n=32 empty_gt=0 dice_cup=0.8520 hd95_cup=6.85 asd_cup=3.33 dice_disc=0.9483 hd95_disc=5.91 asd_disc=2.70 split_sha256=29270686ae2af93e
+[21:43:11.140] [val] best_val=0.9038 @ iter 3500 (epoch 7)
+[21:43:11.140] [epoch 14] student_avg=0.8328  ema_avg=0.8445  best_avg=0.8409 @ iter 6500  swad_best=0.0000 @ iter -1  best_DSDV=0.0052
+[21:49:28.780] iter 7500: loss=0.0947, sup=0.0814, unsup=0.2313, spec=0.0002, cw=0.055, w_mean=0.983, w_min=0.000, U_ale=0.000, U_epi=0.017, U_dom=0.002, S_mean=188.57
+[21:49:28.783] [accept] iter 7500: d1:share=0.9562,prec=1.0000,px=7111332 d2:share=0.9530,prec=1.0000,px=13778660 d3:share=0.9820,prec=1.0000,px=38110513 d4:share=0.9884,prec=1.0000,px=45348609
+[21:49:28.784] Testing student...
+[21:49:33.858] domain1 epoch 15: val_cup_dice=0.7793 val_disc_dice=0.9421 hd=15.44 hd=8.34 asd=7.22 asd=3.63
+[21:49:39.269] domain2 epoch 15: val_cup_dice=0.6964 val_disc_dice=0.7521 hd=21.61 hd=21.79 asd=17.30 asd=16.03
+[21:49:46.241] domain3 epoch 15: val_cup_dice=0.8592 val_disc_dice=0.9531 hd=6.72 hd=5.27 asd=3.35 asd=2.25
+[21:49:52.998] domain4 epoch 15: val_cup_dice=0.8207 val_disc_dice=0.9432 hd=5.81 hd=6.16 asd=2.88 asd=2.45
+[21:49:52.999] epoch 15: avg val_cup_dice=0.7889 val_disc_dice=0.8976 DSDV=0.0050
+[21:49:53.000] Testing EMA teacher...
+[21:49:57.066] domain1 epoch 15: val_cup_dice=0.7823 val_disc_dice=0.9472 hd=14.96 hd=7.89 asd=7.15 asd=3.26
+[21:50:01.757] domain2 epoch 15: val_cup_dice=0.7079 val_disc_dice=0.7539 hd=19.20 hd=20.33 asd=14.12 asd=14.66
+[21:50:08.690] domain3 epoch 15: val_cup_dice=0.8654 val_disc_dice=0.9540 hd=7.07 hd=5.43 asd=3.25 asd=2.19
+[21:50:14.922] domain4 epoch 15: val_cup_dice=0.8487 val_disc_dice=0.9413 hd=5.38 hd=4.71 asd=2.62 asd=2.16
+[21:50:14.923] epoch 15: avg val_cup_dice=0.8011 val_disc_dice=0.8991 DSDV=0.0050
+[21:50:21.056] [val] epoch 15 iter 7500 student mean_dice=0.9049 n=32 empty_gt=0 dice_cup=0.8594 hd95_cup=6.84 asd_cup=3.22 dice_disc=0.9503 hd95_disc=5.80 asd_disc=2.50 split_sha256=29270686ae2af93e
+[21:50:21.056] [val] epoch 15 iter 7500 ema mean_dice=0.9071 n=32 empty_gt=0 dice_cup=0.8626 hd95_cup=6.54 asd_cup=3.14 dice_disc=0.9515 hd95_disc=4.96 asd_disc=2.34 split_sha256=29270686ae2af93e
+[21:50:21.946] [val] best_val=0.9049 @ iter 7500 (epoch 15)
+[21:50:21.947] [epoch 15] student_avg=0.8433  ema_avg=0.8501  best_avg=0.8433 @ iter 7500  swad_best=0.0000 @ iter -1  best_DSDV=0.0050
+[21:56:43.785] iter 8000: loss=0.0887, sup=0.0752, unsup=0.2090, spec=0.0002, cw=0.062, w_mean=0.983, w_min=0.000, U_ale=0.000, U_epi=0.015, U_dom=0.002, S_mean=210.30
+[21:56:43.790] [accept] iter 8000: d1:share=0.9569,prec=1.0000,px=7339058 d2:share=0.9517,prec=1.0000,px=13711720 d3:share=0.9823,prec=1.0000,px=37759374 d4:share=0.9885,prec=1.0000,px=45819905
+[21:56:43.790] Testing student...
+[21:56:48.613] domain1 epoch 16: val_cup_dice=0.7940 val_disc_dice=0.9377 hd=13.45 hd=7.32 asd=6.76 asd=3.68
+[21:56:54.765] domain2 epoch 16: val_cup_dice=0.7165 val_disc_dice=0.7345 hd=19.94 hd=23.78 asd=15.58 asd=18.61
+[21:57:02.340] domain3 epoch 16: val_cup_dice=0.8653 val_disc_dice=0.9554 hd=7.16 hd=5.50 asd=3.32 asd=2.26
+[21:57:09.469] domain4 epoch 16: val_cup_dice=0.8571 val_disc_dice=0.9407 hd=6.77 hd=6.20 asd=3.23 asd=2.59
+[21:57:09.470] epoch 16: avg val_cup_dice=0.8082 val_disc_dice=0.8921 DSDV=0.0054
+[21:57:09.471] Testing EMA teacher...
+[21:57:13.690] domain1 epoch 16: val_cup_dice=0.7884 val_disc_dice=0.9416 hd=14.52 hd=8.25 asd=6.97 asd=3.61
+[21:57:18.399] domain2 epoch 16: val_cup_dice=0.7003 val_disc_dice=0.7382 hd=20.02 hd=22.90 asd=15.61 asd=16.87
+[21:57:24.866] domain3 epoch 16: val_cup_dice=0.8639 val_disc_dice=0.9547 hd=6.61 hd=5.41 asd=3.21 asd=2.18
+[21:57:31.422] domain4 epoch 16: val_cup_dice=0.8542 val_disc_dice=0.9438 hd=5.04 hd=4.60 asd=2.48 asd=2.05
+[21:57:31.423] epoch 16: avg val_cup_dice=0.8017 val_disc_dice=0.8946 DSDV=0.0058
+[21:57:37.595] [val] epoch 16 iter 8000 student mean_dice=0.9043 n=32 empty_gt=0 dice_cup=0.8596 hd95_cup=6.82 asd_cup=3.24 dice_disc=0.9491 hd95_disc=5.38 asd_disc=2.48 split_sha256=29270686ae2af93e
+[21:57:37.596] [val] epoch 16 iter 8000 ema mean_dice=0.9052 n=32 empty_gt=0 dice_cup=0.8596 hd95_cup=6.62 asd_cup=3.19 dice_disc=0.9507 hd95_disc=5.25 asd_disc=2.48 split_sha256=29270686ae2af93e
+[21:57:37.596] [val] best_val=0.9049 @ iter 7500 (epoch 15)
+[21:57:37.596] [epoch 16] student_avg=0.8501  ema_avg=0.8481  best_avg=0.8501 @ iter 8000  swad_best=0.0000 @ iter -1  best_DSDV=0.0054
+[22:03:54.679] iter 8500: loss=0.0843, sup=0.0696, unsup=0.2002, spec=0.0002, cw=0.071, w_mean=0.984, w_min=0.000, U_ale=0.000, U_epi=0.014, U_dom=0.002, S_mean=233.79
+[22:03:54.703] [accept] iter 8500: d1:share=0.9599,prec=1.0000,px=6937633 d2:share=0.9512,prec=1.0000,px=14498214 d3:share=0.9825,prec=1.0000,px=37923057 d4:share=0.9886,prec=1.0000,px=44612018
+[22:03:54.704] Testing student...
+[22:04:00.068] domain1 epoch 17: val_cup_dice=0.7998 val_disc_dice=0.9425 hd=13.21 hd=7.85 asd=6.57 asd=3.52
+[22:04:05.765] domain2 epoch 17: val_cup_dice=0.7536 val_disc_dice=0.8090 hd=12.99 hd=18.43 asd=6.77 asd=8.84
+[22:04:12.304] domain3 epoch 17: val_cup_dice=0.8664 val_disc_dice=0.9561 hd=6.51 hd=4.98 asd=3.19 asd=2.11
+[22:04:19.227] domain4 epoch 17: val_cup_dice=0.8603 val_disc_dice=0.9472 hd=5.17 hd=4.30 asd=2.45 asd=1.89
+[22:04:19.229] epoch 17: avg val_cup_dice=0.8200 val_disc_dice=0.9137 DSDV=0.0027
+[22:04:19.230] Testing EMA teacher...
+[22:04:23.530] domain1 epoch 17: val_cup_dice=0.7922 val_disc_dice=0.9382 hd=13.51 hd=7.46 asd=6.78 asd=3.70
+[22:04:28.377] domain2 epoch 17: val_cup_dice=0.7449 val_disc_dice=0.7990 hd=15.02 hd=15.19 asd=9.65 asd=8.74
+[22:04:35.284] domain3 epoch 17: val_cup_dice=0.8647 val_disc_dice=0.9557 hd=7.46 hd=5.44 asd=3.49 asd=2.34
+[22:04:41.878] domain4 epoch 17: val_cup_dice=0.8609 val_disc_dice=0.9444 hd=6.14 hd=5.78 asd=2.84 asd=2.30
+[22:04:41.879] epoch 17: avg val_cup_dice=0.8157 val_disc_dice=0.9093 DSDV=0.0030
+[22:04:48.260] [val] epoch 17 iter 8500 student mean_dice=0.9065 n=32 empty_gt=0 dice_cup=0.8624 hd95_cup=6.45 asd_cup=3.08 dice_disc=0.9505 hd95_disc=5.28 asd_disc=2.34 split_sha256=29270686ae2af93e
+[22:04:48.261] [val] epoch 17 iter 8500 ema mean_dice=0.9056 n=32 empty_gt=0 dice_cup=0.8602 hd95_cup=6.58 asd_cup=3.16 dice_disc=0.9510 hd95_disc=5.30 asd_disc=2.40 split_sha256=29270686ae2af93e
+[22:04:49.183] [val] best_val=0.9065 @ iter 8500 (epoch 17)
+[22:04:49.183] [epoch 17] student_avg=0.8669  ema_avg=0.8625  best_avg=0.8669 @ iter 8500  swad_best=0.0000 @ iter -1  best_DSDV=0.0027
+[22:11:06.811] iter 9000: loss=0.0818, sup=0.0661, unsup=0.1908, spec=0.0002, cw=0.079, w_mean=0.984, w_min=0.000, U_ale=0.000, U_epi=0.012, U_dom=0.002, S_mean=257.94
+[22:11:06.881] [accept] iter 9000: d1:share=0.9588,prec=1.0000,px=7044003 d2:share=0.9543,prec=1.0000,px=13725624 d3:share=0.9823,prec=1.0000,px=37915460 d4:share=0.9889,prec=1.0000,px=44933252
+[22:11:06.881] Testing student...
+[22:11:11.667] domain1 epoch 18: val_cup_dice=0.7836 val_disc_dice=0.9479 hd=14.47 hd=7.09 asd=7.02 asd=3.20
+[22:11:17.675] domain2 epoch 18: val_cup_dice=0.7248 val_disc_dice=0.7946 hd=18.17 hd=15.50 asd=13.86 asd=8.49
+[22:11:25.232] domain3 epoch 18: val_cup_dice=0.8653 val_disc_dice=0.9576 hd=6.63 hd=4.45 asd=3.22 asd=1.97
+[22:11:32.587] domain4 epoch 18: val_cup_dice=0.8546 val_disc_dice=0.9444 hd=5.29 hd=5.38 asd=2.57 asd=2.20
+[22:11:32.588] epoch 18: avg val_cup_dice=0.8071 val_disc_dice=0.9111 DSDV=0.0036
+[22:11:32.589] Testing EMA teacher...
+[22:11:36.797] domain1 epoch 18: val_cup_dice=0.7785 val_disc_dice=0.9456 hd=14.17 hd=7.08 asd=7.21 asd=3.26
+[22:11:41.708] domain2 epoch 18: val_cup_dice=0.7348 val_disc_dice=0.7942 hd=16.37 hd=17.38 asd=12.21 asd=11.83
+[22:11:48.261] domain3 epoch 18: val_cup_dice=0.8636 val_disc_dice=0.9578 hd=6.53 hd=5.11 asd=3.17 asd=2.06
+[22:11:54.960] domain4 epoch 18: val_cup_dice=0.8563 val_disc_dice=0.9410 hd=7.94 hd=6.99 asd=3.21 asd=2.73
+[22:11:54.961] epoch 18: avg val_cup_dice=0.8083 val_disc_dice=0.9097 DSDV=0.0033
+[22:12:00.250] [val] epoch 18 iter 9000 student mean_dice=0.9074 n=32 empty_gt=0 dice_cup=0.8620 hd95_cup=6.65 asd_cup=3.13 dice_disc=0.9528 hd95_disc=4.92 asd_disc=2.21 split_sha256=29270686ae2af93e
+[22:12:00.251] [val] epoch 18 iter 9000 ema mean_dice=0.9054 n=32 empty_gt=0 dice_cup=0.8583 hd95_cup=6.64 asd_cup=3.18 dice_disc=0.9524 hd95_disc=5.02 asd_disc=2.25 split_sha256=29270686ae2af93e
+[22:12:01.128] [val] best_val=0.9074 @ iter 9000 (epoch 18)
+[22:12:01.128] [epoch 18] student_avg=0.8591  ema_avg=0.8590  best_avg=0.8669 @ iter 8500  swad_best=0.0000 @ iter -1  best_DSDV=0.0027
+[22:18:27.959] iter 9500: loss=0.0762, sup=0.0601, unsup=0.1734, spec=0.0002, cw=0.090, w_mean=0.984, w_min=0.000, U_ale=0.000, U_epi=0.011, U_dom=0.001, S_mean=283.45
+[22:18:27.963] [accept] iter 9500: d1:share=0.9615,prec=1.0000,px=7395850 d2:share=0.9546,prec=1.0000,px=13789769 d3:share=0.9829,prec=1.0000,px=37195359 d4:share=0.9893,prec=1.0000,px=45385087
+[22:18:27.963] Testing student...
+[22:18:33.095] domain1 epoch 19: val_cup_dice=0.7893 val_disc_dice=0.9377 hd=13.69 hd=8.69 asd=6.84 asd=3.70
+[22:18:38.755] domain2 epoch 19: val_cup_dice=0.7300 val_disc_dice=0.7681 hd=16.83 hd=18.94 asd=12.12 asd=13.21
+[22:18:46.424] domain3 epoch 19: val_cup_dice=0.8615 val_disc_dice=0.9583 hd=6.57 hd=4.66 asd=3.21 asd=2.04
+[22:18:53.789] domain4 epoch 19: val_cup_dice=0.8531 val_disc_dice=0.9501 hd=4.97 hd=5.20 asd=2.37 asd=2.00
+[22:18:53.790] epoch 19: avg val_cup_dice=0.8085 val_disc_dice=0.9036 DSDV=0.0041
+[22:18:53.791] Testing EMA teacher...
+[22:18:57.800] domain1 epoch 19: val_cup_dice=0.7984 val_disc_dice=0.9434 hd=13.24 hd=7.52 asd=6.51 asd=3.34
+[22:19:02.331] domain2 epoch 19: val_cup_dice=0.7212 val_disc_dice=0.7675 hd=19.46 hd=19.43 asd=15.32 asd=12.85
+[22:19:08.793] domain3 epoch 19: val_cup_dice=0.8641 val_disc_dice=0.9572 hd=6.53 hd=4.68 asd=3.18 asd=2.00
+[22:19:15.014] domain4 epoch 19: val_cup_dice=0.8692 val_disc_dice=0.9492 hd=4.77 hd=4.12 asd=2.24 asd=1.81
+[22:19:15.015] epoch 19: avg val_cup_dice=0.8132 val_disc_dice=0.9043 DSDV=0.0046
+[22:19:20.198] [val] epoch 19 iter 9500 student mean_dice=0.9053 n=32 empty_gt=0 dice_cup=0.8581 hd95_cup=6.59 asd_cup=3.18 dice_disc=0.9526 hd95_disc=5.03 asd_disc=2.25 split_sha256=29270686ae2af93e
+[22:19:20.198] [val] epoch 19 iter 9500 ema mean_dice=0.9069 n=32 empty_gt=0 dice_cup=0.8607 hd95_cup=6.60 asd_cup=3.15 dice_disc=0.9531 hd95_disc=5.00 asd_disc=2.23 split_sha256=29270686ae2af93e
+[22:19:20.199] [val] best_val=0.9074 @ iter 9000 (epoch 18)
+[22:19:20.199] [epoch 19] student_avg=0.8560  ema_avg=0.8588  best_avg=0.8669 @ iter 8500  swad_best=0.0000 @ iter -1  best_DSDV=0.0027
+[22:25:35.729] iter 10000: loss=0.0739, sup=0.0568, unsup=0.1658, spec=0.0001, cw=0.100, w_mean=0.985, w_min=0.000, U_ale=0.000, U_epi=0.010, U_dom=0.001, S_mean=311.48
+[22:25:35.734] [accept] iter 10000: d1:share=0.9607,prec=1.0000,px=6853589 d2:share=0.9577,prec=1.0000,px=13903164 d3:share=0.9833,prec=1.0000,px=37859103 d4:share=0.9891,prec=1.0000,px=44787669
+[22:25:35.734] Testing student...
+[22:25:40.567] domain1 epoch 20: val_cup_dice=0.8076 val_disc_dice=0.9420 hd=13.03 hd=7.11 asd=6.30 asd=3.43
+[22:25:45.687] domain2 epoch 20: val_cup_dice=0.7188 val_disc_dice=0.7709 hd=17.76 hd=19.77 asd=13.75 asd=13.81
+[22:25:52.609] domain3 epoch 20: val_cup_dice=0.8657 val_disc_dice=0.9567 hd=6.54 hd=5.18 asd=3.13 asd=2.18
+[22:25:59.443] domain4 epoch 20: val_cup_dice=0.8572 val_disc_dice=0.9482 hd=4.86 hd=5.15 asd=2.38 asd=1.99
+[22:25:59.444] epoch 20: avg val_cup_dice=0.8123 val_disc_dice=0.9045 DSDV=0.0045
+[22:25:59.445] Testing EMA teacher...
+[22:26:03.741] domain1 epoch 20: val_cup_dice=0.7969 val_disc_dice=0.9441 hd=13.74 hd=7.04 asd=6.61 asd=3.28
+[22:26:08.345] domain2 epoch 20: val_cup_dice=0.7117 val_disc_dice=0.7724 hd=19.68 hd=19.72 asd=15.42 asd=14.56
+[22:26:14.834] domain3 epoch 20: val_cup_dice=0.8629 val_disc_dice=0.9591 hd=6.66 hd=4.81 asd=3.18 asd=1.97
+[22:26:21.279] domain4 epoch 20: val_cup_dice=0.8546 val_disc_dice=0.9492 hd=4.94 hd=5.02 asd=2.41 asd=1.94
+[22:26:21.280] epoch 20: avg val_cup_dice=0.8065 val_disc_dice=0.9062 DSDV=0.0046
+[22:26:26.393] [val] epoch 20 iter 10000 student mean_dice=0.9063 n=32 empty_gt=0 dice_cup=0.8610 hd95_cup=6.52 asd_cup=3.14 dice_disc=0.9516 hd95_disc=5.20 asd_disc=2.28 split_sha256=29270686ae2af93e
+[22:26:26.394] [val] epoch 20 iter 10000 ema mean_dice=0.9061 n=32 empty_gt=0 dice_cup=0.8583 hd95_cup=6.56 asd_cup=3.18 dice_disc=0.9538 hd95_disc=4.83 asd_disc=2.18 split_sha256=29270686ae2af93e
+[22:26:26.394] [val] best_val=0.9074 @ iter 9000 (epoch 18)
+[22:26:26.394] [epoch 20] student_avg=0.8584  ema_avg=0.8563  best_avg=0.8669 @ iter 8500  swad_best=0.0000 @ iter -1  best_DSDV=0.0027
+[22:32:38.807] iter 10500: loss=0.0722, sup=0.0535, unsup=0.1610, spec=0.0002, cw=0.112, w_mean=0.985, w_min=0.000, U_ale=0.000, U_epi=0.009, U_dom=0.001, S_mean=340.99
+[22:32:38.812] [accept] iter 10500: d1:share=0.9610,prec=1.0000,px=6996021 d2:share=0.9544,prec=1.0000,px=13782651 d3:share=0.9835,prec=1.0000,px=37621343 d4:share=0.9897,prec=1.0000,px=45135706
+[22:32:38.812] Testing student...
+[22:32:43.655] domain1 epoch 21: val_cup_dice=0.8060 val_disc_dice=0.9490 hd=13.54 hd=7.31 asd=6.42 asd=3.07
+[22:32:48.686] domain2 epoch 21: val_cup_dice=0.7304 val_disc_dice=0.7704 hd=17.73 hd=21.53 asd=13.58 asd=16.11
+[22:32:55.257] domain3 epoch 21: val_cup_dice=0.8627 val_disc_dice=0.9574 hd=6.96 hd=5.12 asd=3.25 asd=2.11
+[22:33:01.931] domain4 epoch 21: val_cup_dice=0.8585 val_disc_dice=0.9518 hd=4.98 hd=4.07 asd=2.36 asd=1.73
+[22:33:01.932] epoch 21: avg val_cup_dice=0.8144 val_disc_dice=0.9072 DSDV=0.0042
+[22:33:01.933] Testing EMA teacher...
+[22:33:06.682] domain1 epoch 21: val_cup_dice=0.7997 val_disc_dice=0.9456 hd=13.62 hd=7.11 asd=6.52 asd=3.19
+[22:33:11.549] domain2 epoch 21: val_cup_dice=0.7231 val_disc_dice=0.7826 hd=19.13 hd=17.93 asd=15.18 asd=11.48
+[22:33:18.312] domain3 epoch 21: val_cup_dice=0.8614 val_disc_dice=0.9584 hd=6.86 hd=4.60 asd=3.24 asd=1.97
+[22:33:24.776] domain4 epoch 21: val_cup_dice=0.8626 val_disc_dice=0.9504 hd=4.79 hd=4.05 asd=2.30 asd=1.79
+[22:33:24.777] epoch 21: avg val_cup_dice=0.8117 val_disc_dice=0.9092 DSDV=0.0041
+[22:33:30.116] [val] epoch 21 iter 10500 student mean_dice=0.9074 n=32 empty_gt=0 dice_cup=0.8603 hd95_cup=6.64 asd_cup=3.14 dice_disc=0.9544 hd95_disc=4.93 asd_disc=2.13 split_sha256=29270686ae2af93e
+[22:33:30.116] [val] epoch 21 iter 10500 ema mean_dice=0.9059 n=32 empty_gt=0 dice_cup=0.8577 hd95_cup=6.67 asd_cup=3.21 dice_disc=0.9540 hd95_disc=4.90 asd_disc=2.15 split_sha256=29270686ae2af93e
+[22:33:30.117] [val] best_val=0.9074 @ iter 9000 (epoch 18)
+[22:33:41.004] Testing SWAD (snapshots=6)...
+[22:33:45.422] domain1 epoch 21: val_cup_dice=0.8064 val_disc_dice=0.9457 hd=13.49 hd=7.06 asd=6.32 asd=3.18
+[22:33:50.099] domain2 epoch 21: val_cup_dice=0.7249 val_disc_dice=0.7689 hd=19.09 hd=19.99 asd=15.19 asd=14.53
+[22:33:56.777] domain3 epoch 21: val_cup_dice=0.8617 val_disc_dice=0.9562 hd=7.43 hd=5.29 asd=3.58 asd=2.24
+[22:34:03.568] domain4 epoch 21: val_cup_dice=0.7942 val_disc_dice=0.9292 hd=11.77 hd=7.07 asd=5.88 asd=3.24
+[22:34:03.570] epoch 21: avg val_cup_dice=0.7968 val_disc_dice=0.9000 DSDV=0.0037
+[22:34:04.105] [epoch 21] student_avg=0.8608  ema_avg=0.8605  best_avg=0.8669 @ iter 8500  swad_best=0.8484 @ iter 10500  best_DSDV=0.0027
+[22:40:22.073] iter 11000: loss=0.0692, sup=0.0499, unsup=0.1504, spec=0.0001, cw=0.125, w_mean=0.985, w_min=0.000, U_ale=0.000, U_epi=0.008, U_dom=0.001, S_mean=371.68
+[22:40:22.077] [accept] iter 11000: d1:share=0.9620,prec=1.0000,px=7389122 d2:share=0.9582,prec=1.0000,px=14091654 d3:share=0.9829,prec=1.0000,px=37297253 d4:share=0.9901,prec=1.0000,px=44891099
+[22:40:22.077] Testing student...
+[22:40:26.929] domain1 epoch 22: val_cup_dice=0.8086 val_disc_dice=0.9519 hd=13.04 hd=6.23 asd=6.26 asd=2.81
+[22:40:31.797] domain2 epoch 22: val_cup_dice=0.7569 val_disc_dice=0.8132 hd=14.90 hd=15.62 asd=10.48 asd=10.97
+[22:40:38.485] domain3 epoch 22: val_cup_dice=0.8669 val_disc_dice=0.9556 hd=7.33 hd=5.44 asd=3.40 asd=2.35
+[22:40:45.529] domain4 epoch 22: val_cup_dice=0.8666 val_disc_dice=0.9518 hd=4.63 hd=4.96 asd=2.23 asd=1.95
+[22:40:45.531] epoch 22: avg val_cup_dice=0.8248 val_disc_dice=0.9181 DSDV=0.0026
+[22:40:45.532] Testing EMA teacher...
+[22:40:49.649] domain1 epoch 22: val_cup_dice=0.7949 val_disc_dice=0.9440 hd=13.87 hd=6.99 asd=6.70 asd=3.30
+[22:40:54.502] domain2 epoch 22: val_cup_dice=0.7491 val_disc_dice=0.7891 hd=15.84 hd=17.69 asd=11.91 asd=13.02
+[22:41:01.389] domain3 epoch 22: val_cup_dice=0.8613 val_disc_dice=0.9580 hd=6.65 hd=5.06 asd=3.22 asd=2.11
+[22:41:07.984] domain4 epoch 22: val_cup_dice=0.8474 val_disc_dice=0.9524 hd=5.00 hd=3.97 asd=2.39 asd=1.71
+[22:41:07.985] epoch 22: avg val_cup_dice=0.8132 val_disc_dice=0.9108 DSDV=0.0031
+[22:41:14.767] [val] epoch 22 iter 11000 student mean_dice=0.9070 n=32 empty_gt=0 dice_cup=0.8621 hd95_cup=6.52 asd_cup=3.12 dice_disc=0.9520 hd95_disc=5.04 asd_disc=2.29 split_sha256=29270686ae2af93e
+[22:41:14.767] [val] epoch 22 iter 11000 ema mean_dice=0.9049 n=32 empty_gt=0 dice_cup=0.8564 hd95_cup=6.64 asd_cup=3.19 dice_disc=0.9534 hd95_disc=4.97 asd_disc=2.20 split_sha256=29270686ae2af93e
+[22:41:14.767] [val] best_val=0.9074 @ iter 9000 (epoch 18)
+[22:41:26.808] Testing SWAD (snapshots=11)...
+[22:41:31.015] domain1 epoch 22: val_cup_dice=0.8061 val_disc_dice=0.9458 hd=13.40 hd=7.05 asd=6.29 asd=3.19
+[22:41:36.099] domain2 epoch 22: val_cup_dice=0.7250 val_disc_dice=0.7749 hd=19.12 hd=19.57 asd=15.23 asd=14.37
+[22:41:43.063] domain3 epoch 22: val_cup_dice=0.8617 val_disc_dice=0.9565 hd=7.54 hd=5.28 asd=3.61 asd=2.26
+[22:41:49.759] domain4 epoch 22: val_cup_dice=0.7957 val_disc_dice=0.9276 hd=11.40 hd=7.74 asd=5.45 asd=3.26
+[22:41:49.760] epoch 22: avg val_cup_dice=0.7971 val_disc_dice=0.9012 DSDV=0.0036
+[22:41:50.264] [epoch 22] student_avg=0.8715  ema_avg=0.8620  best_avg=0.8715 @ iter 11000  swad_best=0.8492 @ iter 11000  best_DSDV=0.0026
+[22:48:18.664] iter 11500: loss=0.0685, sup=0.0474, unsup=0.1474, spec=0.0001, cw=0.139, w_mean=0.985, w_min=0.000, U_ale=0.000, U_epi=0.008, U_dom=0.001, S_mean=402.75
+[22:48:18.667] [accept] iter 11500: d1:share=0.9594,prec=1.0000,px=6768873 d2:share=0.9568,prec=1.0000,px=13677493 d3:share=0.9839,prec=1.0000,px=38693106 d4:share=0.9905,prec=1.0000,px=44547302
+[22:48:18.668] Testing student...
+[22:48:23.608] domain1 epoch 23: val_cup_dice=0.8072 val_disc_dice=0.9501 hd=13.09 hd=6.66 asd=6.30 asd=2.92
+[22:48:28.710] domain2 epoch 23: val_cup_dice=0.7441 val_disc_dice=0.8087 hd=16.07 hd=16.29 asd=12.22 asd=10.94
+[22:48:35.998] domain3 epoch 23: val_cup_dice=0.8610 val_disc_dice=0.9559 hd=7.67 hd=5.43 asd=3.55 asd=2.31
+[22:48:42.676] domain4 epoch 23: val_cup_dice=0.8694 val_disc_dice=0.9514 hd=4.94 hd=4.17 asd=2.29 asd=1.75
+[22:48:42.677] epoch 23: avg val_cup_dice=0.8204 val_disc_dice=0.9165 DSDV=0.0030
+[22:48:42.678] Testing EMA teacher...
+[22:48:47.098] domain1 epoch 23: val_cup_dice=0.8099 val_disc_dice=0.9504 hd=12.99 hd=6.43 asd=6.19 asd=2.89
+[22:48:52.039] domain2 epoch 23: val_cup_dice=0.7645 val_disc_dice=0.8079 hd=14.28 hd=15.93 asd=10.45 asd=10.99
+[22:48:58.692] domain3 epoch 23: val_cup_dice=0.8632 val_disc_dice=0.9581 hd=6.73 hd=4.60 asd=3.20 asd=1.98
+[22:49:05.488] domain4 epoch 23: val_cup_dice=0.8693 val_disc_dice=0.9497 hd=4.65 hd=4.32 asd=2.20 asd=1.80
+[22:49:05.490] epoch 23: avg val_cup_dice=0.8267 val_disc_dice=0.9165 DSDV=0.0026
+[22:49:10.804] [val] epoch 23 iter 11500 student mean_dice=0.9064 n=32 empty_gt=0 dice_cup=0.8560 hd95_cup=6.56 asd_cup=3.21 dice_disc=0.9568 hd95_disc=4.65 asd_disc=2.04 split_sha256=29270686ae2af93e
+[22:49:10.805] [val] epoch 23 iter 11500 ema mean_dice=0.9083 n=32 empty_gt=0 dice_cup=0.8611 hd95_cup=6.55 asd_cup=3.12 dice_disc=0.9554 hd95_disc=4.72 asd_disc=2.09 split_sha256=29270686ae2af93e
+[22:49:10.805] [val] best_val=0.9074 @ iter 9000 (epoch 18)
+[22:49:22.618] Testing SWAD (snapshots=16)...
+[22:49:27.189] domain1 epoch 23: val_cup_dice=0.8075 val_disc_dice=0.9459 hd=13.34 hd=6.97 asd=6.26 asd=3.19
+[22:49:32.254] domain2 epoch 23: val_cup_dice=0.7272 val_disc_dice=0.7762 hd=17.50 hd=19.39 asd=13.62 asd=14.34
+[22:49:39.667] domain3 epoch 23: val_cup_dice=0.8608 val_disc_dice=0.9566 hd=7.47 hd=5.28 asd=3.62 asd=2.25
+[22:49:46.259] domain4 epoch 23: val_cup_dice=0.8032 val_disc_dice=0.9308 hd=10.26 hd=7.31 asd=5.02 asd=3.05
+[22:49:46.260] epoch 23: avg val_cup_dice=0.7997 val_disc_dice=0.9024 DSDV=0.0035
+[22:49:46.801] [epoch 23] student_avg=0.8685  ema_avg=0.8716  best_avg=0.8715 @ iter 11000  swad_best=0.8510 @ iter 11500  best_DSDV=0.0026
+[22:56:17.534] iter 12000: loss=0.0682, sup=0.0455, unsup=0.1436, spec=0.0001, cw=0.154, w_mean=0.985, w_min=0.000, U_ale=0.000, U_epi=0.007, U_dom=0.001, S_mean=435.48
+[22:56:17.536] [accept] iter 12000: d1:share=0.9649,prec=1.0000,px=7384180 d2:share=0.9580,prec=1.0000,px=13827731 d3:share=0.9836,prec=1.0000,px=36633129 d4:share=0.9897,prec=1.0000,px=46297361
+[22:56:17.537] Testing student...
+[22:56:22.169] domain1 epoch 24: val_cup_dice=0.8128 val_disc_dice=0.9497 hd=13.07 hd=6.91 asd=6.03 asd=2.95
+[22:56:26.723] domain2 epoch 24: val_cup_dice=0.7402 val_disc_dice=0.8118 hd=15.55 hd=15.96 asd=10.97 asd=11.19
+[22:56:34.311] domain3 epoch 24: val_cup_dice=0.8622 val_disc_dice=0.9574 hd=6.84 hd=5.04 asd=3.27 asd=2.11
+[22:56:40.914] domain4 epoch 24: val_cup_dice=0.8553 val_disc_dice=0.9477 hd=6.37 hd=5.60 asd=3.20 asd=2.33
+[22:56:40.915] epoch 24: avg val_cup_dice=0.8176 val_disc_dice=0.9166 DSDV=0.0029
+[22:56:40.916] Testing EMA teacher...
+[22:56:45.131] domain1 epoch 24: val_cup_dice=0.8133 val_disc_dice=0.9465 hd=12.77 hd=6.93 asd=6.05 asd=3.13
+[22:56:50.004] domain2 epoch 24: val_cup_dice=0.7635 val_disc_dice=0.8084 hd=14.37 hd=16.37 asd=10.32 asd=12.56
+[22:56:56.796] domain3 epoch 24: val_cup_dice=0.8615 val_disc_dice=0.9598 hd=6.71 hd=4.96 asd=3.27 asd=2.09
+[22:57:03.295] domain4 epoch 24: val_cup_dice=0.8615 val_disc_dice=0.9545 hd=6.27 hd=5.04 asd=2.68 asd=1.83
+[22:57:03.295] epoch 24: avg val_cup_dice=0.8249 val_disc_dice=0.9173 DSDV=0.0026
+[22:57:08.639] [val] epoch 24 iter 12000 student mean_dice=0.9107 n=32 empty_gt=0 dice_cup=0.8658 hd95_cup=6.59 asd_cup=3.02 dice_disc=0.9556 hd95_disc=4.73 asd_disc=2.08 split_sha256=29270686ae2af93e
+[22:57:08.640] [val] epoch 24 iter 12000 ema mean_dice=0.9070 n=32 empty_gt=0 dice_cup=0.8582 hd95_cup=6.69 asd_cup=3.12 dice_disc=0.9557 hd95_disc=4.59 asd_disc=2.09 split_sha256=29270686ae2af93e
+[22:57:09.466] [val] best_val=0.9107 @ iter 12000 (epoch 24)
+[22:57:20.453] Testing SWAD (snapshots=21)...
+[22:57:25.036] domain1 epoch 24: val_cup_dice=0.8088 val_disc_dice=0.9463 hd=13.21 hd=6.92 asd=6.21 asd=3.15
+[22:57:29.659] domain2 epoch 24: val_cup_dice=0.7443 val_disc_dice=0.7973 hd=15.25 hd=16.71 asd=10.70 asd=11.16
+[22:57:36.344] domain3 epoch 24: val_cup_dice=0.8607 val_disc_dice=0.9567 hd=7.60 hd=5.25 asd=3.62 asd=2.24
+[22:57:42.876] domain4 epoch 24: val_cup_dice=0.8087 val_disc_dice=0.9288 hd=9.89 hd=7.49 asd=4.84 asd=3.14
+[22:57:42.877] epoch 24: avg val_cup_dice=0.8056 val_disc_dice=0.9073 DSDV=0.0027
+[22:57:43.418] [epoch 24] student_avg=0.8671  ema_avg=0.8711  best_avg=0.8715 @ iter 11000  swad_best=0.8565 @ iter 12000  best_DSDV=0.0026
+[23:04:06.149] iter 12500: loss=0.0671, sup=0.0434, unsup=0.1345, spec=0.0001, cw=0.171, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.007, U_dom=0.001, S_mean=469.44
+[23:04:06.152] [accept] iter 12500: d1:share=0.9664,prec=1.0000,px=6633809 d2:share=0.9600,prec=1.0000,px=13972728 d3:share=0.9836,prec=1.0000,px=38124060 d4:share=0.9903,prec=1.0000,px=44707768
+[23:04:06.152] Testing student...
+[23:04:10.668] domain1 epoch 25: val_cup_dice=0.8205 val_disc_dice=0.9475 hd=12.50 hd=6.66 asd=5.83 asd=3.08
+[23:04:15.846] domain2 epoch 25: val_cup_dice=0.7707 val_disc_dice=0.8250 hd=12.91 hd=13.63 asd=8.93 asd=8.13
+[23:04:23.392] domain3 epoch 25: val_cup_dice=0.8644 val_disc_dice=0.9583 hd=6.58 hd=4.50 asd=3.17 asd=1.96
+[23:04:30.198] domain4 epoch 25: val_cup_dice=0.8674 val_disc_dice=0.9495 hd=4.57 hd=4.23 asd=2.18 asd=1.80
+[23:04:30.199] epoch 25: avg val_cup_dice=0.8308 val_disc_dice=0.9201 DSDV=0.0021
+[23:04:30.200] Testing EMA teacher...
+[23:04:34.543] domain1 epoch 25: val_cup_dice=0.8130 val_disc_dice=0.9493 hd=12.93 hd=6.56 asd=6.09 asd=2.97
+[23:04:39.230] domain2 epoch 25: val_cup_dice=0.7907 val_disc_dice=0.8483 hd=10.32 hd=11.53 asd=5.97 asd=6.63
+[23:04:45.872] domain3 epoch 25: val_cup_dice=0.8620 val_disc_dice=0.9573 hd=6.63 hd=5.01 asd=3.18 asd=2.07
+[23:04:52.405] domain4 epoch 25: val_cup_dice=0.8645 val_disc_dice=0.9512 hd=4.69 hd=4.02 asd=2.23 asd=1.74
+[23:04:52.406] epoch 25: avg val_cup_dice=0.8325 val_disc_dice=0.9265 DSDV=0.0013
+[23:04:58.995] [val] epoch 25 iter 12500 student mean_dice=0.9086 n=32 empty_gt=0 dice_cup=0.8616 hd95_cup=6.46 asd_cup=3.08 dice_disc=0.9556 hd95_disc=4.75 asd_disc=2.08 split_sha256=29270686ae2af93e
+[23:04:58.995] [val] epoch 25 iter 12500 ema mean_dice=0.9065 n=32 empty_gt=0 dice_cup=0.8579 hd95_cup=6.72 asd_cup=3.15 dice_disc=0.9552 hd95_disc=4.88 asd_disc=2.09 split_sha256=29270686ae2af93e
+[23:04:58.995] [val] best_val=0.9107 @ iter 12000 (epoch 24)
+[23:05:08.634] Testing SWAD (snapshots=26)...
+[23:05:12.957] domain1 epoch 25: val_cup_dice=0.8109 val_disc_dice=0.9469 hd=13.16 hd=6.86 asd=6.14 asd=3.12
+[23:05:18.012] domain2 epoch 25: val_cup_dice=0.7495 val_disc_dice=0.8039 hd=14.96 hd=16.42 asd=10.69 asd=11.09
+[23:05:25.105] domain3 epoch 25: val_cup_dice=0.8604 val_disc_dice=0.9569 hd=7.48 hd=5.22 asd=3.59 asd=2.21
+[23:05:31.539] domain4 epoch 25: val_cup_dice=0.8190 val_disc_dice=0.9303 hd=8.80 hd=7.46 asd=4.34 asd=3.04
+[23:05:31.540] epoch 25: avg val_cup_dice=0.8099 val_disc_dice=0.9095 DSDV=0.0025
+[23:05:31.999] [epoch 25] student_avg=0.8754  ema_avg=0.8795  best_avg=0.8754 @ iter 12500  swad_best=0.8597 @ iter 12500  best_DSDV=0.0021
+[23:11:52.220] iter 13000: loss=0.0660, sup=0.0413, unsup=0.1282, spec=0.0001, cw=0.187, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.006, U_dom=0.001, S_mean=504.36
+[23:11:52.223] [accept] iter 13000: d1:share=0.9645,prec=1.0000,px=6915826 d2:share=0.9596,prec=1.0000,px=14384503 d3:share=0.9838,prec=1.0000,px=38609686 d4:share=0.9904,prec=1.0000,px=43964173
+[23:11:52.223] Testing student...
+[23:11:57.312] domain1 epoch 26: val_cup_dice=0.8188 val_disc_dice=0.9522 hd=12.43 hd=6.44 asd=5.88 asd=2.79
+[23:12:02.502] domain2 epoch 26: val_cup_dice=0.7212 val_disc_dice=0.8050 hd=17.33 hd=17.31 asd=13.49 asd=12.40
+[23:12:09.503] domain3 epoch 26: val_cup_dice=0.8625 val_disc_dice=0.9606 hd=6.78 hd=4.38 asd=3.22 asd=1.85
+[23:12:16.207] domain4 epoch 26: val_cup_dice=0.8532 val_disc_dice=0.9533 hd=5.27 hd=4.08 asd=2.47 asd=1.73
+[23:12:16.208] epoch 26: avg val_cup_dice=0.8139 val_disc_dice=0.9178 DSDV=0.0036
+[23:12:16.209] Testing EMA teacher...
+[23:12:20.169] domain1 epoch 26: val_cup_dice=0.8296 val_disc_dice=0.9515 hd=11.74 hd=6.43 asd=5.57 asd=2.83
+[23:12:24.615] domain2 epoch 26: val_cup_dice=0.7364 val_disc_dice=0.7821 hd=17.21 hd=19.60 asd=13.53 asd=15.50
+[23:12:30.644] domain3 epoch 26: val_cup_dice=0.8622 val_disc_dice=0.9590 hd=6.75 hd=4.61 asd=3.21 asd=1.97
+[23:12:36.764] domain4 epoch 26: val_cup_dice=0.8621 val_disc_dice=0.9546 hd=4.87 hd=3.77 asd=2.27 asd=1.63
+[23:12:36.765] epoch 26: avg val_cup_dice=0.8226 val_disc_dice=0.9118 DSDV=0.0039
+[23:12:41.728] [val] epoch 26 iter 13000 student mean_dice=0.9099 n=32 empty_gt=0 dice_cup=0.8634 hd95_cup=6.52 asd_cup=3.05 dice_disc=0.9564 hd95_disc=4.74 asd_disc=2.05 split_sha256=29270686ae2af93e
+[23:12:41.729] [val] epoch 26 iter 13000 ema mean_dice=0.9068 n=32 empty_gt=0 dice_cup=0.8579 hd95_cup=6.69 asd_cup=3.15 dice_disc=0.9557 hd95_disc=4.65 asd_disc=2.07 split_sha256=29270686ae2af93e
+[23:12:41.729] [val] best_val=0.9107 @ iter 12000 (epoch 24)
+[23:12:53.061] Testing SWAD (snapshots=31)...
+[23:12:57.664] domain1 epoch 26: val_cup_dice=0.8140 val_disc_dice=0.9463 hd=13.00 hd=6.92 asd=6.04 asd=3.15
+[23:13:02.411] domain2 epoch 26: val_cup_dice=0.7542 val_disc_dice=0.8091 hd=14.83 hd=16.03 asd=10.61 asd=11.04
+[23:13:08.751] domain3 epoch 26: val_cup_dice=0.8605 val_disc_dice=0.9573 hd=7.56 hd=5.14 asd=3.53 asd=2.18
+[23:13:15.068] domain4 epoch 26: val_cup_dice=0.8262 val_disc_dice=0.9315 hd=8.37 hd=7.21 asd=4.11 asd=2.98
+[23:13:15.069] epoch 26: avg val_cup_dice=0.8137 val_disc_dice=0.9111 DSDV=0.0023
+[23:13:15.597] [epoch 26] student_avg=0.8658  ema_avg=0.8672  best_avg=0.8754 @ iter 12500  swad_best=0.8624 @ iter 13000  best_DSDV=0.0021
+[23:19:34.556] iter 13500: loss=0.0661, sup=0.0396, unsup=0.1248, spec=0.0001, cw=0.207, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.006, U_dom=0.001, S_mean=540.77
+[23:19:34.561] [accept] iter 13500: d1:share=0.9666,prec=1.0000,px=7328940 d2:share=0.9577,prec=1.0000,px=13415633 d3:share=0.9837,prec=1.0000,px=36904412 d4:share=0.9905,prec=1.0000,px=45936506
+[23:19:34.561] Testing student...
+[23:19:39.681] domain1 epoch 27: val_cup_dice=0.8232 val_disc_dice=0.9516 hd=11.99 hd=6.65 asd=5.78 asd=2.84
+[23:19:44.872] domain2 epoch 27: val_cup_dice=0.7724 val_disc_dice=0.8100 hd=12.59 hd=15.08 asd=8.85 asd=10.17
+[23:19:52.750] domain3 epoch 27: val_cup_dice=0.8623 val_disc_dice=0.9575 hd=6.78 hd=5.18 asd=3.19 asd=2.16
+[23:19:59.824] domain4 epoch 27: val_cup_dice=0.8605 val_disc_dice=0.9531 hd=4.86 hd=3.99 asd=2.31 asd=1.68
+[23:19:59.826] epoch 27: avg val_cup_dice=0.8296 val_disc_dice=0.9181 DSDV=0.0023
+[23:19:59.827] Testing EMA teacher...
+[23:20:03.887] domain1 epoch 27: val_cup_dice=0.8342 val_disc_dice=0.9506 hd=11.50 hd=6.57 asd=5.41 asd=2.89
+[23:20:08.609] domain2 epoch 27: val_cup_dice=0.7766 val_disc_dice=0.8073 hd=13.53 hd=16.92 asd=10.03 asd=12.74
+[23:20:14.920] domain3 epoch 27: val_cup_dice=0.8634 val_disc_dice=0.9582 hd=6.63 hd=5.07 asd=3.17 asd=2.13
+[23:20:21.781] domain4 epoch 27: val_cup_dice=0.8651 val_disc_dice=0.9527 hd=4.70 hd=4.83 asd=2.21 asd=1.93
+[23:20:21.782] epoch 27: avg val_cup_dice=0.8348 val_disc_dice=0.9172 DSDV=0.0024
+[23:20:27.135] [val] epoch 27 iter 13500 student mean_dice=0.9061 n=32 empty_gt=0 dice_cup=0.8570 hd95_cup=6.65 asd_cup=3.16 dice_disc=0.9552 hd95_disc=4.83 asd_disc=2.10 split_sha256=29270686ae2af93e
+[23:20:27.135] [val] epoch 27 iter 13500 ema mean_dice=0.9073 n=32 empty_gt=0 dice_cup=0.8589 hd95_cup=6.62 asd_cup=3.12 dice_disc=0.9558 hd95_disc=4.75 asd_disc=2.08 split_sha256=29270686ae2af93e
+[23:20:27.135] [val] best_val=0.9107 @ iter 12000 (epoch 24)
+[23:20:39.143] Testing SWAD (snapshots=36)...
+[23:20:43.461] domain1 epoch 27: val_cup_dice=0.8169 val_disc_dice=0.9465 hd=12.79 hd=6.90 asd=5.95 asd=3.14
+[23:20:48.418] domain2 epoch 27: val_cup_dice=0.7559 val_disc_dice=0.8118 hd=14.73 hd=15.88 asd=10.58 asd=11.04
+[23:20:54.851] domain3 epoch 27: val_cup_dice=0.8607 val_disc_dice=0.9575 hd=7.45 hd=5.08 asd=3.50 asd=2.16
+[23:21:01.615] domain4 epoch 27: val_cup_dice=0.8276 val_disc_dice=0.9313 hd=8.17 hd=7.22 asd=4.05 asd=2.98
+[23:21:01.616] epoch 27: avg val_cup_dice=0.8153 val_disc_dice=0.9118 DSDV=0.0023
+[23:21:02.206] [epoch 27] student_avg=0.8738  ema_avg=0.8760  best_avg=0.8754 @ iter 12500  swad_best=0.8635 @ iter 13500  best_DSDV=0.0021
+[23:27:25.313] iter 14000: loss=0.0654, sup=0.0381, unsup=0.1176, spec=0.0001, cw=0.226, w_mean=0.985, w_min=0.000, U_ale=0.000, U_epi=0.005, U_dom=0.001, S_mean=576.21
+[23:27:25.317] [accept] iter 14000: d1:share=0.9667,prec=1.0000,px=6821244 d2:share=0.9583,prec=1.0000,px=14375617 d3:share=0.9834,prec=1.0000,px=37713460 d4:share=0.9900,prec=1.0000,px=45207407
+[23:27:25.317] Testing student...
+[23:27:30.805] domain1 epoch 28: val_cup_dice=0.8317 val_disc_dice=0.9552 hd=11.30 hd=6.09 asd=5.51 asd=2.62
+[23:27:36.232] domain2 epoch 28: val_cup_dice=0.7873 val_disc_dice=0.8441 hd=11.10 hd=11.83 asd=7.29 asd=7.80
+[23:27:43.754] domain3 epoch 28: val_cup_dice=0.8593 val_disc_dice=0.9581 hd=7.58 hd=5.14 asd=3.63 asd=2.19
+[23:27:50.529] domain4 epoch 28: val_cup_dice=0.8655 val_disc_dice=0.9551 hd=4.75 hd=3.81 asd=2.24 asd=1.61
+[23:27:50.530] epoch 28: avg val_cup_dice=0.8360 val_disc_dice=0.9281 DSDV=0.0015
+[23:27:50.531] Testing EMA teacher...
+[23:27:54.744] domain1 epoch 28: val_cup_dice=0.8328 val_disc_dice=0.9585 hd=11.29 hd=5.73 asd=5.49 asd=2.42
+[23:27:59.791] domain2 epoch 28: val_cup_dice=0.8058 val_disc_dice=0.8611 hd=8.23 hd=10.79 asd=4.22 asd=6.28
+[23:28:06.278] domain3 epoch 28: val_cup_dice=0.8628 val_disc_dice=0.9580 hd=7.58 hd=5.14 asd=3.53 asd=2.21
+[23:28:12.601] domain4 epoch 28: val_cup_dice=0.8670 val_disc_dice=0.9527 hd=4.72 hd=3.86 asd=2.23 asd=1.68
+[23:28:12.602] epoch 28: avg val_cup_dice=0.8421 val_disc_dice=0.9326 DSDV=0.0010
+[23:28:18.910] [val] epoch 28 iter 14000 student mean_dice=0.9069 n=32 empty_gt=0 dice_cup=0.8580 hd95_cup=6.51 asd_cup=3.13 dice_disc=0.9558 hd95_disc=4.62 asd_disc=2.07 split_sha256=29270686ae2af93e
+[23:28:18.910] [val] epoch 28 iter 14000 ema mean_dice=0.9087 n=32 empty_gt=0 dice_cup=0.8605 hd95_cup=6.54 asd_cup=3.09 dice_disc=0.9569 hd95_disc=4.65 asd_disc=2.05 split_sha256=29270686ae2af93e
+[23:28:18.910] [val] best_val=0.9107 @ iter 12000 (epoch 24)
+[23:28:29.723] Testing SWAD (snapshots=41)...
+[23:28:34.086] domain1 epoch 28: val_cup_dice=0.8203 val_disc_dice=0.9468 hd=12.62 hd=6.85 asd=5.84 asd=3.12
+[23:28:38.875] domain2 epoch 28: val_cup_dice=0.7578 val_disc_dice=0.8143 hd=14.63 hd=15.69 asd=10.55 asd=11.01
+[23:28:45.438] domain3 epoch 28: val_cup_dice=0.8605 val_disc_dice=0.9576 hd=7.50 hd=5.06 asd=3.54 asd=2.16
+[23:28:52.011] domain4 epoch 28: val_cup_dice=0.8380 val_disc_dice=0.9340 hd=7.58 hd=6.92 asd=3.76 asd=2.87
+[23:28:52.013] epoch 28: avg val_cup_dice=0.8191 val_disc_dice=0.9132 DSDV=0.0022
+[23:28:52.542] [epoch 28] student_avg=0.8820  ema_avg=0.8873  best_avg=0.8820 @ iter 14000  swad_best=0.8662 @ iter 14000  best_DSDV=0.0015
+[23:35:13.514] iter 14500: loss=0.0656, sup=0.0366, unsup=0.1141, spec=0.0001, cw=0.248, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.005, U_dom=0.001, S_mean=613.13
+[23:35:13.519] [accept] iter 14500: d1:share=0.9658,prec=1.0000,px=7090759 d2:share=0.9595,prec=1.0000,px=13949613 d3:share=0.9837,prec=1.0000,px=37698759 d4:share=0.9905,prec=1.0000,px=44744956
+[23:35:13.520] Testing student...
+[23:35:18.607] domain1 epoch 29: val_cup_dice=0.8274 val_disc_dice=0.9496 hd=12.46 hd=6.64 asd=5.64 asd=2.96
+[23:35:24.400] domain2 epoch 29: val_cup_dice=0.8117 val_disc_dice=0.8604 hd=8.16 hd=10.60 asd=4.12 asd=6.42
+[23:35:32.255] domain3 epoch 29: val_cup_dice=0.8637 val_disc_dice=0.9604 hd=6.65 hd=4.30 asd=3.17 asd=1.84
+[23:35:39.153] domain4 epoch 29: val_cup_dice=0.8752 val_disc_dice=0.9550 hd=4.57 hd=3.81 asd=2.11 asd=1.60
+[23:35:39.154] epoch 29: avg val_cup_dice=0.8445 val_disc_dice=0.9314 DSDV=0.0010
+[23:35:39.155] Testing EMA teacher...
+[23:35:43.673] domain1 epoch 29: val_cup_dice=0.8401 val_disc_dice=0.9523 hd=11.28 hd=6.45 asd=5.24 asd=2.79
+[23:35:48.413] domain2 epoch 29: val_cup_dice=0.7924 val_disc_dice=0.8403 hd=8.80 hd=11.26 asd=4.48 asd=6.89
+[23:35:55.313] domain3 epoch 29: val_cup_dice=0.8641 val_disc_dice=0.9601 hd=6.69 hd=4.31 asd=3.16 asd=1.84
+[23:36:01.342] domain4 epoch 29: val_cup_dice=0.8732 val_disc_dice=0.9543 hd=4.51 hd=3.74 asd=2.12 asd=1.63
+[23:36:01.343] epoch 29: avg val_cup_dice=0.8424 val_disc_dice=0.9268 DSDV=0.0016
+[23:36:07.240] [val] epoch 29 iter 14500 student mean_dice=0.9110 n=32 empty_gt=0 dice_cup=0.8658 hd95_cup=6.47 asd_cup=2.97 dice_disc=0.9563 hd95_disc=4.76 asd_disc=2.06 split_sha256=29270686ae2af93e
+[23:36:07.240] [val] epoch 29 iter 14500 ema mean_dice=0.9104 n=32 empty_gt=0 dice_cup=0.8635 hd95_cup=6.36 asd_cup=3.02 dice_disc=0.9574 hd95_disc=4.53 asd_disc=2.00 split_sha256=29270686ae2af93e
+[23:36:08.151] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[23:36:20.083] Testing SWAD (snapshots=46)...
+[23:36:24.176] domain1 epoch 29: val_cup_dice=0.8215 val_disc_dice=0.9479 hd=12.53 hd=6.75 asd=5.81 asd=3.06
+[23:36:28.906] domain2 epoch 29: val_cup_dice=0.7603 val_disc_dice=0.8167 hd=14.43 hd=15.21 asd=10.52 asd=10.92
+[23:36:35.846] domain3 epoch 29: val_cup_dice=0.8610 val_disc_dice=0.9581 hd=7.41 hd=5.00 asd=3.38 asd=2.11
+[23:36:42.225] domain4 epoch 29: val_cup_dice=0.8441 val_disc_dice=0.9363 hd=7.23 hd=6.67 asd=3.57 asd=2.77
+[23:36:42.226] epoch 29: avg val_cup_dice=0.8217 val_disc_dice=0.9148 DSDV=0.0022
+[23:36:42.715] [epoch 29] student_avg=0.8879  ema_avg=0.8846  best_avg=0.8879 @ iter 14500  swad_best=0.8682 @ iter 14500  best_DSDV=0.0010
+[23:43:01.087] iter 15000: loss=0.0650, sup=0.0353, unsup=0.1071, spec=0.0001, cw=0.270, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.005, U_dom=0.001, S_mean=650.85
+[23:43:01.091] [accept] iter 15000: d1:share=0.9667,prec=1.0000,px=6861388 d2:share=0.9596,prec=1.0000,px=13779531 d3:share=0.9841,prec=1.0000,px=37892586 d4:share=0.9903,prec=1.0000,px=45907809
+[23:43:01.091] Testing student...
+[23:43:05.856] domain1 epoch 30: val_cup_dice=0.8177 val_disc_dice=0.9541 hd=12.64 hd=6.23 asd=6.02 asd=2.69
+[23:43:11.867] domain2 epoch 30: val_cup_dice=0.7838 val_disc_dice=0.8334 hd=10.36 hd=12.66 asd=5.80 asd=6.65
+[23:43:18.393] domain3 epoch 30: val_cup_dice=0.8614 val_disc_dice=0.9598 hd=6.82 hd=4.45 asd=3.16 asd=1.90
+[23:43:25.389] domain4 epoch 30: val_cup_dice=0.8592 val_disc_dice=0.9542 hd=4.77 hd=6.16 asd=2.29 asd=2.16
+[23:43:25.390] epoch 30: avg val_cup_dice=0.8305 val_disc_dice=0.9254 DSDV=0.0017
+[23:43:25.391] Testing EMA teacher...
+[23:43:29.740] domain1 epoch 30: val_cup_dice=0.8172 val_disc_dice=0.9590 hd=12.48 hd=5.80 asd=5.91 asd=2.40
+[23:43:34.390] domain2 epoch 30: val_cup_dice=0.8026 val_disc_dice=0.8597 hd=8.31 hd=10.55 asd=4.14 asd=6.09
+[23:43:40.847] domain3 epoch 30: val_cup_dice=0.8632 val_disc_dice=0.9597 hd=6.65 hd=4.41 asd=3.15 asd=1.87
+[23:43:47.069] domain4 epoch 30: val_cup_dice=0.8653 val_disc_dice=0.9556 hd=4.68 hd=3.78 asd=2.19 asd=1.59
+[23:43:47.070] epoch 30: avg val_cup_dice=0.8371 val_disc_dice=0.9335 DSDV=0.0011
+[23:43:52.322] [val] epoch 30 iter 15000 student mean_dice=0.9031 n=32 empty_gt=0 dice_cup=0.8520 hd95_cup=6.92 asd_cup=3.29 dice_disc=0.9543 hd95_disc=4.98 asd_disc=2.15 split_sha256=29270686ae2af93e
+[23:43:52.322] [val] epoch 30 iter 15000 ema mean_dice=0.9072 n=32 empty_gt=0 dice_cup=0.8566 hd95_cup=6.66 asd_cup=3.13 dice_disc=0.9578 hd95_disc=4.58 asd_disc=1.99 split_sha256=29270686ae2af93e
+[23:43:52.322] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[23:44:03.605] Testing SWAD (snapshots=51)...
+[23:44:08.099] domain1 epoch 30: val_cup_dice=0.8236 val_disc_dice=0.9482 hd=12.41 hd=6.73 asd=5.73 asd=3.04
+[23:44:12.743] domain2 epoch 30: val_cup_dice=0.7618 val_disc_dice=0.8215 hd=14.34 hd=14.17 asd=10.49 asd=9.42
+[23:44:19.268] domain3 epoch 30: val_cup_dice=0.8611 val_disc_dice=0.9584 hd=7.44 hd=4.96 asd=3.33 asd=2.06
+[23:44:25.831] domain4 epoch 30: val_cup_dice=0.8459 val_disc_dice=0.9367 hd=7.19 hd=6.61 asd=3.55 asd=2.75
+[23:44:25.832] epoch 30: avg val_cup_dice=0.8231 val_disc_dice=0.9162 DSDV=0.0021
+[23:44:26.334] [epoch 30] student_avg=0.8779  ema_avg=0.8853  best_avg=0.8879 @ iter 14500  swad_best=0.8697 @ iter 15000  best_DSDV=0.0010
+[23:50:40.580] iter 15500: loss=0.0674, sup=0.0348, unsup=0.1081, spec=0.0001, cw=0.294, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.005, U_dom=0.001, S_mean=687.57
+[23:50:40.584] [accept] iter 15500: d1:share=0.9656,prec=1.0000,px=7661355 d2:share=0.9607,prec=1.0000,px=13540380 d3:share=0.9829,prec=1.0000,px=38042476 d4:share=0.9909,prec=1.0000,px=44749553
+[23:50:40.584] Testing student...
+[23:50:45.173] domain1 epoch 31: val_cup_dice=0.8185 val_disc_dice=0.9522 hd=12.15 hd=6.56 asd=5.90 asd=2.80
+[23:50:51.007] domain2 epoch 31: val_cup_dice=0.7916 val_disc_dice=0.8531 hd=8.84 hd=11.48 asd=4.69 asd=6.58
+[23:50:58.498] domain3 epoch 31: val_cup_dice=0.8614 val_disc_dice=0.9606 hd=6.62 hd=4.21 asd=3.13 asd=1.82
+[23:51:05.097] domain4 epoch 31: val_cup_dice=0.8802 val_disc_dice=0.9528 hd=4.38 hd=3.93 asd=2.02 asd=1.69
+[23:51:05.098] epoch 31: avg val_cup_dice=0.8379 val_disc_dice=0.9297 DSDV=0.0014
+[23:51:05.099] Testing EMA teacher...
+[23:51:09.336] domain1 epoch 31: val_cup_dice=0.8277 val_disc_dice=0.9528 hd=11.67 hd=6.47 asd=5.62 asd=2.77
+[23:51:14.297] domain2 epoch 31: val_cup_dice=0.8060 val_disc_dice=0.8590 hd=8.21 hd=11.89 asd=4.34 asd=6.55
+[23:51:21.154] domain3 epoch 31: val_cup_dice=0.8647 val_disc_dice=0.9598 hd=6.53 hd=5.53 asd=3.10 asd=2.13
+[23:51:27.602] domain4 epoch 31: val_cup_dice=0.8795 val_disc_dice=0.9542 hd=4.38 hd=3.75 asd=2.04 asd=1.63
+[23:51:27.603] epoch 31: avg val_cup_dice=0.8444 val_disc_dice=0.9315 DSDV=0.0011
+[23:51:32.863] [val] epoch 31 iter 15500 student mean_dice=0.9047 n=32 empty_gt=0 dice_cup=0.8507 hd95_cup=6.79 asd_cup=3.25 dice_disc=0.9586 hd95_disc=4.49 asd_disc=2.05 split_sha256=29270686ae2af93e
+[23:51:32.863] [val] epoch 31 iter 15500 ema mean_dice=0.9068 n=32 empty_gt=0 dice_cup=0.8581 hd95_cup=6.53 asd_cup=3.13 dice_disc=0.9556 hd95_disc=7.61 asd_disc=2.94 split_sha256=29270686ae2af93e
+[23:51:32.863] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[23:51:43.453] Testing SWAD (snapshots=56)...
+[23:51:47.694] domain1 epoch 31: val_cup_dice=0.8240 val_disc_dice=0.9480 hd=12.38 hd=6.74 asd=5.72 asd=3.05
+[23:51:52.540] domain2 epoch 31: val_cup_dice=0.7609 val_disc_dice=0.8171 hd=14.39 hd=15.14 asd=10.46 asd=10.92
+[23:51:59.070] domain3 epoch 31: val_cup_dice=0.8606 val_disc_dice=0.9583 hd=7.41 hd=4.94 asd=3.33 asd=2.06
+[23:52:05.415] domain4 epoch 31: val_cup_dice=0.8487 val_disc_dice=0.9373 hd=7.10 hd=6.51 asd=3.49 asd=2.72
+[23:52:05.416] epoch 31: avg val_cup_dice=0.8235 val_disc_dice=0.9152 DSDV=0.0022
+[23:52:05.418] [epoch 31] student_avg=0.8838  ema_avg=0.8880  best_avg=0.8879 @ iter 14500  swad_best=0.8697 @ iter 15000  best_DSDV=0.0010
+[23:58:24.416] iter 16000: loss=0.0659, sup=0.0331, unsup=0.1002, spec=0.0001, cw=0.318, w_mean=0.986, w_min=0.000, U_ale=0.000, U_epi=0.004, U_dom=0.001, S_mean=723.79
+[23:58:24.419] [accept] iter 16000: d1:share=0.9669,prec=1.0000,px=6803438 d2:share=0.9627,prec=1.0000,px=14343437 d3:share=0.9835,prec=1.0000,px=37804169 d4:share=0.9904,prec=1.0000,px=45055983
+[23:58:24.419] Testing student...
+[23:58:28.854] domain1 epoch 32: val_cup_dice=0.8497 val_disc_dice=0.9526 hd=10.55 hd=6.51 asd=4.90 asd=2.78
+[23:58:33.924] domain2 epoch 32: val_cup_dice=0.7984 val_disc_dice=0.8535 hd=9.00 hd=11.06 asd=4.26 asd=6.22
+[23:58:41.910] domain3 epoch 32: val_cup_dice=0.8616 val_disc_dice=0.9607 hd=6.67 hd=4.25 asd=3.22 asd=1.81
+[23:58:49.426] domain4 epoch 32: val_cup_dice=0.8749 val_disc_dice=0.9513 hd=4.67 hd=4.08 asd=2.11 asd=1.72
+[23:58:49.428] epoch 32: avg val_cup_dice=0.8461 val_disc_dice=0.9295 DSDV=0.0013
+[23:58:49.428] Testing EMA teacher...
+[23:58:53.580] domain1 epoch 32: val_cup_dice=0.8436 val_disc_dice=0.9559 hd=11.10 hd=6.14 asd=5.10 asd=2.58
+[23:58:58.252] domain2 epoch 32: val_cup_dice=0.8086 val_disc_dice=0.8566 hd=8.25 hd=10.61 asd=4.29 asd=6.32
+[23:59:04.752] domain3 epoch 32: val_cup_dice=0.8662 val_disc_dice=0.9605 hd=6.49 hd=4.30 asd=3.11 asd=1.82
+[23:59:10.895] domain4 epoch 32: val_cup_dice=0.8823 val_disc_dice=0.9555 hd=4.45 hd=3.74 asd=2.02 asd=1.59
+[23:59:10.896] epoch 32: avg val_cup_dice=0.8502 val_disc_dice=0.9321 DSDV=0.0012
+[23:59:16.318] [val] epoch 32 iter 16000 student mean_dice=0.9072 n=32 empty_gt=0 dice_cup=0.8585 hd95_cup=6.69 asd_cup=3.14 dice_disc=0.9559 hd95_disc=4.76 asd_disc=2.10 split_sha256=29270686ae2af93e
+[23:59:16.318] [val] epoch 32 iter 16000 ema mean_dice=0.9081 n=32 empty_gt=0 dice_cup=0.8587 hd95_cup=6.59 asd_cup=3.12 dice_disc=0.9575 hd95_disc=4.62 asd_disc=2.00 split_sha256=29270686ae2af93e
+[23:59:16.318] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[23:59:27.818] Testing SWAD (snapshots=61)...
+[23:59:31.837] domain1 epoch 32: val_cup_dice=0.8266 val_disc_dice=0.9488 hd=12.24 hd=6.72 asd=5.63 asd=3.00
+[23:59:36.205] domain2 epoch 32: val_cup_dice=0.7630 val_disc_dice=0.8272 hd=14.23 hd=13.89 asd=10.45 asd=9.32
+[23:59:42.255] domain3 epoch 32: val_cup_dice=0.8617 val_disc_dice=0.9588 hd=6.77 hd=4.91 asd=3.25 asd=2.02
+[23:59:48.462] domain4 epoch 32: val_cup_dice=0.8549 val_disc_dice=0.9405 hd=6.77 hd=6.27 asd=3.34 asd=2.61
+[23:59:48.463] epoch 32: avg val_cup_dice=0.8265 val_disc_dice=0.9188 DSDV=0.0021
+[23:59:48.951] [epoch 32] student_avg=0.8878  ema_avg=0.8911  best_avg=0.8879 @ iter 14500  swad_best=0.8727 @ iter 16000  best_DSDV=0.0010
+[00:06:19.270] iter 16500: loss=0.0658, sup=0.0317, unsup=0.0962, spec=0.0001, cw=0.345, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.004, U_dom=0.001, S_mean=759.01
+[00:06:19.272] [accept] iter 16500: d1:share=0.9673,prec=1.0000,px=7147442 d2:share=0.9623,prec=1.0000,px=13834040 d3:share=0.9847,prec=1.0000,px=37981169 d4:share=0.9908,prec=1.0000,px=44811838
+[00:06:19.272] Testing student...
+[00:06:23.661] domain1 epoch 33: val_cup_dice=0.8384 val_disc_dice=0.9544 hd=11.13 hd=6.04 asd=5.30 asd=2.66
+[00:06:28.399] domain2 epoch 33: val_cup_dice=0.8185 val_disc_dice=0.8771 hd=7.57 hd=9.66 asd=3.87 asd=5.79
+[00:06:35.263] domain3 epoch 33: val_cup_dice=0.8653 val_disc_dice=0.9603 hd=6.49 hd=4.48 asd=3.05 asd=1.86
+[00:06:41.543] domain4 epoch 33: val_cup_dice=0.8597 val_disc_dice=0.9540 hd=4.79 hd=4.81 asd=2.23 asd=1.82
+[00:06:41.544] epoch 33: avg val_cup_dice=0.8455 val_disc_dice=0.9365 DSDV=0.0007
+[00:06:41.545] Testing EMA teacher...
+[00:06:45.780] domain1 epoch 33: val_cup_dice=0.8404 val_disc_dice=0.9600 hd=10.68 hd=5.81 asd=5.18 asd=2.32
+[00:06:50.562] domain2 epoch 33: val_cup_dice=0.8116 val_disc_dice=0.8826 hd=7.93 hd=9.80 asd=4.07 asd=5.51
+[00:06:56.856] domain3 epoch 33: val_cup_dice=0.8644 val_disc_dice=0.9586 hd=6.64 hd=4.45 asd=3.09 asd=1.91
+[00:07:03.463] domain4 epoch 33: val_cup_dice=0.8590 val_disc_dice=0.9474 hd=4.83 hd=4.33 asd=2.25 asd=1.85
+[00:07:03.464] epoch 33: avg val_cup_dice=0.8439 val_disc_dice=0.9372 DSDV=0.0006
+[00:07:09.811] [val] epoch 33 iter 16500 student mean_dice=0.9057 n=32 empty_gt=0 dice_cup=0.8543 hd95_cup=6.67 asd_cup=3.18 dice_disc=0.9571 hd95_disc=4.64 asd_disc=2.04 split_sha256=29270686ae2af93e
+[00:07:09.811] [val] epoch 33 iter 16500 ema mean_dice=0.9068 n=32 empty_gt=0 dice_cup=0.8552 hd95_cup=6.72 asd_cup=3.14 dice_disc=0.9584 hd95_disc=4.55 asd_disc=1.96 split_sha256=29270686ae2af93e
+[00:07:09.811] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:07:22.679] Testing SWAD (snapshots=66)...
+[00:07:27.121] domain1 epoch 33: val_cup_dice=0.8286 val_disc_dice=0.9488 hd=12.11 hd=6.71 asd=5.57 asd=3.00
+[00:07:31.944] domain2 epoch 33: val_cup_dice=0.7641 val_disc_dice=0.8211 hd=12.89 hd=13.89 asd=8.94 asd=9.52
+[00:07:38.742] domain3 epoch 33: val_cup_dice=0.8617 val_disc_dice=0.9587 hd=6.75 hd=4.90 asd=3.27 asd=2.05
+[00:07:44.943] domain4 epoch 33: val_cup_dice=0.8558 val_disc_dice=0.9400 hd=6.80 hd=6.30 asd=3.34 asd=2.62
+[00:07:44.944] epoch 33: avg val_cup_dice=0.8275 val_disc_dice=0.9171 DSDV=0.0022
+[00:07:44.945] [epoch 33] student_avg=0.8910  ema_avg=0.8905  best_avg=0.8910 @ iter 16500  swad_best=0.8727 @ iter 16000  best_DSDV=0.0007
+[00:14:09.514] iter 17000: loss=0.0663, sup=0.0309, unsup=0.0929, spec=0.0001, cw=0.371, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.004, U_dom=0.001, S_mean=793.48
+[00:14:09.516] [accept] iter 17000: d1:share=0.9687,prec=1.0000,px=7234557 d2:share=0.9611,prec=1.0000,px=13655374 d3:share=0.9842,prec=1.0000,px=37184206 d4:share=0.9909,prec=1.0000,px=45461584
+[00:14:09.516] Testing student...
+[00:14:13.716] domain1 epoch 34: val_cup_dice=0.8441 val_disc_dice=0.9550 hd=10.39 hd=6.11 asd=5.08 asd=2.62
+[00:14:18.457] domain2 epoch 34: val_cup_dice=0.8200 val_disc_dice=0.8733 hd=7.60 hd=10.29 asd=3.86 asd=6.03
+[00:14:25.517] domain3 epoch 34: val_cup_dice=0.8610 val_disc_dice=0.9597 hd=6.74 hd=4.33 asd=3.16 asd=1.86
+[00:14:32.424] domain4 epoch 34: val_cup_dice=0.8659 val_disc_dice=0.9479 hd=4.63 hd=5.29 asd=2.28 asd=2.15
+[00:14:32.426] epoch 34: avg val_cup_dice=0.8477 val_disc_dice=0.9340 DSDV=0.0007
+[00:14:32.426] Testing EMA teacher...
+[00:14:36.604] domain1 epoch 34: val_cup_dice=0.8520 val_disc_dice=0.9511 hd=10.35 hd=6.57 asd=4.84 asd=2.86
+[00:14:41.476] domain2 epoch 34: val_cup_dice=0.8191 val_disc_dice=0.8650 hd=7.85 hd=10.26 asd=4.05 asd=6.20
+[00:14:48.197] domain3 epoch 34: val_cup_dice=0.8652 val_disc_dice=0.9596 hd=6.59 hd=4.38 asd=3.13 asd=1.87
+[00:14:54.557] domain4 epoch 34: val_cup_dice=0.8708 val_disc_dice=0.9527 hd=4.64 hd=3.92 asd=2.14 asd=1.68
+[00:14:54.558] epoch 34: avg val_cup_dice=0.8518 val_disc_dice=0.9321 DSDV=0.0008
+[00:14:59.644] [val] epoch 34 iter 17000 student mean_dice=0.9043 n=32 empty_gt=0 dice_cup=0.8512 hd95_cup=6.87 asd_cup=3.21 dice_disc=0.9574 hd95_disc=4.56 asd_disc=2.00 split_sha256=29270686ae2af93e
+[00:14:59.644] [val] epoch 34 iter 17000 ema mean_dice=0.9084 n=32 empty_gt=0 dice_cup=0.8601 hd95_cup=6.75 asd_cup=3.10 dice_disc=0.9568 hd95_disc=4.74 asd_disc=2.06 split_sha256=29270686ae2af93e
+[00:14:59.644] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:15:12.022] Testing SWAD (snapshots=71)...
+[00:15:16.224] domain1 epoch 34: val_cup_dice=0.8304 val_disc_dice=0.9491 hd=11.99 hd=6.67 asd=5.50 asd=2.98
+[00:15:21.014] domain2 epoch 34: val_cup_dice=0.7665 val_disc_dice=0.8194 hd=12.86 hd=14.86 asd=8.90 asd=10.88
+[00:15:27.940] domain3 epoch 34: val_cup_dice=0.8622 val_disc_dice=0.9589 hd=6.72 hd=4.87 asd=3.22 asd=2.01
+[00:15:34.659] domain4 epoch 34: val_cup_dice=0.8590 val_disc_dice=0.9409 hd=6.64 hd=6.22 asd=3.26 asd=2.58
+[00:15:34.660] epoch 34: avg val_cup_dice=0.8295 val_disc_dice=0.9171 DSDV=0.0022
+[00:15:35.261] [epoch 34] student_avg=0.8909  ema_avg=0.8919  best_avg=0.8910 @ iter 16500  swad_best=0.8733 @ iter 17000  best_DSDV=0.0007
+[00:21:50.242] iter 17500: loss=0.0672, sup=0.0303, unsup=0.0899, spec=0.0001, cw=0.400, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.004, U_dom=0.001, S_mean=828.31
+[00:21:50.244] [accept] iter 17500: d1:share=0.9687,prec=1.0000,px=6776835 d2:share=0.9629,prec=1.0000,px=14146005 d3:share=0.9848,prec=1.0000,px=37420107 d4:share=0.9911,prec=1.0000,px=45619180
+[00:21:50.244] Testing student...
+[00:21:54.996] domain1 epoch 35: val_cup_dice=0.8260 val_disc_dice=0.9521 hd=12.25 hd=6.22 asd=5.61 asd=2.80
+[00:22:00.629] domain2 epoch 35: val_cup_dice=0.7757 val_disc_dice=0.8392 hd=10.08 hd=11.41 asd=5.90 asd=6.80
+[00:22:07.364] domain3 epoch 35: val_cup_dice=0.8660 val_disc_dice=0.9609 hd=6.54 hd=4.37 asd=3.06 asd=1.83
+[00:22:14.020] domain4 epoch 35: val_cup_dice=0.8785 val_disc_dice=0.9558 hd=4.41 hd=3.75 asd=2.03 asd=1.61
+[00:22:14.021] epoch 35: avg val_cup_dice=0.8366 val_disc_dice=0.9270 DSDV=0.0020
+[00:22:14.022] Testing EMA teacher...
+[00:22:18.359] domain1 epoch 35: val_cup_dice=0.8371 val_disc_dice=0.9571 hd=11.21 hd=5.90 asd=5.28 asd=2.50
+[00:22:23.150] domain2 epoch 35: val_cup_dice=0.7807 val_disc_dice=0.8501 hd=9.82 hd=10.87 asd=6.06 asd=6.46
+[00:22:29.865] domain3 epoch 35: val_cup_dice=0.8648 val_disc_dice=0.9607 hd=6.51 hd=4.30 asd=3.07 asd=1.82
+[00:22:36.204] domain4 epoch 35: val_cup_dice=0.8722 val_disc_dice=0.9555 hd=4.52 hd=3.69 asd=2.10 asd=1.59
+[00:22:36.205] epoch 35: avg val_cup_dice=0.8387 val_disc_dice=0.9309 DSDV=0.0016
+[00:22:41.523] [val] epoch 35 iter 17500 student mean_dice=0.9075 n=32 empty_gt=0 dice_cup=0.8593 hd95_cup=6.56 asd_cup=3.05 dice_disc=0.9557 hd95_disc=4.77 asd_disc=2.10 split_sha256=29270686ae2af93e
+[00:22:41.524] [val] epoch 35 iter 17500 ema mean_dice=0.9048 n=32 empty_gt=0 dice_cup=0.8527 hd95_cup=6.87 asd_cup=3.19 dice_disc=0.9570 hd95_disc=4.64 asd_disc=2.02 split_sha256=29270686ae2af93e
+[00:22:41.524] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:22:52.502] Testing SWAD (snapshots=76)...
+[00:22:56.691] domain1 epoch 35: val_cup_dice=0.8304 val_disc_dice=0.9493 hd=12.01 hd=6.64 asd=5.51 asd=2.97
+[00:23:01.644] domain2 epoch 35: val_cup_dice=0.7749 val_disc_dice=0.8350 hd=11.23 hd=12.99 asd=7.28 asd=7.88
+[00:23:08.444] domain3 epoch 35: val_cup_dice=0.8620 val_disc_dice=0.9589 hd=6.69 hd=4.85 asd=3.23 asd=2.01
+[00:23:14.795] domain4 epoch 35: val_cup_dice=0.8590 val_disc_dice=0.9417 hd=6.64 hd=6.14 asd=3.26 asd=2.55
+[00:23:14.796] epoch 35: avg val_cup_dice=0.8316 val_disc_dice=0.9212 DSDV=0.0018
+[00:23:15.283] [epoch 35] student_avg=0.8818  ema_avg=0.8848  best_avg=0.8910 @ iter 16500  swad_best=0.8764 @ iter 17500  best_DSDV=0.0007
+[00:29:39.982] iter 18000: loss=0.0675, sup=0.0293, unsup=0.0868, spec=0.0001, cw=0.428, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.004, U_dom=0.001, S_mean=862.41
+[00:29:39.988] [accept] iter 18000: d1:share=0.9687,prec=1.0000,px=7216568 d2:share=0.9624,prec=1.0000,px=13955346 d3:share=0.9845,prec=1.0000,px=37919515 d4:share=0.9910,prec=1.0000,px=44883406
+[00:29:39.988] Testing student...
+[00:29:44.991] domain1 epoch 36: val_cup_dice=0.8394 val_disc_dice=0.9541 hd=10.79 hd=6.16 asd=5.26 asd=2.68
+[00:29:50.252] domain2 epoch 36: val_cup_dice=0.8059 val_disc_dice=0.8504 hd=7.79 hd=10.50 asd=4.21 asd=6.50
+[00:29:57.347] domain3 epoch 36: val_cup_dice=0.8647 val_disc_dice=0.9614 hd=6.38 hd=4.21 asd=3.07 asd=1.79
+[00:30:04.198] domain4 epoch 36: val_cup_dice=0.8698 val_disc_dice=0.9559 hd=4.56 hd=5.92 asd=2.18 asd=2.07
+[00:30:04.199] epoch 36: avg val_cup_dice=0.8449 val_disc_dice=0.9305 DSDV=0.0012
+[00:30:04.201] Testing EMA teacher...
+[00:30:08.608] domain1 epoch 36: val_cup_dice=0.8431 val_disc_dice=0.9587 hd=10.66 hd=5.84 asd=5.10 asd=2.41
+[00:30:13.640] domain2 epoch 36: val_cup_dice=0.8104 val_disc_dice=0.8655 hd=7.84 hd=10.04 asd=4.05 asd=5.94
+[00:30:20.430] domain3 epoch 36: val_cup_dice=0.8634 val_disc_dice=0.9604 hd=6.53 hd=4.31 asd=3.10 asd=1.83
+[00:30:27.162] domain4 epoch 36: val_cup_dice=0.8676 val_disc_dice=0.9546 hd=4.61 hd=4.66 asd=2.15 asd=1.77
+[00:30:27.163] epoch 36: avg val_cup_dice=0.8461 val_disc_dice=0.9348 DSDV=0.0009
+[00:30:32.775] [val] epoch 36 iter 18000 student mean_dice=0.9072 n=32 empty_gt=0 dice_cup=0.8561 hd95_cup=6.69 asd_cup=3.10 dice_disc=0.9582 hd95_disc=4.39 asd_disc=1.96 split_sha256=29270686ae2af93e
+[00:30:32.776] [val] epoch 36 iter 18000 ema mean_dice=0.9062 n=32 empty_gt=0 dice_cup=0.8538 hd95_cup=6.79 asd_cup=3.15 dice_disc=0.9586 hd95_disc=4.38 asd_disc=1.93 split_sha256=29270686ae2af93e
+[00:30:32.776] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:30:44.414] Testing SWAD (snapshots=81)...
+[00:30:48.720] domain1 epoch 36: val_cup_dice=0.8321 val_disc_dice=0.9494 hd=11.86 hd=6.62 asd=5.45 asd=2.96
+[00:30:53.716] domain2 epoch 36: val_cup_dice=0.7786 val_disc_dice=0.8365 hd=10.10 hd=12.61 asd=5.92 asd=7.93
+[00:31:00.652] domain3 epoch 36: val_cup_dice=0.8622 val_disc_dice=0.9590 hd=6.72 hd=4.84 asd=3.22 asd=2.00
+[00:31:07.188] domain4 epoch 36: val_cup_dice=0.8610 val_disc_dice=0.9429 hd=6.56 hd=5.99 asd=3.23 asd=2.51
+[00:31:07.188] epoch 36: avg val_cup_dice=0.8335 val_disc_dice=0.9219 DSDV=0.0017
+[00:31:07.736] [epoch 36] student_avg=0.8877  ema_avg=0.8905  best_avg=0.8910 @ iter 16500  swad_best=0.8777 @ iter 18000  best_DSDV=0.0007
+[00:37:43.325] iter 18500: loss=0.0688, sup=0.0289, unsup=0.0849, spec=0.0001, cw=0.459, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=893.37
+[00:37:43.327] [accept] iter 18500: d1:share=0.9670,prec=1.0000,px=7078855 d2:share=0.9644,prec=1.0000,px=13829576 d3:share=0.9841,prec=1.0000,px=37761801 d4:share=0.9916,prec=1.0000,px=45522884
+[00:37:43.327] Testing student...
+[00:37:47.703] domain1 epoch 37: val_cup_dice=0.8573 val_disc_dice=0.9548 hd=10.03 hd=6.15 asd=4.67 asd=2.63
+[00:37:53.030] domain2 epoch 37: val_cup_dice=0.8257 val_disc_dice=0.8752 hd=7.72 hd=9.58 asd=3.81 asd=5.79
+[00:38:00.240] domain3 epoch 37: val_cup_dice=0.8638 val_disc_dice=0.9598 hd=6.50 hd=4.32 asd=3.10 asd=1.85
+[00:38:07.222] domain4 epoch 37: val_cup_dice=0.8687 val_disc_dice=0.9515 hd=4.59 hd=3.97 asd=2.13 asd=1.72
+[00:38:07.223] epoch 37: avg val_cup_dice=0.8539 val_disc_dice=0.9353 DSDV=0.0007
+[00:38:07.223] Testing EMA teacher...
+[00:38:11.799] domain1 epoch 37: val_cup_dice=0.8499 val_disc_dice=0.9576 hd=10.36 hd=5.96 asd=4.90 asd=2.47
+[00:38:16.904] domain2 epoch 37: val_cup_dice=0.8261 val_disc_dice=0.8774 hd=7.60 hd=9.71 asd=3.78 asd=5.68
+[00:38:23.903] domain3 epoch 37: val_cup_dice=0.8650 val_disc_dice=0.9600 hd=6.45 hd=4.28 asd=3.09 asd=1.84
+[00:38:30.649] domain4 epoch 37: val_cup_dice=0.8715 val_disc_dice=0.9530 hd=4.49 hd=3.82 asd=2.11 asd=1.67
+[00:38:30.650] epoch 37: avg val_cup_dice=0.8531 val_disc_dice=0.9370 DSDV=0.0006
+[00:38:37.115] [val] epoch 37 iter 18500 student mean_dice=0.9067 n=32 empty_gt=0 dice_cup=0.8557 hd95_cup=6.71 asd_cup=3.13 dice_disc=0.9577 hd95_disc=4.65 asd_disc=1.98 split_sha256=29270686ae2af93e
+[00:38:37.115] [val] epoch 37 iter 18500 ema mean_dice=0.9080 n=32 empty_gt=0 dice_cup=0.8578 hd95_cup=6.63 asd_cup=3.09 dice_disc=0.9583 hd95_disc=4.45 asd_disc=1.96 split_sha256=29270686ae2af93e
+[00:38:37.115] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:38:49.602] Testing SWAD (snapshots=86)...
+[00:38:54.469] domain1 epoch 37: val_cup_dice=0.8332 val_disc_dice=0.9495 hd=11.78 hd=6.59 asd=5.42 asd=2.96
+[00:38:59.729] domain2 epoch 37: val_cup_dice=0.7797 val_disc_dice=0.8378 hd=10.08 hd=12.59 asd=5.84 asd=7.97
+[00:39:06.690] domain3 epoch 37: val_cup_dice=0.8623 val_disc_dice=0.9592 hd=6.70 hd=4.79 asd=3.20 asd=1.98
+[00:39:13.527] domain4 epoch 37: val_cup_dice=0.8641 val_disc_dice=0.9450 hd=6.40 hd=5.87 asd=3.07 asd=2.37
+[00:39:13.528] epoch 37: avg val_cup_dice=0.8348 val_disc_dice=0.9229 DSDV=0.0017
+[00:39:13.955] [epoch 37] student_avg=0.8946  ema_avg=0.8951  best_avg=0.8946 @ iter 18500  swad_best=0.8789 @ iter 18500  best_DSDV=0.0007
+[00:45:36.713] iter 19000: loss=0.0690, sup=0.0281, unsup=0.0817, spec=0.0001, cw=0.488, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=922.02
+[00:45:36.718] [accept] iter 19000: d1:share=0.9717,prec=1.0000,px=6825571 d2:share=0.9645,prec=1.0000,px=14294286 d3:share=0.9843,prec=1.0000,px=37326816 d4:share=0.9910,prec=1.0000,px=45148359
+[00:45:36.719] Testing student...
+[00:45:41.302] domain1 epoch 38: val_cup_dice=0.8402 val_disc_dice=0.9581 hd=11.17 hd=5.83 asd=5.19 asd=2.43
+[00:45:46.080] domain2 epoch 38: val_cup_dice=0.8187 val_disc_dice=0.8756 hd=7.67 hd=10.19 asd=3.76 asd=5.78
+[00:45:53.032] domain3 epoch 38: val_cup_dice=0.8622 val_disc_dice=0.9597 hd=6.62 hd=4.34 asd=3.12 asd=1.88
+[00:45:59.313] domain4 epoch 38: val_cup_dice=0.8708 val_disc_dice=0.9526 hd=4.43 hd=3.90 asd=2.09 asd=1.70
+[00:45:59.314] epoch 38: avg val_cup_dice=0.8480 val_disc_dice=0.9365 DSDV=0.0007
+[00:45:59.315] Testing EMA teacher...
+[00:46:03.789] domain1 epoch 38: val_cup_dice=0.8393 val_disc_dice=0.9561 hd=11.30 hd=6.16 asd=5.19 asd=2.54
+[00:46:08.839] domain2 epoch 38: val_cup_dice=0.8307 val_disc_dice=0.8731 hd=7.26 hd=10.20 asd=3.64 asd=5.89
+[00:46:15.197] domain3 epoch 38: val_cup_dice=0.8612 val_disc_dice=0.9608 hd=6.59 hd=4.28 asd=3.13 asd=1.83
+[00:46:21.850] domain4 epoch 38: val_cup_dice=0.8605 val_disc_dice=0.9526 hd=4.76 hd=4.04 asd=2.22 asd=1.69
+[00:46:21.852] epoch 38: avg val_cup_dice=0.8479 val_disc_dice=0.9357 DSDV=0.0006
+[00:46:27.388] [val] epoch 38 iter 19000 student mean_dice=0.9059 n=32 empty_gt=0 dice_cup=0.8540 hd95_cup=6.69 asd_cup=3.15 dice_disc=0.9578 hd95_disc=4.51 asd_disc=1.97 split_sha256=29270686ae2af93e
+[00:46:27.389] [val] epoch 38 iter 19000 ema mean_dice=0.9036 n=32 empty_gt=0 dice_cup=0.8493 hd95_cup=6.90 asd_cup=3.25 dice_disc=0.9578 hd95_disc=4.54 asd_disc=1.99 split_sha256=29270686ae2af93e
+[00:46:27.389] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:46:38.496] Testing SWAD (snapshots=91)...
+[00:46:42.685] domain1 epoch 38: val_cup_dice=0.8337 val_disc_dice=0.9501 hd=11.75 hd=6.53 asd=5.41 asd=2.92
+[00:46:47.571] domain2 epoch 38: val_cup_dice=0.7807 val_disc_dice=0.8385 hd=10.00 hd=12.54 asd=5.80 asd=7.97
+[00:46:54.630] domain3 epoch 38: val_cup_dice=0.8625 val_disc_dice=0.9592 hd=6.67 hd=4.82 asd=3.19 asd=1.98
+[00:47:00.971] domain4 epoch 38: val_cup_dice=0.8664 val_disc_dice=0.9462 hd=6.32 hd=5.75 asd=2.78 asd=2.16
+[00:47:00.972] epoch 38: avg val_cup_dice=0.8358 val_disc_dice=0.9235 DSDV=0.0017
+[00:47:01.502] [epoch 38] student_avg=0.8922  ema_avg=0.8918  best_avg=0.8946 @ iter 18500  swad_best=0.8797 @ iter 19000  best_DSDV=0.0007
+[00:53:27.929] iter 19500: loss=0.0672, sup=0.0275, unsup=0.0773, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=952.72
+[00:53:27.988] [accept] iter 19500: d1:share=0.9692,prec=1.0000,px=7481274 d2:share=0.9644,prec=1.0000,px=13583397 d3:share=0.9849,prec=1.0000,px=38355768 d4:share=0.9911,prec=1.0000,px=44332987
+[00:53:27.989] Testing student...
+[00:53:32.450] domain1 epoch 39: val_cup_dice=0.8505 val_disc_dice=0.9565 hd=10.28 hd=5.78 asd=4.87 asd=2.53
+[00:53:37.445] domain2 epoch 39: val_cup_dice=0.8251 val_disc_dice=0.8791 hd=7.49 hd=9.31 asd=3.76 asd=5.61
+[00:53:44.511] domain3 epoch 39: val_cup_dice=0.8627 val_disc_dice=0.9606 hd=6.54 hd=4.35 asd=3.13 asd=1.83
+[00:53:51.444] domain4 epoch 39: val_cup_dice=0.8848 val_disc_dice=0.9549 hd=4.16 hd=3.72 asd=1.94 asd=1.60
+[00:53:51.445] epoch 39: avg val_cup_dice=0.8558 val_disc_dice=0.9378 DSDV=0.0007
+[00:53:51.446] Testing EMA teacher...
+[00:53:55.981] domain1 epoch 39: val_cup_dice=0.8580 val_disc_dice=0.9590 hd=9.73 hd=5.81 asd=4.64 asd=2.39
+[00:54:00.945] domain2 epoch 39: val_cup_dice=0.8290 val_disc_dice=0.8846 hd=7.37 hd=9.05 asd=3.66 asd=5.38
+[00:54:07.706] domain3 epoch 39: val_cup_dice=0.8630 val_disc_dice=0.9601 hd=6.53 hd=4.31 asd=3.13 asd=1.84
+[00:54:14.475] domain4 epoch 39: val_cup_dice=0.8790 val_disc_dice=0.9516 hd=4.35 hd=4.04 asd=2.02 asd=1.71
+[00:54:14.476] epoch 39: avg val_cup_dice=0.8572 val_disc_dice=0.9388 DSDV=0.0006
+[00:54:20.962] [val] epoch 39 iter 19500 student mean_dice=0.9086 n=32 empty_gt=0 dice_cup=0.8595 hd95_cup=6.60 asd_cup=3.04 dice_disc=0.9577 hd95_disc=4.57 asd_disc=2.02 split_sha256=29270686ae2af93e
+[00:54:20.962] [val] epoch 39 iter 19500 ema mean_dice=0.9083 n=32 empty_gt=0 dice_cup=0.8581 hd95_cup=6.59 asd_cup=3.08 dice_disc=0.9585 hd95_disc=4.47 asd_disc=1.94 split_sha256=29270686ae2af93e
+[00:54:20.962] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[00:54:31.026] Testing SWAD (snapshots=96)...
+[00:54:35.660] domain1 epoch 39: val_cup_dice=0.8353 val_disc_dice=0.9505 hd=11.62 hd=6.48 asd=5.35 asd=2.89
+[00:54:40.627] domain2 epoch 39: val_cup_dice=0.7736 val_disc_dice=0.8315 hd=12.55 hd=13.42 asd=8.80 asd=9.25
+[00:54:47.610] domain3 epoch 39: val_cup_dice=0.8623 val_disc_dice=0.9593 hd=6.67 hd=4.78 asd=3.20 asd=1.97
+[00:54:54.279] domain4 epoch 39: val_cup_dice=0.8662 val_disc_dice=0.9468 hd=6.34 hd=5.71 asd=2.82 asd=2.17
+[00:54:54.280] epoch 39: avg val_cup_dice=0.8344 val_disc_dice=0.9220 DSDV=0.0020
+[00:54:54.281] [epoch 39] student_avg=0.8968  ema_avg=0.8980  best_avg=0.8968 @ iter 19500  swad_best=0.8797 @ iter 19000  best_DSDV=0.0007
+[01:01:21.584] iter 20000: loss=0.0662, sup=0.0267, unsup=0.0768, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=978.26
+[01:01:21.586] [accept] iter 20000: d1:share=0.9698,prec=1.0000,px=7139162 d2:share=0.9652,prec=1.0000,px=13685823 d3:share=0.9850,prec=1.0000,px=37984894 d4:share=0.9908,prec=1.0000,px=44953827
+[01:01:21.586] Testing student...
+[01:01:26.474] domain1 epoch 40: val_cup_dice=0.8515 val_disc_dice=0.9565 hd=10.47 hd=6.24 asd=4.85 asd=2.54
+[01:01:31.166] domain2 epoch 40: val_cup_dice=0.8214 val_disc_dice=0.8813 hd=7.70 hd=9.24 asd=3.84 asd=5.53
+[01:01:38.867] domain3 epoch 40: val_cup_dice=0.8645 val_disc_dice=0.9605 hd=6.57 hd=4.33 asd=3.12 asd=1.85
+[01:01:45.603] domain4 epoch 40: val_cup_dice=0.8830 val_disc_dice=0.9539 hd=4.30 hd=4.44 asd=2.00 asd=1.72
+[01:01:45.604] epoch 40: avg val_cup_dice=0.8551 val_disc_dice=0.9381 DSDV=0.0007
+[01:01:45.605] Testing EMA teacher...
+[01:01:50.069] domain1 epoch 40: val_cup_dice=0.8535 val_disc_dice=0.9594 hd=10.00 hd=5.75 asd=4.76 asd=2.35
+[01:01:55.054] domain2 epoch 40: val_cup_dice=0.8245 val_disc_dice=0.8886 hd=7.48 hd=8.88 asd=3.77 asd=5.24
+[01:02:01.502] domain3 epoch 40: val_cup_dice=0.8645 val_disc_dice=0.9600 hd=6.55 hd=4.30 asd=3.11 asd=1.85
+[01:02:08.227] domain4 epoch 40: val_cup_dice=0.8759 val_disc_dice=0.9506 hd=4.43 hd=3.99 asd=2.05 asd=1.74
+[01:02:08.228] epoch 40: avg val_cup_dice=0.8546 val_disc_dice=0.9397 DSDV=0.0006
+[01:02:13.782] [val] epoch 40 iter 20000 student mean_dice=0.9079 n=32 empty_gt=0 dice_cup=0.8591 hd95_cup=6.63 asd_cup=3.07 dice_disc=0.9566 hd95_disc=4.74 asd_disc=2.06 split_sha256=29270686ae2af93e
+[01:02:13.783] [val] epoch 40 iter 20000 ema mean_dice=0.9079 n=32 empty_gt=0 dice_cup=0.8580 hd95_cup=6.73 asd_cup=3.09 dice_disc=0.9578 hd95_disc=4.55 asd_disc=1.97 split_sha256=29270686ae2af93e
+[01:02:13.783] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:02:23.878] Testing SWAD (snapshots=101)...
+[01:02:28.195] domain1 epoch 40: val_cup_dice=0.8365 val_disc_dice=0.9509 hd=11.51 hd=6.46 asd=5.31 asd=2.87
+[01:02:33.039] domain2 epoch 40: val_cup_dice=0.7924 val_disc_dice=0.8450 hd=9.60 hd=12.09 asd=5.71 asd=7.85
+[01:02:39.592] domain3 epoch 40: val_cup_dice=0.8625 val_disc_dice=0.9593 hd=6.66 hd=4.78 asd=3.19 asd=1.96
+[01:02:46.130] domain4 epoch 40: val_cup_dice=0.8678 val_disc_dice=0.9471 hd=6.29 hd=5.66 asd=2.81 asd=2.17
+[01:02:46.131] epoch 40: avg val_cup_dice=0.8398 val_disc_dice=0.9256 DSDV=0.0014
+[01:02:46.606] [epoch 40] student_avg=0.8966  ema_avg=0.8971  best_avg=0.8968 @ iter 19500  swad_best=0.8827 @ iter 20000  best_DSDV=0.0007
+[01:09:18.863] iter 20500: loss=0.0638, sup=0.0262, unsup=0.0732, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1001.98
+[01:09:18.866] [accept] iter 20500: d1:share=0.9693,prec=1.0000,px=7019787 d2:share=0.9678,prec=1.0000,px=14227517 d3:share=0.9843,prec=1.0000,px=36929715 d4:share=0.9915,prec=1.0000,px=45158000
+[01:09:18.866] Testing student...
+[01:09:23.317] domain1 epoch 41: val_cup_dice=0.8656 val_disc_dice=0.9600 hd=9.26 hd=5.77 asd=4.36 asd=2.32
+[01:09:28.462] domain2 epoch 41: val_cup_dice=0.8267 val_disc_dice=0.8751 hd=7.28 hd=9.39 asd=3.75 asd=5.58
+[01:09:35.209] domain3 epoch 41: val_cup_dice=0.8625 val_disc_dice=0.9599 hd=6.53 hd=4.35 asd=3.11 asd=1.85
+[01:09:42.261] domain4 epoch 41: val_cup_dice=0.8747 val_disc_dice=0.9529 hd=4.39 hd=4.86 asd=2.04 asd=1.92
+[01:09:42.262] epoch 41: avg val_cup_dice=0.8574 val_disc_dice=0.9370 DSDV=0.0007
+[01:09:42.262] Testing EMA teacher...
+[01:09:46.410] domain1 epoch 41: val_cup_dice=0.8564 val_disc_dice=0.9598 hd=10.03 hd=5.86 asd=4.68 asd=2.33
+[01:09:51.300] domain2 epoch 41: val_cup_dice=0.8206 val_disc_dice=0.8734 hd=7.51 hd=9.59 asd=3.83 asd=5.66
+[01:09:58.163] domain3 epoch 41: val_cup_dice=0.8613 val_disc_dice=0.9594 hd=6.58 hd=4.32 asd=3.13 asd=1.86
+[01:10:04.650] domain4 epoch 41: val_cup_dice=0.8722 val_disc_dice=0.9509 hd=4.44 hd=5.04 asd=2.07 asd=2.03
+[01:10:04.651] epoch 41: avg val_cup_dice=0.8526 val_disc_dice=0.9359 DSDV=0.0007
+[01:10:10.897] [val] epoch 41 iter 20500 student mean_dice=0.9067 n=32 empty_gt=0 dice_cup=0.8555 hd95_cup=6.77 asd_cup=3.10 dice_disc=0.9579 hd95_disc=4.57 asd_disc=2.00 split_sha256=29270686ae2af93e
+[01:10:10.897] [val] epoch 41 iter 20500 ema mean_dice=0.9052 n=32 empty_gt=0 dice_cup=0.8531 hd95_cup=6.85 asd_cup=3.17 dice_disc=0.9574 hd95_disc=4.62 asd_disc=2.01 split_sha256=29270686ae2af93e
+[01:10:10.897] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:10:22.821] Testing SWAD (snapshots=106)...
+[01:10:26.981] domain1 epoch 41: val_cup_dice=0.8376 val_disc_dice=0.9511 hd=11.40 hd=6.46 asd=5.28 asd=2.86
+[01:10:31.936] domain2 epoch 41: val_cup_dice=0.7893 val_disc_dice=0.8435 hd=9.67 hd=12.18 asd=5.71 asd=7.83
+[01:10:38.642] domain3 epoch 41: val_cup_dice=0.8625 val_disc_dice=0.9594 hd=6.65 hd=4.76 asd=3.19 asd=1.95
+[01:10:44.817] domain4 epoch 41: val_cup_dice=0.8679 val_disc_dice=0.9478 hd=6.26 hd=5.61 asd=2.81 asd=2.15
+[01:10:44.818] epoch 41: avg val_cup_dice=0.8393 val_disc_dice=0.9254 DSDV=0.0015
+[01:10:44.819] [epoch 41] student_avg=0.8972  ema_avg=0.8943  best_avg=0.8972 @ iter 20500  swad_best=0.8827 @ iter 20000  best_DSDV=0.0007
+[01:17:11.853] iter 21000: loss=0.0629, sup=0.0255, unsup=0.0727, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1025.33
+[01:17:11.859] [accept] iter 21000: d1:share=0.9716,prec=1.0000,px=6866041 d2:share=0.9671,prec=1.0000,px=13558284 d3:share=0.9840,prec=1.0000,px=38740210 d4:share=0.9911,prec=1.0000,px=45049551
+[01:17:11.859] Testing student...
+[01:17:16.614] domain1 epoch 42: val_cup_dice=0.8660 val_disc_dice=0.9563 hd=9.40 hd=6.10 asd=4.34 asd=2.55
+[01:17:21.696] domain2 epoch 42: val_cup_dice=0.8294 val_disc_dice=0.8844 hd=7.34 hd=8.76 asd=3.58 asd=5.41
+[01:17:28.700] domain3 epoch 42: val_cup_dice=0.8646 val_disc_dice=0.9608 hd=6.49 hd=4.25 asd=3.08 asd=1.81
+[01:17:35.495] domain4 epoch 42: val_cup_dice=0.8723 val_disc_dice=0.9541 hd=4.43 hd=3.87 asd=2.09 asd=1.64
+[01:17:35.496] epoch 42: avg val_cup_dice=0.8581 val_disc_dice=0.9389 DSDV=0.0006
+[01:17:35.497] Testing EMA teacher...
+[01:17:39.946] domain1 epoch 42: val_cup_dice=0.8542 val_disc_dice=0.9603 hd=10.00 hd=5.70 asd=4.73 asd=2.31
+[01:17:45.029] domain2 epoch 42: val_cup_dice=0.8313 val_disc_dice=0.8907 hd=7.23 hd=9.03 asd=3.59 asd=5.20
+[01:17:51.661] domain3 epoch 42: val_cup_dice=0.8619 val_disc_dice=0.9605 hd=6.54 hd=4.30 asd=3.10 asd=1.82
+[01:17:58.387] domain4 epoch 42: val_cup_dice=0.8698 val_disc_dice=0.9512 hd=4.50 hd=3.98 asd=2.09 asd=1.73
+[01:17:58.389] epoch 42: avg val_cup_dice=0.8543 val_disc_dice=0.9407 DSDV=0.0004
+[01:18:04.667] [val] epoch 42 iter 21000 student mean_dice=0.9058 n=32 empty_gt=0 dice_cup=0.8544 hd95_cup=6.85 asd_cup=3.14 dice_disc=0.9572 hd95_disc=4.59 asd_disc=2.00 split_sha256=29270686ae2af93e
+[01:18:04.667] [val] epoch 42 iter 21000 ema mean_dice=0.9061 n=32 empty_gt=0 dice_cup=0.8535 hd95_cup=6.80 asd_cup=3.14 dice_disc=0.9588 hd95_disc=4.41 asd_disc=1.93 split_sha256=29270686ae2af93e
+[01:18:04.667] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:18:16.809] Testing SWAD (snapshots=111)...
+[01:18:20.898] domain1 epoch 42: val_cup_dice=0.8383 val_disc_dice=0.9514 hd=11.36 hd=6.41 asd=5.26 asd=2.84
+[01:18:26.251] domain2 epoch 42: val_cup_dice=0.7961 val_disc_dice=0.8477 hd=8.51 hd=11.19 asd=4.43 asd=6.72
+[01:18:32.698] domain3 epoch 42: val_cup_dice=0.8627 val_disc_dice=0.9595 hd=6.63 hd=4.73 asd=3.18 asd=1.94
+[01:18:39.124] domain4 epoch 42: val_cup_dice=0.8690 val_disc_dice=0.9484 hd=6.21 hd=5.52 asd=2.74 asd=2.10
+[01:18:39.124] epoch 42: avg val_cup_dice=0.8415 val_disc_dice=0.9267 DSDV=0.0013
+[01:18:39.567] [epoch 42] student_avg=0.8985  ema_avg=0.8975  best_avg=0.8985 @ iter 21000  swad_best=0.8841 @ iter 21000  best_DSDV=0.0006
+[01:24:58.288] iter 21500: loss=0.0631, sup=0.0252, unsup=0.0738, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1045.94
+[01:24:58.294] [accept] iter 21500: d1:share=0.9741,prec=1.0000,px=6945532 d2:share=0.9661,prec=1.0000,px=13580676 d3:share=0.9840,prec=1.0000,px=37149367 d4:share=0.9909,prec=1.0000,px=46111766
+[01:24:58.294] Testing student...
+[01:25:02.829] domain1 epoch 43: val_cup_dice=0.8618 val_disc_dice=0.9577 hd=9.59 hd=6.11 asd=4.51 asd=2.46
+[01:25:07.732] domain2 epoch 43: val_cup_dice=0.8264 val_disc_dice=0.8828 hd=7.50 hd=9.27 asd=3.75 asd=5.44
+[01:25:14.551] domain3 epoch 43: val_cup_dice=0.8631 val_disc_dice=0.9600 hd=6.62 hd=4.37 asd=3.13 asd=1.84
+[01:25:20.940] domain4 epoch 43: val_cup_dice=0.8737 val_disc_dice=0.9517 hd=4.42 hd=3.99 asd=2.06 asd=1.71
+[01:25:20.941] epoch 43: avg val_cup_dice=0.8562 val_disc_dice=0.9381 DSDV=0.0006
+[01:25:20.941] Testing EMA teacher...
+[01:25:25.125] domain1 epoch 43: val_cup_dice=0.8628 val_disc_dice=0.9588 hd=9.55 hd=5.90 asd=4.45 asd=2.39
+[01:25:29.962] domain2 epoch 43: val_cup_dice=0.8250 val_disc_dice=0.8883 hd=7.80 hd=8.89 asd=3.83 asd=5.22
+[01:25:36.397] domain3 epoch 43: val_cup_dice=0.8655 val_disc_dice=0.9604 hd=6.47 hd=4.30 asd=3.06 asd=1.82
+[01:25:43.099] domain4 epoch 43: val_cup_dice=0.8783 val_disc_dice=0.9528 hd=4.35 hd=3.83 asd=2.02 asd=1.67
+[01:25:43.100] epoch 43: avg val_cup_dice=0.8579 val_disc_dice=0.9401 DSDV=0.0006
+[01:25:48.547] [val] epoch 43 iter 21500 student mean_dice=0.9068 n=32 empty_gt=0 dice_cup=0.8557 hd95_cup=6.69 asd_cup=3.11 dice_disc=0.9578 hd95_disc=4.54 asd_disc=1.98 split_sha256=29270686ae2af93e
+[01:25:48.547] [val] epoch 43 iter 21500 ema mean_dice=0.9088 n=32 empty_gt=0 dice_cup=0.8596 hd95_cup=6.58 asd_cup=3.04 dice_disc=0.9579 hd95_disc=4.55 asd_disc=1.97 split_sha256=29270686ae2af93e
+[01:25:48.548] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:25:58.639] Testing SWAD (snapshots=116)...
+[01:26:02.752] domain1 epoch 43: val_cup_dice=0.8391 val_disc_dice=0.9515 hd=11.25 hd=6.40 asd=5.23 asd=2.83
+[01:26:07.284] domain2 epoch 43: val_cup_dice=0.7913 val_disc_dice=0.8443 hd=9.58 hd=12.15 asd=5.68 asd=7.82
+[01:26:13.811] domain3 epoch 43: val_cup_dice=0.8627 val_disc_dice=0.9597 hd=6.64 hd=4.68 asd=3.18 asd=1.90
+[01:26:20.723] domain4 epoch 43: val_cup_dice=0.8705 val_disc_dice=0.9496 hd=5.97 hd=4.12 asd=2.37 asd=1.87
+[01:26:20.724] epoch 43: avg val_cup_dice=0.8409 val_disc_dice=0.9262 DSDV=0.0015
+[01:26:20.725] [epoch 43] student_avg=0.8972  ema_avg=0.8990  best_avg=0.8985 @ iter 21000  swad_best=0.8841 @ iter 21000  best_DSDV=0.0006
+[01:32:38.293] iter 22000: loss=0.0605, sup=0.0247, unsup=0.0697, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1065.77
+[01:32:38.298] [accept] iter 22000: d1:share=0.9731,prec=1.0000,px=7273863 d2:share=0.9652,prec=1.0000,px=13931962 d3:share=0.9846,prec=1.0000,px=37468861 d4:share=0.9914,prec=1.0000,px=44862132
+[01:32:38.298] Testing student...
+[01:32:42.369] domain1 epoch 44: val_cup_dice=0.8510 val_disc_dice=0.9582 hd=10.23 hd=5.97 asd=4.82 asd=2.43
+[01:32:47.237] domain2 epoch 44: val_cup_dice=0.8288 val_disc_dice=0.8913 hd=7.65 hd=8.67 asd=3.76 asd=5.15
+[01:32:53.764] domain3 epoch 44: val_cup_dice=0.8648 val_disc_dice=0.9608 hd=6.54 hd=4.28 asd=3.07 asd=1.82
+[01:33:00.143] domain4 epoch 44: val_cup_dice=0.8751 val_disc_dice=0.9503 hd=4.40 hd=5.05 asd=2.05 asd=2.16
+[01:33:00.144] epoch 44: avg val_cup_dice=0.8549 val_disc_dice=0.9402 DSDV=0.0005
+[01:33:00.144] Testing EMA teacher...
+[01:33:04.642] domain1 epoch 44: val_cup_dice=0.8672 val_disc_dice=0.9573 hd=9.19 hd=6.05 asd=4.31 asd=2.49
+[01:33:09.514] domain2 epoch 44: val_cup_dice=0.8265 val_disc_dice=0.8824 hd=7.56 hd=9.20 asd=3.79 asd=5.49
+[01:33:16.130] domain3 epoch 44: val_cup_dice=0.8653 val_disc_dice=0.9608 hd=6.60 hd=4.30 asd=3.12 asd=1.83
+[01:33:22.780] domain4 epoch 44: val_cup_dice=0.8753 val_disc_dice=0.9510 hd=4.46 hd=5.10 asd=2.06 asd=2.07
+[01:33:22.781] epoch 44: avg val_cup_dice=0.8586 val_disc_dice=0.9379 DSDV=0.0006
+[01:33:28.562] [val] epoch 44 iter 22000 student mean_dice=0.9083 n=32 empty_gt=0 dice_cup=0.8589 hd95_cup=6.74 asd_cup=3.05 dice_disc=0.9576 hd95_disc=4.55 asd_disc=1.99 split_sha256=29270686ae2af93e
+[01:33:28.563] [val] epoch 44 iter 22000 ema mean_dice=0.9087 n=32 empty_gt=0 dice_cup=0.8602 hd95_cup=6.67 asd_cup=3.03 dice_disc=0.9571 hd95_disc=4.61 asd_disc=2.01 split_sha256=29270686ae2af93e
+[01:33:28.563] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:33:39.152] Testing SWAD (snapshots=121)...
+[01:33:43.536] domain1 epoch 44: val_cup_dice=0.8395 val_disc_dice=0.9516 hd=11.23 hd=6.41 asd=5.21 asd=2.82
+[01:33:48.301] domain2 epoch 44: val_cup_dice=0.8087 val_disc_dice=0.8578 hd=8.12 hd=10.65 asd=4.17 asd=6.37
+[01:33:55.586] domain3 epoch 44: val_cup_dice=0.8627 val_disc_dice=0.9596 hd=6.63 hd=4.70 asd=3.18 asd=1.93
+[01:34:02.012] domain4 epoch 44: val_cup_dice=0.8697 val_disc_dice=0.9492 hd=6.19 hd=5.41 asd=2.72 asd=2.06
+[01:34:02.013] epoch 44: avg val_cup_dice=0.8452 val_disc_dice=0.9295 DSDV=0.0010
+[01:34:02.516] [epoch 44] student_avg=0.8975  ema_avg=0.8982  best_avg=0.8985 @ iter 21000  swad_best=0.8874 @ iter 22000  best_DSDV=0.0005
+[01:40:23.973] iter 22500: loss=0.0589, sup=0.0244, unsup=0.0670, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1083.45
+[01:40:23.977] [accept] iter 22500: d1:share=0.9723,prec=1.0000,px=6385349 d2:share=0.9666,prec=1.0000,px=14108676 d3:share=0.9847,prec=1.0000,px=38328773 d4:share=0.9915,prec=1.0000,px=44762119
+[01:40:23.978] Testing student...
+[01:40:28.189] domain1 epoch 45: val_cup_dice=0.8586 val_disc_dice=0.9590 hd=9.75 hd=5.81 asd=4.56 asd=2.38
+[01:40:33.346] domain2 epoch 45: val_cup_dice=0.8251 val_disc_dice=0.8768 hd=7.30 hd=9.75 asd=3.72 asd=5.71
+[01:40:39.959] domain3 epoch 45: val_cup_dice=0.8643 val_disc_dice=0.9609 hd=6.51 hd=4.27 asd=3.06 asd=1.81
+[01:40:46.458] domain4 epoch 45: val_cup_dice=0.8786 val_disc_dice=0.9541 hd=4.25 hd=4.81 asd=1.98 asd=1.99
+[01:40:46.459] epoch 45: avg val_cup_dice=0.8567 val_disc_dice=0.9377 DSDV=0.0007
+[01:40:46.461] Testing EMA teacher...
+[01:40:50.709] domain1 epoch 45: val_cup_dice=0.8640 val_disc_dice=0.9575 hd=9.45 hd=6.00 asd=4.41 asd=2.47
+[01:40:55.578] domain2 epoch 45: val_cup_dice=0.8250 val_disc_dice=0.8762 hd=7.42 hd=9.80 asd=3.73 asd=5.74
+[01:41:02.446] domain3 epoch 45: val_cup_dice=0.8634 val_disc_dice=0.9608 hd=6.59 hd=4.25 asd=3.10 asd=1.81
+[01:41:09.236] domain4 epoch 45: val_cup_dice=0.8705 val_disc_dice=0.9518 hd=4.50 hd=5.00 asd=2.09 asd=2.15
+[01:41:09.238] epoch 45: avg val_cup_dice=0.8557 val_disc_dice=0.9366 DSDV=0.0007
+[01:41:15.035] [val] epoch 45 iter 22500 student mean_dice=0.9063 n=32 empty_gt=0 dice_cup=0.8546 hd95_cup=6.76 asd_cup=3.11 dice_disc=0.9579 hd95_disc=4.57 asd_disc=1.97 split_sha256=29270686ae2af93e
+[01:41:15.035] [val] epoch 45 iter 22500 ema mean_dice=0.9057 n=32 empty_gt=0 dice_cup=0.8544 hd95_cup=6.76 asd_cup=3.12 dice_disc=0.9570 hd95_disc=4.66 asd_disc=2.01 split_sha256=29270686ae2af93e
+[01:41:15.035] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:41:25.716] Testing SWAD (snapshots=126)...
+[01:41:30.051] domain1 epoch 45: val_cup_dice=0.8406 val_disc_dice=0.9519 hd=11.18 hd=6.38 asd=5.17 asd=2.81
+[01:41:34.777] domain2 epoch 45: val_cup_dice=0.8142 val_disc_dice=0.8644 hd=7.91 hd=10.36 asd=4.08 asd=6.20
+[01:41:41.326] domain3 epoch 45: val_cup_dice=0.8629 val_disc_dice=0.9597 hd=6.60 hd=4.67 asd=3.17 asd=1.90
+[01:41:47.748] domain4 epoch 45: val_cup_dice=0.8710 val_disc_dice=0.9498 hd=6.13 hd=5.33 asd=2.63 asd=2.00
+[01:41:47.749] epoch 45: avg val_cup_dice=0.8472 val_disc_dice=0.9314 DSDV=0.0009
+[01:41:48.294] [epoch 45] student_avg=0.8972  ema_avg=0.8962  best_avg=0.8985 @ iter 21000  swad_best=0.8893 @ iter 22500  best_DSDV=0.0005
+[01:48:11.856] iter 23000: loss=0.0581, sup=0.0238, unsup=0.0668, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1098.70
+[01:48:11.857] [accept] iter 23000: d1:share=0.9709,prec=1.0000,px=7264518 d2:share=0.9665,prec=1.0000,px=13969328 d3:share=0.9848,prec=1.0000,px=37838139 d4:share=0.9909,prec=1.0000,px=44779591
+[01:48:11.857] Testing student...
+[01:48:16.141] domain1 epoch 46: val_cup_dice=0.8611 val_disc_dice=0.9622 hd=9.71 hd=5.32 asd=4.50 asd=2.19
+[01:48:21.208] domain2 epoch 46: val_cup_dice=0.8336 val_disc_dice=0.8906 hd=7.21 hd=8.61 asd=3.52 asd=5.15
+[01:48:28.195] domain3 epoch 46: val_cup_dice=0.8625 val_disc_dice=0.9606 hd=6.64 hd=4.27 asd=3.10 asd=1.82
+[01:48:34.241] domain4 epoch 46: val_cup_dice=0.8757 val_disc_dice=0.9534 hd=4.37 hd=4.86 asd=2.03 asd=1.99
+[01:48:34.242] epoch 46: avg val_cup_dice=0.8582 val_disc_dice=0.9417 DSDV=0.0005
+[01:48:34.243] Testing EMA teacher...
+[01:48:38.241] domain1 epoch 46: val_cup_dice=0.8610 val_disc_dice=0.9618 hd=9.66 hd=5.43 asd=4.50 asd=2.21
+[01:48:42.961] domain2 epoch 46: val_cup_dice=0.8313 val_disc_dice=0.8906 hd=7.28 hd=8.83 asd=3.60 asd=5.16
+[01:48:49.467] domain3 epoch 46: val_cup_dice=0.8636 val_disc_dice=0.9607 hd=6.63 hd=4.32 asd=3.08 asd=1.82
+[01:48:55.920] domain4 epoch 46: val_cup_dice=0.8750 val_disc_dice=0.9525 hd=4.40 hd=4.89 asd=2.04 asd=1.99
+[01:48:55.921] epoch 46: avg val_cup_dice=0.8578 val_disc_dice=0.9414 DSDV=0.0005
+[01:49:02.436] [val] epoch 46 iter 23000 student mean_dice=0.9065 n=32 empty_gt=0 dice_cup=0.8555 hd95_cup=6.76 asd_cup=3.09 dice_disc=0.9576 hd95_disc=4.46 asd_disc=1.99 split_sha256=29270686ae2af93e
+[01:49:02.436] [val] epoch 46 iter 23000 ema mean_dice=0.9067 n=32 empty_gt=0 dice_cup=0.8552 hd95_cup=6.83 asd_cup=3.11 dice_disc=0.9582 hd95_disc=4.46 asd_disc=1.96 split_sha256=29270686ae2af93e
+[01:49:02.436] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:49:10.474] Testing SWAD (snapshots=131)...
+[01:49:15.218] domain1 epoch 46: val_cup_dice=0.8421 val_disc_dice=0.9523 hd=11.03 hd=6.34 asd=5.13 asd=2.78
+[01:49:20.227] domain2 epoch 46: val_cup_dice=0.8111 val_disc_dice=0.8612 hd=8.00 hd=10.51 asd=4.13 asd=6.28
+[01:49:27.208] domain3 epoch 46: val_cup_dice=0.8630 val_disc_dice=0.9598 hd=6.62 hd=4.28 asd=3.17 asd=1.87
+[01:49:33.389] domain4 epoch 46: val_cup_dice=0.8720 val_disc_dice=0.9499 hd=4.64 hd=4.05 asd=2.33 asd=1.84
+[01:49:33.390] epoch 46: avg val_cup_dice=0.8471 val_disc_dice=0.9308 DSDV=0.0010
+[01:49:33.391] [epoch 46] student_avg=0.9000  ema_avg=0.8996  best_avg=0.9000 @ iter 23000  swad_best=0.8893 @ iter 22500  best_DSDV=0.0005
+[01:55:45.075] iter 23500: loss=0.0570, sup=0.0237, unsup=0.0646, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1111.85
+[01:55:45.076] [accept] iter 23500: d1:share=0.9706,prec=1.0000,px=7114318 d2:share=0.9673,prec=1.0000,px=14001981 d3:share=0.9846,prec=1.0000,px=37705716 d4:share=0.9908,prec=1.0000,px=44776774
+[01:55:45.077] Testing student...
+[01:55:49.321] domain1 epoch 47: val_cup_dice=0.8622 val_disc_dice=0.9587 hd=9.77 hd=6.02 asd=4.46 asd=2.41
+[01:55:54.516] domain2 epoch 47: val_cup_dice=0.8377 val_disc_dice=0.8893 hd=7.11 hd=8.71 asd=3.48 asd=5.24
+[01:56:00.630] domain3 epoch 47: val_cup_dice=0.8608 val_disc_dice=0.9604 hd=6.68 hd=4.31 asd=3.13 asd=1.83
+[01:56:06.672] domain4 epoch 47: val_cup_dice=0.8688 val_disc_dice=0.9519 hd=4.62 hd=4.94 asd=2.13 asd=2.13
+[01:56:06.673] epoch 47: avg val_cup_dice=0.8574 val_disc_dice=0.9401 DSDV=0.0004
+[01:56:06.674] Testing EMA teacher...
+[01:56:11.196] domain1 epoch 47: val_cup_dice=0.8621 val_disc_dice=0.9591 hd=9.75 hd=5.87 asd=4.47 asd=2.38
+[01:56:16.181] domain2 epoch 47: val_cup_dice=0.8357 val_disc_dice=0.8905 hd=7.22 hd=8.57 asd=3.53 asd=5.18
+[01:56:22.933] domain3 epoch 47: val_cup_dice=0.8619 val_disc_dice=0.9602 hd=6.69 hd=4.33 asd=3.13 asd=1.85
+[01:56:29.138] domain4 epoch 47: val_cup_dice=0.8704 val_disc_dice=0.9518 hd=4.55 hd=4.92 asd=2.11 asd=2.18
+[01:56:29.139] epoch 47: avg val_cup_dice=0.8575 val_disc_dice=0.9404 DSDV=0.0004
+[01:56:34.501] [val] epoch 47 iter 23500 student mean_dice=0.9060 n=32 empty_gt=0 dice_cup=0.8546 hd95_cup=6.79 asd_cup=3.11 dice_disc=0.9574 hd95_disc=4.51 asd_disc=2.01 split_sha256=29270686ae2af93e
+[01:56:34.501] [val] epoch 47 iter 23500 ema mean_dice=0.9074 n=32 empty_gt=0 dice_cup=0.8573 hd95_cup=6.67 asd_cup=3.07 dice_disc=0.9575 hd95_disc=4.54 asd_disc=2.01 split_sha256=29270686ae2af93e
+[01:56:34.501] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[01:56:43.785] Testing SWAD (snapshots=136)...
+[01:56:48.353] domain1 epoch 47: val_cup_dice=0.8428 val_disc_dice=0.9522 hd=11.01 hd=6.36 asd=5.11 asd=2.79
+[01:56:53.226] domain2 epoch 47: val_cup_dice=0.8143 val_disc_dice=0.8636 hd=7.89 hd=10.38 asd=4.07 asd=6.22
+[01:57:00.349] domain3 epoch 47: val_cup_dice=0.8631 val_disc_dice=0.9598 hd=6.62 hd=4.68 asd=3.16 asd=1.92
+[01:57:07.292] domain4 epoch 47: val_cup_dice=0.8711 val_disc_dice=0.9499 hd=6.13 hd=5.29 asd=2.69 asd=2.03
+[01:57:07.293] epoch 47: avg val_cup_dice=0.8478 val_disc_dice=0.9314 DSDV=0.0009
+[01:57:07.938] [epoch 47] student_avg=0.8987  ema_avg=0.8989  best_avg=0.9000 @ iter 23000  swad_best=0.8896 @ iter 23500  best_DSDV=0.0004
+[02:03:24.413] iter 24000: loss=0.0564, sup=0.0232, unsup=0.0645, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1121.87
+[02:03:24.415] [accept] iter 24000: d1:share=0.9736,prec=1.0000,px=6955431 d2:share=0.9675,prec=1.0000,px=13901760 d3:share=0.9854,prec=1.0000,px=36686643 d4:share=0.9911,prec=1.0000,px=46272107
+[02:03:24.415] Testing student...
+[02:03:29.247] domain1 epoch 48: val_cup_dice=0.8706 val_disc_dice=0.9607 hd=9.14 hd=5.62 asd=4.18 asd=2.27
+[02:03:34.260] domain2 epoch 48: val_cup_dice=0.8382 val_disc_dice=0.8843 hd=7.07 hd=9.21 asd=3.45 asd=5.37
+[02:03:41.072] domain3 epoch 48: val_cup_dice=0.8662 val_disc_dice=0.9603 hd=6.50 hd=4.26 asd=3.03 asd=1.83
+[02:03:47.573] domain4 epoch 48: val_cup_dice=0.8807 val_disc_dice=0.9534 hd=4.22 hd=3.86 asd=1.97 asd=1.68
+[02:03:47.574] epoch 48: avg val_cup_dice=0.8639 val_disc_dice=0.9397 DSDV=0.0005
+[02:03:47.575] Testing EMA teacher...
+[02:03:52.272] domain1 epoch 48: val_cup_dice=0.8723 val_disc_dice=0.9604 hd=8.88 hd=5.67 asd=4.13 asd=2.30
+[02:03:57.258] domain2 epoch 48: val_cup_dice=0.8322 val_disc_dice=0.8845 hd=7.44 hd=9.07 asd=3.64 asd=5.36
+[02:04:03.882] domain3 epoch 48: val_cup_dice=0.8652 val_disc_dice=0.9602 hd=6.58 hd=4.30 asd=3.07 asd=1.83
+[02:04:10.543] domain4 epoch 48: val_cup_dice=0.8780 val_disc_dice=0.9525 hd=4.29 hd=4.87 asd=2.00 asd=1.96
+[02:04:10.544] epoch 48: avg val_cup_dice=0.8619 val_disc_dice=0.9394 DSDV=0.0006
+[02:04:16.637] [val] epoch 48 iter 24000 student mean_dice=0.9070 n=32 empty_gt=0 dice_cup=0.8559 hd95_cup=6.74 asd_cup=3.09 dice_disc=0.9581 hd95_disc=4.45 asd_disc=1.96 split_sha256=29270686ae2af93e
+[02:04:16.638] [val] epoch 48 iter 24000 ema mean_dice=0.9067 n=32 empty_gt=0 dice_cup=0.8560 hd95_cup=6.82 asd_cup=3.10 dice_disc=0.9574 hd95_disc=4.54 asd_disc=1.98 split_sha256=29270686ae2af93e
+[02:04:16.638] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:04:27.513] Testing SWAD (snapshots=141)...
+[02:04:31.998] domain1 epoch 48: val_cup_dice=0.8437 val_disc_dice=0.9527 hd=10.95 hd=6.32 asd=5.08 asd=2.76
+[02:04:36.770] domain2 epoch 48: val_cup_dice=0.8164 val_disc_dice=0.8670 hd=7.83 hd=10.25 asd=4.02 asd=6.10
+[02:04:43.654] domain3 epoch 48: val_cup_dice=0.8631 val_disc_dice=0.9598 hd=6.60 hd=4.28 asd=3.16 asd=1.86
+[02:04:50.077] domain4 epoch 48: val_cup_dice=0.8719 val_disc_dice=0.9501 hd=6.01 hd=4.04 asd=2.34 asd=1.84
+[02:04:50.078] epoch 48: avg val_cup_dice=0.8488 val_disc_dice=0.9324 DSDV=0.0008
+[02:04:50.500] [epoch 48] student_avg=0.9018  ema_avg=0.9007  best_avg=0.9018 @ iter 24000  swad_best=0.8906 @ iter 24000  best_DSDV=0.0005
+[02:11:14.019] iter 24500: loss=0.0565, sup=0.0229, unsup=0.0653, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1133.54
+[02:11:14.024] [accept] iter 24500: d1:share=0.9744,prec=1.0000,px=6751301 d2:share=0.9670,prec=1.0000,px=13686427 d3:share=0.9845,prec=1.0000,px=39006827 d4:share=0.9909,prec=1.0000,px=44535569
+[02:11:14.025] Testing student...
+[02:11:18.486] domain1 epoch 49: val_cup_dice=0.8660 val_disc_dice=0.9617 hd=9.21 hd=5.47 asd=4.35 asd=2.21
+[02:11:23.523] domain2 epoch 49: val_cup_dice=0.8333 val_disc_dice=0.8888 hd=7.24 hd=8.83 asd=3.58 asd=5.15
+[02:11:30.356] domain3 epoch 49: val_cup_dice=0.8659 val_disc_dice=0.9600 hd=6.46 hd=4.31 asd=3.05 asd=1.84
+[02:11:37.022] domain4 epoch 49: val_cup_dice=0.8777 val_disc_dice=0.9522 hd=4.32 hd=5.00 asd=2.02 asd=2.03
+[02:11:37.024] epoch 49: avg val_cup_dice=0.8607 val_disc_dice=0.9407 DSDV=0.0005
+[02:11:37.025] Testing EMA teacher...
+[02:11:41.510] domain1 epoch 49: val_cup_dice=0.8653 val_disc_dice=0.9611 hd=9.25 hd=5.58 asd=4.37 asd=2.25
+[02:11:46.428] domain2 epoch 49: val_cup_dice=0.8346 val_disc_dice=0.8858 hd=7.28 hd=9.11 asd=3.57 asd=5.31
+[02:11:53.112] domain3 epoch 49: val_cup_dice=0.8657 val_disc_dice=0.9605 hd=6.51 hd=4.27 asd=3.05 asd=1.83
+[02:11:59.588] domain4 epoch 49: val_cup_dice=0.8794 val_disc_dice=0.9526 hd=4.26 hd=4.98 asd=2.00 asd=2.06
+[02:11:59.589] epoch 49: avg val_cup_dice=0.8613 val_disc_dice=0.9400 DSDV=0.0005
+[02:12:04.713] [val] epoch 49 iter 24500 student mean_dice=0.9076 n=32 empty_gt=0 dice_cup=0.8576 hd95_cup=6.65 asd_cup=3.05 dice_disc=0.9575 hd95_disc=4.49 asd_disc=1.98 split_sha256=29270686ae2af93e
+[02:12:04.713] [val] epoch 49 iter 24500 ema mean_dice=0.9073 n=32 empty_gt=0 dice_cup=0.8571 hd95_cup=6.68 asd_cup=3.07 dice_disc=0.9575 hd95_disc=4.54 asd_disc=1.99 split_sha256=29270686ae2af93e
+[02:12:04.713] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:12:14.145] Testing SWAD (snapshots=146)...
+[02:12:18.235] domain1 epoch 49: val_cup_dice=0.8442 val_disc_dice=0.9527 hd=10.89 hd=6.32 asd=5.06 asd=2.76
+[02:12:22.997] domain2 epoch 49: val_cup_dice=0.8148 val_disc_dice=0.8655 hd=7.83 hd=10.33 asd=4.04 asd=6.14
+[02:12:29.765] domain3 epoch 49: val_cup_dice=0.8631 val_disc_dice=0.9599 hd=6.62 hd=4.29 asd=3.16 asd=1.86
+[02:12:35.961] domain4 epoch 49: val_cup_dice=0.8725 val_disc_dice=0.9505 hd=6.07 hd=4.01 asd=2.42 asd=1.87
+[02:12:35.962] epoch 49: avg val_cup_dice=0.8487 val_disc_dice=0.9321 DSDV=0.0009
+[02:12:35.963] [epoch 49] student_avg=0.9007  ema_avg=0.9006  best_avg=0.9018 @ iter 24000  swad_best=0.8906 @ iter 24000  best_DSDV=0.0005
+[02:18:59.402] iter 25000: loss=0.0551, sup=0.0228, unsup=0.0630, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1143.75
+[02:18:59.405] [accept] iter 25000: d1:share=0.9727,prec=1.0000,px=7225492 d2:share=0.9663,prec=1.0000,px=14460079 d3:share=0.9848,prec=1.0000,px=36805540 d4:share=0.9914,prec=1.0000,px=45276337
+[02:18:59.406] Testing student...
+[02:19:03.643] domain1 epoch 50: val_cup_dice=0.8648 val_disc_dice=0.9597 hd=9.74 hd=5.71 asd=4.38 asd=2.34
+[02:19:08.550] domain2 epoch 50: val_cup_dice=0.8318 val_disc_dice=0.8895 hd=7.23 hd=8.76 asd=3.56 asd=5.19
+[02:19:14.865] domain3 epoch 50: val_cup_dice=0.8649 val_disc_dice=0.9603 hd=6.54 hd=4.31 asd=3.06 asd=1.82
+[02:19:21.036] domain4 epoch 50: val_cup_dice=0.8774 val_disc_dice=0.9529 hd=4.26 hd=4.90 asd=2.02 asd=2.00
+[02:19:21.037] epoch 50: avg val_cup_dice=0.8597 val_disc_dice=0.9406 DSDV=0.0005
+[02:19:21.038] Testing EMA teacher...
+[02:19:25.423] domain1 epoch 50: val_cup_dice=0.8627 val_disc_dice=0.9597 hd=9.74 hd=5.70 asd=4.45 asd=2.34
+[02:19:30.235] domain2 epoch 50: val_cup_dice=0.8326 val_disc_dice=0.8877 hd=7.18 hd=8.87 asd=3.55 asd=5.27
+[02:19:36.985] domain3 epoch 50: val_cup_dice=0.8648 val_disc_dice=0.9606 hd=6.50 hd=4.26 asd=3.05 asd=1.81
+[02:19:43.177] domain4 epoch 50: val_cup_dice=0.8773 val_disc_dice=0.9537 hd=4.26 hd=4.81 asd=2.01 asd=1.88
+[02:19:43.178] epoch 50: avg val_cup_dice=0.8594 val_disc_dice=0.9404 DSDV=0.0005
+[02:19:48.543] [val] epoch 50 iter 25000 student mean_dice=0.9077 n=32 empty_gt=0 dice_cup=0.8571 hd95_cup=6.64 asd_cup=3.07 dice_disc=0.9584 hd95_disc=4.43 asd_disc=1.94 split_sha256=29270686ae2af93e
+[02:19:48.543] [val] epoch 50 iter 25000 ema mean_dice=0.9068 n=32 empty_gt=0 dice_cup=0.8553 hd95_cup=6.75 asd_cup=3.10 dice_disc=0.9583 hd95_disc=4.43 asd_disc=1.95 split_sha256=29270686ae2af93e
+[02:19:48.543] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:19:58.662] Testing SWAD (snapshots=151)...
+[02:20:02.998] domain1 epoch 50: val_cup_dice=0.8453 val_disc_dice=0.9530 hd=10.79 hd=6.28 asd=5.03 asd=2.74
+[02:20:07.949] domain2 epoch 50: val_cup_dice=0.8187 val_disc_dice=0.8709 hd=7.77 hd=10.14 asd=3.95 asd=5.95
+[02:20:14.318] domain3 epoch 50: val_cup_dice=0.8634 val_disc_dice=0.9600 hd=6.57 hd=4.29 asd=3.15 asd=1.85
+[02:20:20.588] domain4 epoch 50: val_cup_dice=0.8731 val_disc_dice=0.9506 hd=4.62 hd=3.99 asd=2.18 asd=1.76
+[02:20:20.589] epoch 50: avg val_cup_dice=0.8501 val_disc_dice=0.9336 DSDV=0.0008
+[02:20:21.046] [epoch 50] student_avg=0.9002  ema_avg=0.8999  best_avg=0.9018 @ iter 24000  swad_best=0.8919 @ iter 25000  best_DSDV=0.0005
+[02:26:40.034] iter 25500: loss=0.0548, sup=0.0226, unsup=0.0625, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1149.85
+[02:26:40.038] [accept] iter 25500: d1:share=0.9725,prec=1.0000,px=6619314 d2:share=0.9682,prec=1.0000,px=13623888 d3:share=0.9850,prec=1.0000,px=38456222 d4:share=0.9916,prec=1.0000,px=45089611
+[02:26:40.038] Testing student...
+[02:26:44.460] domain1 epoch 51: val_cup_dice=0.8707 val_disc_dice=0.9590 hd=9.23 hd=5.82 asd=4.19 asd=2.38
+[02:26:49.570] domain2 epoch 51: val_cup_dice=0.8347 val_disc_dice=0.8890 hd=7.18 hd=8.83 asd=3.50 asd=5.24
+[02:26:56.089] domain3 epoch 51: val_cup_dice=0.8661 val_disc_dice=0.9607 hd=6.45 hd=4.27 asd=3.05 asd=1.81
+[02:27:02.290] domain4 epoch 51: val_cup_dice=0.8784 val_disc_dice=0.9539 hd=4.33 hd=4.81 asd=2.02 asd=1.92
+[02:27:02.290] epoch 51: avg val_cup_dice=0.8625 val_disc_dice=0.9407 DSDV=0.0005
+[02:27:02.291] Testing EMA teacher...
+[02:27:06.455] domain1 epoch 51: val_cup_dice=0.8662 val_disc_dice=0.9589 hd=9.51 hd=5.90 asd=4.34 asd=2.39
+[02:27:11.478] domain2 epoch 51: val_cup_dice=0.8344 val_disc_dice=0.8879 hd=7.07 hd=8.83 asd=3.52 asd=5.29
+[02:27:18.110] domain3 epoch 51: val_cup_dice=0.8664 val_disc_dice=0.9611 hd=6.42 hd=4.27 asd=3.03 asd=1.80
+[02:27:24.464] domain4 epoch 51: val_cup_dice=0.8790 val_disc_dice=0.9536 hd=4.25 hd=4.82 asd=2.00 asd=1.92
+[02:27:24.465] epoch 51: avg val_cup_dice=0.8615 val_disc_dice=0.9404 DSDV=0.0005
+[02:27:29.556] [val] epoch 51 iter 25500 student mean_dice=0.9085 n=32 empty_gt=0 dice_cup=0.8590 hd95_cup=6.62 asd_cup=3.04 dice_disc=0.9581 hd95_disc=4.49 asd_disc=1.97 split_sha256=29270686ae2af93e
+[02:27:29.557] [val] epoch 51 iter 25500 ema mean_dice=0.9083 n=32 empty_gt=0 dice_cup=0.8586 hd95_cup=6.60 asd_cup=3.05 dice_disc=0.9580 hd95_disc=4.45 asd_disc=1.97 split_sha256=29270686ae2af93e
+[02:27:29.557] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:27:40.266] Testing SWAD (snapshots=156)...
+[02:27:44.780] domain1 epoch 51: val_cup_dice=0.8454 val_disc_dice=0.9530 hd=10.77 hd=6.31 asd=5.02 asd=2.74
+[02:27:49.608] domain2 epoch 51: val_cup_dice=0.8150 val_disc_dice=0.8651 hd=7.82 hd=10.35 asd=4.04 asd=6.16
+[02:27:56.396] domain3 epoch 51: val_cup_dice=0.8633 val_disc_dice=0.9600 hd=6.60 hd=4.28 asd=3.15 asd=1.84
+[02:28:02.994] domain4 epoch 51: val_cup_dice=0.8731 val_disc_dice=0.9509 hd=4.60 hd=3.98 asd=2.17 asd=1.75
+[02:28:02.995] epoch 51: avg val_cup_dice=0.8492 val_disc_dice=0.9322 DSDV=0.0009
+[02:28:02.996] [epoch 51] student_avg=0.9016  ema_avg=0.9009  best_avg=0.9018 @ iter 24000  swad_best=0.8919 @ iter 25000  best_DSDV=0.0005
+[02:34:22.140] iter 26000: loss=0.0541, sup=0.0224, unsup=0.0616, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1156.08
+[02:34:22.142] [accept] iter 26000: d1:share=0.9744,prec=1.0000,px=7389023 d2:share=0.9696,prec=1.0000,px=14011864 d3:share=0.9853,prec=1.0000,px=36840837 d4:share=0.9912,prec=1.0000,px=45336653
+[02:34:22.142] Testing student...
+[02:34:26.298] domain1 epoch 52: val_cup_dice=0.8593 val_disc_dice=0.9600 hd=10.05 hd=5.72 asd=4.54 asd=2.32
+[02:34:30.880] domain2 epoch 52: val_cup_dice=0.8318 val_disc_dice=0.8924 hd=7.25 hd=8.82 asd=3.58 asd=5.08
+[02:34:37.711] domain3 epoch 52: val_cup_dice=0.8641 val_disc_dice=0.9606 hd=6.54 hd=4.28 asd=3.06 asd=1.82
+[02:34:44.351] domain4 epoch 52: val_cup_dice=0.8709 val_disc_dice=0.9520 hd=4.55 hd=4.97 asd=2.11 asd=2.00
+[02:34:44.352] epoch 52: avg val_cup_dice=0.8565 val_disc_dice=0.9413 DSDV=0.0005
+[02:34:44.352] Testing EMA teacher...
+[02:34:48.936] domain1 epoch 52: val_cup_dice=0.8606 val_disc_dice=0.9612 hd=9.79 hd=5.58 asd=4.52 asd=2.25
+[02:34:54.081] domain2 epoch 52: val_cup_dice=0.8320 val_disc_dice=0.8935 hd=7.29 hd=8.73 asd=3.57 asd=5.04
+[02:35:00.735] domain3 epoch 52: val_cup_dice=0.8639 val_disc_dice=0.9604 hd=6.51 hd=4.30 asd=3.07 asd=1.83
+[02:35:07.504] domain4 epoch 52: val_cup_dice=0.8741 val_disc_dice=0.9524 hd=4.43 hd=4.92 asd=2.06 asd=1.98
+[02:35:07.505] epoch 52: avg val_cup_dice=0.8576 val_disc_dice=0.9419 DSDV=0.0005
+[02:35:13.153] [val] epoch 52 iter 26000 student mean_dice=0.9072 n=32 empty_gt=0 dice_cup=0.8564 hd95_cup=6.77 asd_cup=3.09 dice_disc=0.9580 hd95_disc=4.48 asd_disc=1.96 split_sha256=29270686ae2af93e
+[02:35:13.154] [val] epoch 52 iter 26000 ema mean_dice=0.9073 n=32 empty_gt=0 dice_cup=0.8566 hd95_cup=6.73 asd_cup=3.08 dice_disc=0.9580 hd95_disc=4.46 asd_disc=1.97 split_sha256=29270686ae2af93e
+[02:35:13.154] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:35:24.165] Testing SWAD (snapshots=161)...
+[02:35:28.534] domain1 epoch 52: val_cup_dice=0.8471 val_disc_dice=0.9532 hd=10.68 hd=6.30 asd=4.97 asd=2.73
+[02:35:33.353] domain2 epoch 52: val_cup_dice=0.8162 val_disc_dice=0.8662 hd=7.77 hd=10.30 asd=4.01 asd=6.10
+[02:35:39.720] domain3 epoch 52: val_cup_dice=0.8633 val_disc_dice=0.9601 hd=6.63 hd=4.26 asd=3.15 asd=1.84
+[02:35:46.367] domain4 epoch 52: val_cup_dice=0.8735 val_disc_dice=0.9512 hd=4.60 hd=3.95 asd=2.16 asd=1.74
+[02:35:46.369] epoch 52: avg val_cup_dice=0.8500 val_disc_dice=0.9326 DSDV=0.0009
+[02:35:46.370] [epoch 52] student_avg=0.8989  ema_avg=0.8998  best_avg=0.9018 @ iter 24000  swad_best=0.8919 @ iter 25000  best_DSDV=0.0005
+[02:42:06.928] iter 26500: loss=0.0542, sup=0.0222, unsup=0.0622, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1160.43
+[02:42:06.948] [accept] iter 26500: d1:share=0.9748,prec=1.0000,px=7052644 d2:share=0.9665,prec=1.0000,px=13884463 d3:share=0.9853,prec=1.0000,px=37868078 d4:share=0.9909,prec=1.0000,px=44600005
+[02:42:06.948] Testing student...
+[02:42:11.129] domain1 epoch 53: val_cup_dice=0.8637 val_disc_dice=0.9587 hd=9.69 hd=5.81 asd=4.41 asd=2.48
+[02:42:16.215] domain2 epoch 53: val_cup_dice=0.8346 val_disc_dice=0.8894 hd=7.17 hd=8.75 asd=3.52 asd=5.23
+[02:42:22.390] domain3 epoch 53: val_cup_dice=0.8629 val_disc_dice=0.9603 hd=6.57 hd=4.33 asd=3.09 asd=1.84
+[02:42:28.766] domain4 epoch 53: val_cup_dice=0.8773 val_disc_dice=0.9537 hd=4.40 hd=4.81 asd=2.04 asd=1.99
+[02:42:28.767] epoch 53: avg val_cup_dice=0.8596 val_disc_dice=0.9405 DSDV=0.0005
+[02:42:28.768] Testing EMA teacher...
+[02:42:32.957] domain1 epoch 53: val_cup_dice=0.8664 val_disc_dice=0.9582 hd=9.54 hd=5.87 asd=4.32 asd=2.48
+[02:42:37.817] domain2 epoch 53: val_cup_dice=0.8347 val_disc_dice=0.8877 hd=7.15 hd=8.80 asd=3.52 asd=5.30
+[02:42:44.239] domain3 epoch 53: val_cup_dice=0.8635 val_disc_dice=0.9604 hd=6.54 hd=4.28 asd=3.09 asd=1.83
+[02:42:50.720] domain4 epoch 53: val_cup_dice=0.8778 val_disc_dice=0.9537 hd=4.37 hd=4.80 asd=2.04 asd=1.99
+[02:42:50.721] epoch 53: avg val_cup_dice=0.8606 val_disc_dice=0.9400 DSDV=0.0005
+[02:42:56.256] [val] epoch 53 iter 26500 student mean_dice=0.9075 n=32 empty_gt=0 dice_cup=0.8569 hd95_cup=6.72 asd_cup=3.08 dice_disc=0.9581 hd95_disc=4.46 asd_disc=1.96 split_sha256=29270686ae2af93e
+[02:42:56.256] [val] epoch 53 iter 26500 ema mean_dice=0.9082 n=32 empty_gt=0 dice_cup=0.8584 hd95_cup=6.64 asd_cup=3.06 dice_disc=0.9580 hd95_disc=4.50 asd_disc=1.98 split_sha256=29270686ae2af93e
+[02:42:56.256] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:43:07.352] Testing SWAD (snapshots=166)...
+[02:43:11.724] domain1 epoch 53: val_cup_dice=0.8469 val_disc_dice=0.9536 hd=10.64 hd=6.23 asd=4.97 asd=2.70
+[02:43:17.044] domain2 epoch 53: val_cup_dice=0.8160 val_disc_dice=0.8675 hd=7.78 hd=10.23 asd=4.01 asd=6.06
+[02:43:24.303] domain3 epoch 53: val_cup_dice=0.8637 val_disc_dice=0.9601 hd=6.56 hd=4.25 asd=3.14 asd=1.84
+[02:43:30.946] domain4 epoch 53: val_cup_dice=0.8738 val_disc_dice=0.9510 hd=4.59 hd=3.94 asd=2.16 asd=1.74
+[02:43:30.947] epoch 53: avg val_cup_dice=0.8501 val_disc_dice=0.9330 DSDV=0.0009
+[02:43:30.948] [epoch 53] student_avg=0.9001  ema_avg=0.9003  best_avg=0.9018 @ iter 24000  swad_best=0.8919 @ iter 25000  best_DSDV=0.0005
+[02:50:28.449] iter 27000: loss=0.0527, sup=0.0220, unsup=0.0596, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1165.28
+[02:50:28.451] [accept] iter 27000: d1:share=0.9730,prec=1.0000,px=7363834 d2:share=0.9671,prec=1.0000,px=13810015 d3:share=0.9849,prec=1.0000,px=37879048 d4:share=0.9912,prec=1.0000,px=44709643
+[02:50:28.451] Testing student...
+[02:50:33.237] domain1 epoch 54: val_cup_dice=0.8677 val_disc_dice=0.9599 hd=9.44 hd=5.73 asd=4.27 asd=2.33
+[02:50:38.451] domain2 epoch 54: val_cup_dice=0.8372 val_disc_dice=0.8878 hd=7.02 hd=8.83 asd=3.48 asd=5.29
+[02:50:45.434] domain3 epoch 54: val_cup_dice=0.8649 val_disc_dice=0.9605 hd=6.45 hd=4.29 asd=3.05 asd=1.82
+[02:50:52.300] domain4 epoch 54: val_cup_dice=0.8753 val_disc_dice=0.9542 hd=4.44 hd=4.73 asd=2.05 asd=1.85
+[02:50:52.301] epoch 54: avg val_cup_dice=0.8613 val_disc_dice=0.9406 DSDV=0.0005
+[02:50:52.302] Testing EMA teacher...
+[02:50:56.899] domain1 epoch 54: val_cup_dice=0.8675 val_disc_dice=0.9595 hd=9.50 hd=5.74 asd=4.28 asd=2.35
+[02:51:01.926] domain2 epoch 54: val_cup_dice=0.8370 val_disc_dice=0.8877 hd=7.07 hd=8.84 asd=3.48 asd=5.30
+[02:51:08.706] domain3 epoch 54: val_cup_dice=0.8641 val_disc_dice=0.9605 hd=6.50 hd=4.30 asd=3.07 asd=1.83
+[02:51:15.475] domain4 epoch 54: val_cup_dice=0.8728 val_disc_dice=0.9538 hd=4.52 hd=4.79 asd=2.08 asd=1.87
+[02:51:15.476] epoch 54: avg val_cup_dice=0.8604 val_disc_dice=0.9404 DSDV=0.0005
+[02:51:20.866] [val] epoch 54 iter 27000 student mean_dice=0.9087 n=32 empty_gt=0 dice_cup=0.8594 hd95_cup=6.61 asd_cup=3.02 dice_disc=0.9580 hd95_disc=4.49 asd_disc=1.97 split_sha256=29270686ae2af93e
+[02:51:20.866] [val] epoch 54 iter 27000 ema mean_dice=0.9080 n=32 empty_gt=0 dice_cup=0.8581 hd95_cup=6.63 asd_cup=3.05 dice_disc=0.9579 hd95_disc=4.50 asd_disc=1.98 split_sha256=29270686ae2af93e
+[02:51:20.866] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:51:31.716] Testing SWAD (snapshots=171)...
+[02:51:36.422] domain1 epoch 54: val_cup_dice=0.8476 val_disc_dice=0.9537 hd=10.59 hd=6.23 asd=4.94 asd=2.70
+[02:51:41.835] domain2 epoch 54: val_cup_dice=0.8141 val_disc_dice=0.8621 hd=7.84 hd=10.38 asd=4.04 asd=6.16
+[02:51:48.988] domain3 epoch 54: val_cup_dice=0.8636 val_disc_dice=0.9602 hd=6.56 hd=4.23 asd=3.14 asd=1.83
+[02:51:56.052] domain4 epoch 54: val_cup_dice=0.8740 val_disc_dice=0.9514 hd=4.56 hd=3.93 asd=2.15 asd=1.73
+[02:51:56.054] epoch 54: avg val_cup_dice=0.8498 val_disc_dice=0.9319 DSDV=0.0009
+[02:51:56.055] [epoch 54] student_avg=0.9010  ema_avg=0.9004  best_avg=0.9018 @ iter 24000  swad_best=0.8919 @ iter 25000  best_DSDV=0.0005
+[02:58:51.126] iter 27500: loss=0.0524, sup=0.0219, unsup=0.0593, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1167.61
+[02:58:51.129] [accept] iter 27500: d1:share=0.9736,prec=1.0000,px=6635834 d2:share=0.9685,prec=1.0000,px=13834027 d3:share=0.9845,prec=1.0000,px=37561510 d4:share=0.9914,prec=1.0000,px=45348578
+[02:58:51.129] Testing student...
+[02:58:55.515] domain1 epoch 55: val_cup_dice=0.8628 val_disc_dice=0.9604 hd=9.67 hd=5.69 asd=4.45 asd=2.30
+[02:59:00.868] domain2 epoch 55: val_cup_dice=0.8345 val_disc_dice=0.8924 hd=7.19 hd=8.55 asd=3.52 asd=5.09
+[02:59:07.728] domain3 epoch 55: val_cup_dice=0.8639 val_disc_dice=0.9605 hd=6.53 hd=4.30 asd=3.06 asd=1.83
+[02:59:14.552] domain4 epoch 55: val_cup_dice=0.8718 val_disc_dice=0.9533 hd=4.52 hd=3.93 asd=2.09 asd=1.67
+[02:59:14.552] epoch 55: avg val_cup_dice=0.8583 val_disc_dice=0.9416 DSDV=0.0004
+[02:59:14.553] Testing EMA teacher...
+[02:59:18.896] domain1 epoch 55: val_cup_dice=0.8637 val_disc_dice=0.9604 hd=9.61 hd=5.69 asd=4.42 asd=2.29
+[02:59:24.260] domain2 epoch 55: val_cup_dice=0.8346 val_disc_dice=0.8924 hd=7.21 hd=8.56 asd=3.52 asd=5.09
+[02:59:31.188] domain3 epoch 55: val_cup_dice=0.8636 val_disc_dice=0.9603 hd=6.53 hd=4.31 asd=3.07 asd=1.83
+[02:59:38.245] domain4 epoch 55: val_cup_dice=0.8712 val_disc_dice=0.9529 hd=4.55 hd=4.90 asd=2.10 asd=1.86
+[02:59:38.246] epoch 55: avg val_cup_dice=0.8583 val_disc_dice=0.9415 DSDV=0.0004
+[02:59:44.028] [val] epoch 55 iter 27500 student mean_dice=0.9074 n=32 empty_gt=0 dice_cup=0.8573 hd95_cup=6.69 asd_cup=3.07 dice_disc=0.9575 hd95_disc=4.53 asd_disc=2.00 split_sha256=29270686ae2af93e
+[02:59:44.028] [val] epoch 55 iter 27500 ema mean_dice=0.9074 n=32 empty_gt=0 dice_cup=0.8573 hd95_cup=6.69 asd_cup=3.07 dice_disc=0.9574 hd95_disc=4.53 asd_disc=2.00 split_sha256=29270686ae2af93e
+[02:59:44.028] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[02:59:55.927] Testing SWAD (snapshots=176)...
+[03:00:00.479] domain1 epoch 55: val_cup_dice=0.8488 val_disc_dice=0.9536 hd=10.56 hd=6.27 asd=4.91 asd=2.70
+[03:00:05.340] domain2 epoch 55: val_cup_dice=0.8215 val_disc_dice=0.8744 hd=7.68 hd=9.84 asd=3.88 asd=5.80
+[03:00:12.062] domain3 epoch 55: val_cup_dice=0.8634 val_disc_dice=0.9601 hd=6.55 hd=4.24 asd=3.14 asd=1.84
+[03:00:18.225] domain4 epoch 55: val_cup_dice=0.8740 val_disc_dice=0.9515 hd=4.58 hd=3.92 asd=2.15 asd=1.72
+[03:00:18.226] epoch 55: avg val_cup_dice=0.8519 val_disc_dice=0.9349 DSDV=0.0007
+[03:00:18.751] [epoch 55] student_avg=0.9000  ema_avg=0.8999  best_avg=0.9018 @ iter 24000  swad_best=0.8934 @ iter 27500  best_DSDV=0.0004
+[03:06:46.704] iter 28000: loss=0.0533, sup=0.0218, unsup=0.0611, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1168.45
+[03:06:46.706] [accept] iter 28000: d1:share=0.9732,prec=1.0000,px=7050992 d2:share=0.9673,prec=1.0000,px=14535213 d3:share=0.9853,prec=1.0000,px=38051153 d4:share=0.9912,prec=1.0000,px=44553002
+[03:06:46.706] Testing student...
+[03:06:50.788] domain1 epoch 56: val_cup_dice=0.8669 val_disc_dice=0.9611 hd=9.42 hd=5.62 asd=4.31 asd=2.25
+[03:06:55.624] domain2 epoch 56: val_cup_dice=0.8345 val_disc_dice=0.8926 hd=7.18 hd=8.64 asd=3.52 asd=5.08
+[03:07:02.106] domain3 epoch 56: val_cup_dice=0.8647 val_disc_dice=0.9606 hd=6.47 hd=4.30 asd=3.05 asd=1.82
+[03:07:08.729] domain4 epoch 56: val_cup_dice=0.8781 val_disc_dice=0.9546 hd=4.34 hd=4.66 asd=2.02 asd=1.77
+[03:07:08.729] epoch 56: avg val_cup_dice=0.8611 val_disc_dice=0.9422 DSDV=0.0005
+[03:07:08.730] Testing EMA teacher...
+[03:07:12.890] domain1 epoch 56: val_cup_dice=0.8653 val_disc_dice=0.9610 hd=9.54 hd=5.63 asd=4.37 asd=2.26
+[03:07:17.443] domain2 epoch 56: val_cup_dice=0.8334 val_disc_dice=0.8927 hd=7.21 hd=8.66 asd=3.54 asd=5.07
+[03:07:24.476] domain3 epoch 56: val_cup_dice=0.8649 val_disc_dice=0.9605 hd=6.47 hd=4.30 asd=3.05 asd=1.83
+[03:07:31.034] domain4 epoch 56: val_cup_dice=0.8790 val_disc_dice=0.9546 hd=4.32 hd=3.74 asd=2.01 asd=1.62
+[03:07:31.035] epoch 56: avg val_cup_dice=0.8607 val_disc_dice=0.9422 DSDV=0.0005
+[03:07:36.418] [val] epoch 56 iter 28000 student mean_dice=0.9072 n=32 empty_gt=0 dice_cup=0.8568 hd95_cup=6.73 asd_cup=3.07 dice_disc=0.9576 hd95_disc=4.53 asd_disc=1.99 split_sha256=29270686ae2af93e
+[03:07:36.418] [val] epoch 56 iter 28000 ema mean_dice=0.9073 n=32 empty_gt=0 dice_cup=0.8571 hd95_cup=6.68 asd_cup=3.07 dice_disc=0.9575 hd95_disc=4.53 asd_disc=1.99 split_sha256=29270686ae2af93e
+[03:07:36.418] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[03:07:48.555] Testing SWAD (snapshots=181)...
+[03:07:52.948] domain1 epoch 56: val_cup_dice=0.8486 val_disc_dice=0.9539 hd=10.53 hd=6.23 asd=4.91 asd=2.68
+[03:07:57.797] domain2 epoch 56: val_cup_dice=0.8181 val_disc_dice=0.8678 hd=7.71 hd=10.29 asd=3.96 asd=6.08
+[03:08:04.236] domain3 epoch 56: val_cup_dice=0.8635 val_disc_dice=0.9601 hd=6.54 hd=4.26 asd=3.13 asd=1.84
+[03:08:10.398] domain4 epoch 56: val_cup_dice=0.8739 val_disc_dice=0.9515 hd=4.58 hd=3.91 asd=2.15 asd=1.73
+[03:08:10.399] epoch 56: avg val_cup_dice=0.8510 val_disc_dice=0.9333 DSDV=0.0008
+[03:08:10.400] [epoch 56] student_avg=0.9017  ema_avg=0.9014  best_avg=0.9018 @ iter 24000  swad_best=0.8934 @ iter 27500  best_DSDV=0.0004
+[03:14:29.863] iter 28500: loss=0.0541, sup=0.0219, unsup=0.0626, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1171.33
+[03:14:29.865] [accept] iter 28500: d1:share=0.9715,prec=1.0000,px=7157634 d2:share=0.9663,prec=1.0000,px=13706211 d3:share=0.9845,prec=1.0000,px=37737153 d4:share=0.9912,prec=1.0000,px=45827261
+[03:14:29.866] Testing student...
+[03:14:34.578] domain1 epoch 57: val_cup_dice=0.8628 val_disc_dice=0.9605 hd=9.80 hd=5.73 asd=4.45 asd=2.29
+[03:14:39.930] domain2 epoch 57: val_cup_dice=0.8371 val_disc_dice=0.8904 hd=7.06 hd=8.62 asd=3.44 asd=5.17
+[03:14:46.421] domain3 epoch 57: val_cup_dice=0.8633 val_disc_dice=0.9604 hd=6.52 hd=4.31 asd=3.07 asd=1.83
+[03:14:52.917] domain4 epoch 57: val_cup_dice=0.8725 val_disc_dice=0.9535 hd=4.53 hd=4.84 asd=2.07 asd=1.91
+[03:14:52.918] epoch 57: avg val_cup_dice=0.8590 val_disc_dice=0.9412 DSDV=0.0004
+[03:14:52.919] Testing EMA teacher...
+[03:14:57.409] domain1 epoch 57: val_cup_dice=0.8640 val_disc_dice=0.9606 hd=9.76 hd=5.70 asd=4.41 asd=2.29
+[03:15:02.097] domain2 epoch 57: val_cup_dice=0.8377 val_disc_dice=0.8904 hd=7.04 hd=8.59 asd=3.43 asd=5.17
+[03:15:08.597] domain3 epoch 57: val_cup_dice=0.8633 val_disc_dice=0.9604 hd=6.51 hd=4.29 asd=3.07 asd=1.83
+[03:15:14.685] domain4 epoch 57: val_cup_dice=0.8731 val_disc_dice=0.9536 hd=4.52 hd=4.84 asd=2.06 asd=1.91
+[03:15:14.686] epoch 57: avg val_cup_dice=0.8595 val_disc_dice=0.9413 DSDV=0.0004
+[03:15:20.022] [val] epoch 57 iter 28500 student mean_dice=0.9057 n=32 empty_gt=0 dice_cup=0.8541 hd95_cup=6.77 asd_cup=3.13 dice_disc=0.9574 hd95_disc=4.56 asd_disc=2.00 split_sha256=29270686ae2af93e
+[03:15:20.022] [val] epoch 57 iter 28500 ema mean_dice=0.9060 n=32 empty_gt=0 dice_cup=0.8546 hd95_cup=6.74 asd_cup=3.11 dice_disc=0.9575 hd95_disc=4.56 asd_disc=2.00 split_sha256=29270686ae2af93e
+[03:15:20.022] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[03:15:31.275] Testing SWAD (snapshots=186)...
+[03:15:35.819] domain1 epoch 57: val_cup_dice=0.8487 val_disc_dice=0.9542 hd=10.53 hd=6.22 asd=4.91 asd=2.67
+[03:15:40.689] domain2 epoch 57: val_cup_dice=0.8200 val_disc_dice=0.8725 hd=7.70 hd=10.07 asd=3.90 asd=5.91
+[03:15:47.190] domain3 epoch 57: val_cup_dice=0.8634 val_disc_dice=0.9601 hd=6.58 hd=4.25 asd=3.14 asd=1.83
+[03:15:53.613] domain4 epoch 57: val_cup_dice=0.8738 val_disc_dice=0.9515 hd=4.56 hd=3.93 asd=2.15 asd=1.72
+[03:15:53.615] epoch 57: avg val_cup_dice=0.8515 val_disc_dice=0.9346 DSDV=0.0007
+[03:15:53.616] [epoch 57] student_avg=0.9001  ema_avg=0.9004  best_avg=0.9018 @ iter 24000  swad_best=0.8934 @ iter 27500  best_DSDV=0.0004
+[03:22:18.045] iter 29000: loss=0.0537, sup=0.0220, unsup=0.0616, spec=0.0001, cw=0.500, w_mean=0.987, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1172.01
+[03:22:18.046] [accept] iter 29000: d1:share=0.9710,prec=1.0000,px=7504742 d2:share=0.9684,prec=1.0000,px=14179848 d3:share=0.9848,prec=1.0000,px=37357825 d4:share=0.9910,prec=1.0000,px=44833600
+[03:22:18.047] Testing student...
+[03:22:22.275] domain1 epoch 58: val_cup_dice=0.8658 val_disc_dice=0.9606 hd=9.54 hd=5.69 asd=4.34 asd=2.29
+[03:22:26.858] domain2 epoch 58: val_cup_dice=0.8359 val_disc_dice=0.8938 hd=7.11 hd=8.40 asd=3.48 asd=5.03
+[03:22:33.275] domain3 epoch 58: val_cup_dice=0.8638 val_disc_dice=0.9605 hd=6.49 hd=4.32 asd=3.06 asd=1.82
+[03:22:39.337] domain4 epoch 58: val_cup_dice=0.8777 val_disc_dice=0.9546 hd=4.35 hd=4.66 asd=2.02 asd=1.78
+[03:22:39.338] epoch 58: avg val_cup_dice=0.8608 val_disc_dice=0.9424 DSDV=0.0005
+[03:22:39.339] Testing EMA teacher...
+[03:22:43.645] domain1 epoch 58: val_cup_dice=0.8654 val_disc_dice=0.9606 hd=9.56 hd=5.69 asd=4.36 asd=2.28
+[03:22:48.471] domain2 epoch 58: val_cup_dice=0.8360 val_disc_dice=0.8939 hd=7.09 hd=8.38 asd=3.47 asd=5.02
+[03:22:54.949] domain3 epoch 58: val_cup_dice=0.8638 val_disc_dice=0.9605 hd=6.49 hd=4.32 asd=3.06 asd=1.82
+[03:23:01.031] domain4 epoch 58: val_cup_dice=0.8780 val_disc_dice=0.9546 hd=4.35 hd=4.62 asd=2.02 asd=1.72
+[03:23:01.032] epoch 58: avg val_cup_dice=0.8608 val_disc_dice=0.9424 DSDV=0.0004
+[03:23:06.275] [val] epoch 58 iter 29000 student mean_dice=0.9077 n=32 empty_gt=0 dice_cup=0.8574 hd95_cup=6.68 asd_cup=3.07 dice_disc=0.9580 hd95_disc=4.49 asd_disc=1.98 split_sha256=29270686ae2af93e
+[03:23:06.275] [val] epoch 58 iter 29000 ema mean_dice=0.9076 n=32 empty_gt=0 dice_cup=0.8573 hd95_cup=6.68 asd_cup=3.07 dice_disc=0.9580 hd95_disc=4.49 asd_disc=1.97 split_sha256=29270686ae2af93e
+[03:23:06.275] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[03:23:16.175] Testing SWAD (snapshots=191)...
+[03:23:20.489] domain1 epoch 58: val_cup_dice=0.8497 val_disc_dice=0.9544 hd=10.44 hd=6.18 asd=4.88 asd=2.66
+[03:23:25.594] domain2 epoch 58: val_cup_dice=0.8185 val_disc_dice=0.8695 hd=7.66 hd=10.21 asd=3.95 asd=5.98
+[03:23:32.032] domain3 epoch 58: val_cup_dice=0.8638 val_disc_dice=0.9603 hd=6.56 hd=4.23 asd=3.12 asd=1.83
+[03:23:38.453] domain4 epoch 58: val_cup_dice=0.8737 val_disc_dice=0.9516 hd=4.58 hd=3.91 asd=2.15 asd=1.72
+[03:23:38.454] epoch 58: avg val_cup_dice=0.8514 val_disc_dice=0.9339 DSDV=0.0008
+[03:23:38.454] [epoch 58] student_avg=0.9016  ema_avg=0.9016  best_avg=0.9018 @ iter 24000  swad_best=0.8934 @ iter 27500  best_DSDV=0.0004
+[03:29:58.667] iter 29500: loss=0.0522, sup=0.0218, unsup=0.0591, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1172.58
+[03:29:58.668] [accept] iter 29500: d1:share=0.9732,prec=1.0000,px=6956374 d2:share=0.9684,prec=1.0000,px=13847096 d3:share=0.9844,prec=1.0000,px=37796689 d4:share=0.9913,prec=1.0000,px=45592330
+[03:29:58.669] Testing student...
+[03:30:03.048] domain1 epoch 59: val_cup_dice=0.8663 val_disc_dice=0.9608 hd=9.60 hd=5.69 asd=4.33 asd=2.28
+[03:30:07.805] domain2 epoch 59: val_cup_dice=0.8370 val_disc_dice=0.8901 hd=7.19 hd=8.85 asd=3.46 asd=5.16
+[03:30:14.392] domain3 epoch 59: val_cup_dice=0.8648 val_disc_dice=0.9605 hd=6.45 hd=4.28 asd=3.05 asd=1.82
+[03:30:20.596] domain4 epoch 59: val_cup_dice=0.8740 val_disc_dice=0.9536 hd=4.48 hd=4.82 asd=2.06 asd=1.87
+[03:30:20.597] epoch 59: avg val_cup_dice=0.8605 val_disc_dice=0.9413 DSDV=0.0005
+[03:30:20.598] Testing EMA teacher...
+[03:30:24.699] domain1 epoch 59: val_cup_dice=0.8665 val_disc_dice=0.9609 hd=9.59 hd=5.68 asd=4.32 asd=2.27
+[03:30:29.104] domain2 epoch 59: val_cup_dice=0.8371 val_disc_dice=0.8902 hd=7.19 hd=8.84 asd=3.46 asd=5.16
+[03:30:35.508] domain3 epoch 59: val_cup_dice=0.8648 val_disc_dice=0.9605 hd=6.46 hd=4.28 asd=3.05 asd=1.82
+[03:30:41.895] domain4 epoch 59: val_cup_dice=0.8740 val_disc_dice=0.9535 hd=4.47 hd=4.82 asd=2.06 asd=1.87
+[03:30:41.896] epoch 59: avg val_cup_dice=0.8606 val_disc_dice=0.9413 DSDV=0.0005
+[03:30:46.895] [val] epoch 59 iter 29500 student mean_dice=0.9076 n=32 empty_gt=0 dice_cup=0.8578 hd95_cup=6.61 asd_cup=3.06 dice_disc=0.9575 hd95_disc=4.55 asd_disc=2.00 split_sha256=29270686ae2af93e
+[03:30:46.895] [val] epoch 59 iter 29500 ema mean_dice=0.9076 n=32 empty_gt=0 dice_cup=0.8578 hd95_cup=6.61 asd_cup=3.06 dice_disc=0.9575 hd95_disc=4.56 asd_disc=2.00 split_sha256=29270686ae2af93e
+[03:30:46.895] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[03:30:57.984] Testing SWAD (snapshots=196)...
+[03:31:02.128] domain1 epoch 59: val_cup_dice=0.8504 val_disc_dice=0.9541 hd=10.40 hd=6.22 asd=4.86 asd=2.67
+[03:31:06.946] domain2 epoch 59: val_cup_dice=0.8219 val_disc_dice=0.8739 hd=7.67 hd=9.92 asd=3.87 asd=5.82
+[03:31:13.588] domain3 epoch 59: val_cup_dice=0.8636 val_disc_dice=0.9603 hd=6.54 hd=4.24 asd=3.12 asd=1.83
+[03:31:20.103] domain4 epoch 59: val_cup_dice=0.8740 val_disc_dice=0.9520 hd=4.56 hd=3.88 asd=2.15 asd=1.71
+[03:31:20.104] epoch 59: avg val_cup_dice=0.8525 val_disc_dice=0.9351 DSDV=0.0007
+[03:31:20.677] [epoch 59] student_avg=0.9009  ema_avg=0.9009  best_avg=0.9018 @ iter 24000  swad_best=0.8938 @ iter 29500  best_DSDV=0.0004
+[03:37:44.705] iter 30000: loss=0.0523, sup=0.0218, unsup=0.0592, spec=0.0001, cw=0.500, w_mean=0.988, w_min=0.000, U_ale=0.000, U_epi=0.003, U_dom=0.001, S_mean=1172.59
+[03:37:44.708] [accept] iter 30000: d1:share=0.9715,prec=1.0000,px=7174114 d2:share=0.9682,prec=1.0000,px=13713605 d3:share=0.9849,prec=1.0000,px=37673816 d4:share=0.9913,prec=1.0000,px=45024016
+[03:37:44.708] Testing student...
+[03:37:48.901] domain1 epoch 60: val_cup_dice=0.8666 val_disc_dice=0.9599 hd=9.52 hd=5.83 asd=4.32 asd=2.33
+[03:37:53.753] domain2 epoch 60: val_cup_dice=0.8356 val_disc_dice=0.8902 hd=7.15 hd=8.76 asd=3.49 asd=5.17
+[03:38:00.219] domain3 epoch 60: val_cup_dice=0.8645 val_disc_dice=0.9607 hd=6.47 hd=4.28 asd=3.06 asd=1.82
+[03:38:06.577] domain4 epoch 60: val_cup_dice=0.8753 val_disc_dice=0.9541 hd=4.44 hd=4.72 asd=2.05 asd=1.85
+[03:38:06.578] epoch 60: avg val_cup_dice=0.8605 val_disc_dice=0.9412 DSDV=0.0005
+[03:38:06.579] Testing EMA teacher...
+[03:38:10.626] domain1 epoch 60: val_cup_dice=0.8666 val_disc_dice=0.9599 hd=9.53 hd=5.82 asd=4.32 asd=2.33
+[03:38:15.357] domain2 epoch 60: val_cup_dice=0.8357 val_disc_dice=0.8902 hd=7.15 hd=8.76 asd=3.49 asd=5.17
+[03:38:21.760] domain3 epoch 60: val_cup_dice=0.8645 val_disc_dice=0.9607 hd=6.47 hd=4.28 asd=3.06 asd=1.82
+[03:38:28.258] domain4 epoch 60: val_cup_dice=0.8753 val_disc_dice=0.9542 hd=4.44 hd=4.72 asd=2.05 asd=1.85
+[03:38:28.259] epoch 60: avg val_cup_dice=0.8605 val_disc_dice=0.9412 DSDV=0.0005
+[03:38:33.520] [val] epoch 60 iter 30000 student mean_dice=0.9076 n=32 empty_gt=0 dice_cup=0.8575 hd95_cup=6.71 asd_cup=3.06 dice_disc=0.9576 hd95_disc=4.51 asd_disc=1.99 split_sha256=29270686ae2af93e
+[03:38:33.520] [val] epoch 60 iter 30000 ema mean_dice=0.9076 n=32 empty_gt=0 dice_cup=0.8575 hd95_cup=6.71 asd_cup=3.06 dice_disc=0.9576 hd95_disc=4.51 asd_disc=1.99 split_sha256=29270686ae2af93e
+[03:38:33.520] [val] best_val=0.9110 @ iter 14500 (epoch 29)
+[03:38:43.834] Testing SWAD (snapshots=201)...
+[03:38:48.154] domain1 epoch 60: val_cup_dice=0.8511 val_disc_dice=0.9547 hd=10.33 hd=6.17 asd=4.83 asd=2.63
+[03:38:53.119] domain2 epoch 60: val_cup_dice=0.8185 val_disc_dice=0.8698 hd=7.66 hd=10.20 asd=3.95 asd=5.97
+[03:38:59.716] domain3 epoch 60: val_cup_dice=0.8639 val_disc_dice=0.9603 hd=6.57 hd=4.22 asd=3.12 asd=1.83
+[03:39:06.252] domain4 epoch 60: val_cup_dice=0.8740 val_disc_dice=0.9516 hd=4.55 hd=3.91 asd=2.15 asd=1.72
+[03:39:06.253] epoch 60: avg val_cup_dice=0.8519 val_disc_dice=0.9341 DSDV=0.0008
+[03:39:06.254] [epoch 60] student_avg=0.9009  ema_avg=0.9009  best_avg=0.9018 @ iter 24000  swad_best=0.8938 @ iter 29500  best_DSDV=0.0004
+[03:39:06.282] ============================================================
+[03:39:06.282] TRAINING COMPLETE — FourierFuse v16 summary
+[03:39:06.282]   Best avg dice (student): 0.901808 at iter 24000
+[03:39:06.282]   Best cup dice: 0.863921
+[03:39:06.283]   Best disc dice: 0.942366
+[03:39:06.283]   Best DSDV: 0.000439
+[03:39:06.283]   Best val dice (student, validation images): 0.911045 at iter 14500 (epoch 29); test avg dice there: 0.887922
+[03:39:06.283]     [val-best] d1 cup: Dice=0.827412, HD95=12.4601, ASD=5.6392
+[03:39:06.283]     [val-best] d1 disc: Dice=0.949632, HD95=6.6410, ASD=2.9556
+[03:39:06.283]     [val-best] d2 cup: Dice=0.811655, HD95=8.1615, ASD=4.1202
+[03:39:06.284]     [val-best] d2 disc: Dice=0.860449, HD95=10.5980, ASD=6.4164
+[03:39:06.284]     [val-best] d3 cup: Dice=0.863697, HD95=6.6534, ASD=3.1682
+[03:39:06.284]     [val-best] d3 disc: Dice=0.960366, HD95=4.2993, ASD=1.8366
+[03:39:06.284]     [val-best] d4 cup: Dice=0.875210, HD95=4.5670, ASD=2.1058
+[03:39:06.284]     [val-best] d4 disc: Dice=0.954954, HD95=3.8088, ASD=1.6040
+[03:39:06.284]   Best SWAD dice: 0.893762 at iter 29500
+[03:39:06.284]   SWAD - student best delta: -0.008046
+[03:39:06.285]   --- Per-domain metrics at best avg dice (iter 24000) ---
+[03:39:06.285]     Domain 1 — cup: Dice=0.870605, HD95=9.1384, ASD=4.1792
+[03:39:06.285]     Domain 1 — disc: Dice=0.960744, HD95=5.6212, ASD=2.2704
+[03:39:06.285]     Domain 2 — cup: Dice=0.838189, HD95=7.0701, ASD=3.4461
+[03:39:06.285]     Domain 2 — disc: Dice=0.884346, HD95=9.2129, ASD=5.3678
+[03:39:06.285]     Domain 3 — cup: Dice=0.866176, HD95=6.4966, ASD=3.0306
+[03:39:06.286]     Domain 3 — disc: Dice=0.960319, HD95=4.2581, ASD=1.8268
+[03:39:06.286]     Domain 4 — cup: Dice=0.880715, HD95=4.2208, ASD=1.9659
+[03:39:06.286]     Domain 4 — disc: Dice=0.953370, HD95=3.8634, ASD=1.6760
+[03:39:06.286] ============================================================

@@ -180,7 +180,7 @@ def main():
         rows.append(("Fundus (optic cup)", pick_informative_slice(m, ld, "fundus", want_cup=True)))
 
     rows = [(t, p) for t, p in rows if p is not None]
-    assert rows, "no slices found; check ckpt/root/domain args"
+    assert rows, "no slices found; check ckpt<server> args"
 
     fig, axes = plt.subplots(len(rows), 5, figsize=(13, 2.7 * len(rows)))
     if len(rows) == 1:

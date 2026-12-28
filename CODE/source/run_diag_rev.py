@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 run_diag_rev.py — phase D driver (inference-only diagnostics), run from
-/opt/data/private/SynFoC/source after the training phases (or right away on
+<server>/SynFoC/source after the training phases (or right away on
 the existing checkpoints).
 
   python run_diag_rev.py inventory                 # lists every best_student.pth it can find
@@ -17,10 +17,10 @@ overwritten unless --force (provenance stays attached to the first run).
 import argparse, glob, json, os, re, subprocess, sys, time
 
 SEARCH = ['../model/*/train_fourierfuse_v16/*/best_student.pth',
-          '/opt/data/private/checkpoints/**/best_student.pth']
+          '<server>/**/best_student.pth']
 DS_FROM_PATH = [('/prostate/', 'prostate'), ('/fundus/', 'fundus'), ('/MNMS/', 'MNMS'), ('/BUSI/', 'BUSI'),
                 ('prostate', 'prostate'), ('fundus', 'fundus'), ('mnms', 'MNMS'), ('busi', 'BUSI')]
-NII_ROOT = '/opt/data/private/data/Prostate_nii'
+NII_ROOT = '<server>/data/Prostate_nii'
 
 
 def find_ckpts():
@@ -75,7 +75,7 @@ def main():
         # so renamed/relocated checkpoints (e.g. the seed-split adaptive_cmp_prostate_*
         # runs, absent from the S01 inventory) can be found and mapped by hand.
         others = []
-        for pat in ('/opt/data/private/checkpoints/**/*.pth', '/opt/data/private/checkpoints/**/*.pt',
+        for pat in ('<server>/**/*.pth', '<server>/**/*.pt',
                     '../model/**/*.pth', '../../checkpoints/**/*.pth'):
             for f in sorted(glob.glob(pat, recursive=True)):
                 f = os.path.abspath(f)
@@ -85,7 +85,7 @@ def main():
         print(f"[inventory] {len(others)} other .pth files (not named best_student.pth):")
         for r in others[:200]:
             print(f"   {r['size_mb']:7.1f}MB  {r['path']}")
-        for root in ('/opt/data/private/checkpoints', '../model'):
+        for root in ('<server>/private/checkpoints', '../model'):
             print(f"[inventory] top-level of {root}: {sorted(os.listdir(root))[:60] if os.path.isdir(root) else 'MISSING'}")
     elif a.cmd == 'spacing':
         sh(f"python prostate_spacing_index.py --nii_root {NII_ROOT} --png_root ../../data/ProstateSlice "

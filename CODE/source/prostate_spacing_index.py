@@ -18,7 +18,7 @@ Per site it also reports the modal (crop, orientation) and the fraction of
 PNGs agreeing with it: a real preprocessing pipeline gives one mode with
 agreement close to 1.0; anything else is reported, not papered over (R-29).
 
-  python prostate_spacing_index.py --nii_root /opt/data/private/data/Prostate_nii \
+  python prostate_spacing_index.py --nii_root <server>/data/Prostate_nii \
       --png_root ../../data/ProstateSlice --out diag_out/prostate_spacing_index.json
   python prostate_spacing_index.py --selftest           # numpy-only synthetic test
 

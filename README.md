@@ -5,11 +5,16 @@ Code, training logs and measurement files for the paper
 
 The paper compares, inside one foundation-free testbed (from-scratch UNet, Fourier augmentation, EMA mean teacher, SWAD), a plain confidence threshold with an evidential (Dirichlet) pseudo-label gate and with several other gates, and then measures the teacher's uncertainty signal directly. This repository contains what is needed to retrain the models, to repeat the measurements, and to check the tables against the files they were computed from; `docs/TABLE_MAP.md` also names the values that come from the submitted version and have no record here.
 
+## Release v1.3: follow-up and error-retention audit
+
+Release v1.3 adds `FOLLOWUP_S46/`: 78 training runs with checkpoints chosen on held-out source-validation images, the written analysis plan with its dated addenda, the trainer and validation split they used, and the scripts that recompute every table and figure of the article "Bounding pseudo-label error retention in mixed-domain medical image segmentation" (Kasereka Kiombwe Elise, Qingling Zhao; submitted to *Engineering Research Express*) from those logs on a CPU. See `FOLLOWUP_S46/README.md`. Everything else in this repository is unchanged from v1.2.
+
 ## Contents
 
 | Folder | What it holds |
 |---|---|
 | `CODE/source/` | training scripts (`train_fourierfuse_v18_revision.py` trained all revision experiments, the later ones in the version under `v12/`; see Training), model and loss modules, data loaders, the uncertainty-measurement harness (`diag_uncertainty_harness_v18.py`), the job runner, and the analysis scripts that turn logs and measurements into tables and figures |
+| `FOLLOWUP_S46/` | release v1.3: the source-validation follow-up (plan, trainer, split, job lines, 78 run logs, analysis scripts and outputs) |
 | `BSPC_results/RETURNS/<session>/runs/` | `log.txt`, `run_config.json` and `split.json` of the 149 training runs of the revision (45 runs of session S10 have no `split.json`; their log prints the labeled indices in its `[seed_split]` line); the logs of 14 runs of the original experiments; the incomplete logs of two first attempts of the MC-dropout gate, whose pseudo-label target differed from that of UA-MT (the `mcdropout2` runs replace them); and the logs of 32 smoke tests (short test runs of the pipeline). A run collected in more than one session has its complete log in the latest one |
 | `BSPC_results/RETURNS/<session>/diag_out/` | one JSON per measured checkpoint (error-ranking AUROC, ranges, boundary bands, threshold sweep, oracle band, calibration) |
 | `BSPC_results/RETURNS/<session>/jobs/` | the exact job lines that were run |
@@ -88,4 +93,4 @@ Apache License 2.0 (see `LICENSE` and `NOTICE`). The data pipeline and the struc
 
 ## Citation
 
-See `CITATION.cff`. The paper is under review; this section will be updated with the reference. Every archived version of this repository is reachable through the concept DOI https://doi.org/10.5281/zenodo.23268781.
+See `CITATION.cff`. The earlier experiments are described in the preprint https://doi.org/10.2139/ssrn.7361646; the follow-up in `FOLLOWUP_S46/` is described in the article named above, which is under review. Every archived version of this repository is reachable through the concept DOI https://doi.org/10.5281/zenodo.23268781.
